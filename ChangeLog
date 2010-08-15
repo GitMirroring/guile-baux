@@ -1,5 +1,16 @@
 2010-08-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	Initial commit: program modules
+
+	* guile-baux/frisk: New file.
+	* guile-baux/gbaux-do: New file.
+	* guile-baux/inner-upstream: New file.
+	* guile-baux/punify: New file.
+	* guile-baux/tsar: New file.
+	* guile-baux/tsin: New file.
+
+2010-08-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	Initial commit: support modules
 
 	* guile-baux/common.scm: New file.

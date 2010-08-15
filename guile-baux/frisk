@@ -1,0 +1,144 @@
+#!/bin/sh
+exec ${GUILE-guile} -e '(guile-baux frisk)' -s $0 "$@" # -*- scheme -*-
+!#
+;;; frisk --- Grok the module interfaces of a body of files
+
+;; Copyright (C) 2010 Thien-Thi Nguyen
+;;
+;; This program is free software; you can redistribute it and/or
+;; modify it under the terms of the GNU General Public License as
+;; published by the Free Software Foundation; either version 3, or
+;; (at your option) any later version.
+;;
+;; This program is distributed in the hope that it will be useful,
+;; but WITHOUT ANY WARRANTY; without even the implied warranty of
+;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+;; General Public License for more details.
+;;
+;; You should have received a copy of the GNU General Public License
+;; along with this software; see the file COPYING.  If not, write to
+;; the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+;; Boston, MA 02110-1301, USA.
+
+;;; Commentary:
+
+;; Usage: frisk [options] file ...
+;;
+;; Analyze FILE... module interfaces in aggregate (as a "body"),
+;; and display a summary.  Modules that are `define-module'd are
+;; considered "internal" (and those not, "external").  When module X
+;; uses module Y, X is said to be "(a) downstream of" Y, and Y is
+;; "(an) upstream of" X.
+;;
+;; Normally, the summary displays external modules and their internal
+;; downstreams, as this is the usual question asked by a body.  There
+;; are several options that modify this output.
+;;
+;;  -u, --upstream      show upstream edges
+;;  -d, --downstream    show downstream edges (default)
+;;  -i, --internal      show internal modules
+;;  -x, --external      show external modules (default)
+;;
+;; If given both `upstream' and `downstream' options ("frisk -ud"), the
+;; output is formatted: "C MODULE --- UP-LS --- DOWN-LS", where C is
+;; either `i' or `x', and each element of UP-LS and DOWN-LS is (TYPE
+;; MODULE-NAME ...).
+;;
+;; In all other cases, the "C MODULE" occupies its own line, and
+;; subsequent lines list the up- or downstream edges, respectively,
+;; indented by some non-zero amount of whitespace.
+;;
+;; Additional options:
+;;
+;;  -m, --default-module MOD    set MOD as the default module
+;;  -z, --filez                 read NUL-terminated filenames from stdin
+
+;;; Code:
+
+(define-module (guile-baux frisk)
+  #:export ()
+  #:use-module ((guile-baux frisker) #:select (frisker
+                                               mod-up-ls mod-down-ls mod-int?
+                                               edge-type edge-up edge-down))
+  #:use-module ((guile-baux common) #:select (fso check-hv qop<-args))
+  #:use-module ((guile-baux filenamez) #:select (read-filenamez)))
+
+(define (fln s . args)
+  (apply fso s args)
+  (newline))
+
+(define (i-or-x module)
+  (if (mod-int? module) 'i 'x))
+
+(define (dump-updown modules)
+  (for-each (lambda (m)
+              (fln "~A ~A --- ~A --- ~A"
+                   (i-or-x m) m
+                   (map (lambda (edge)
+                          (cons (edge-type edge)
+                                (edge-up edge)))
+                        (mod-up-ls m))
+                   (map (lambda (edge)
+                          (cons (edge-type edge)
+                                (edge-down edge)))
+                        (mod-down-ls m))))
+            modules))
+
+(define (dump-up/dn-proc edge-up/dn up/dn-ls)
+  (let ((dump-edge (lambda (edge)
+                     (fln "\t\t\t ~A\t~A"
+                          (edge-type edge)
+                          (edge-up/dn edge)))))
+    (lambda (modules)
+      (for-each (lambda (m)
+                  (fln "~A ~A" (i-or-x m) m)
+                  (for-each dump-edge (up/dn-ls m)))
+                modules))))
+
+(define dump-up   (dump-up/dn-proc edge-up   mod-up-ls))
+(define dump-down (dump-up/dn-proc edge-down mod-down-ls))
+
+(define (frisk/qop qop)
+  (let* ((=u (qop 'upstream))
+         (=d (qop 'downstream))
+         (=i (qop 'internal))
+         (=x (qop 'external))
+         (files    (append (or (qop 'filez (lambda ignored
+                                             (read-filenamez
+                                              (current-input-port))))
+                               (list))
+                           (or (qop '()) (list))))
+         (report   ((frisker
+                     `(default-module
+                        . ,(or (qop 'default-module) '(guile-user))))
+                    files))
+         (modules  (report 'modules))
+         (internal (report 'internal))
+         (external (report 'external))
+         (edges    (report 'edges)))
+    (fln "~A ~A, ~A ~A (~A ~A, ~A ~A), ~A ~A~%"
+         (length files)    "files"
+         (length modules)  "modules"
+         (length internal) "internal"
+         (length external) "external"
+         (length edges)    "edges")
+    ((cond ((and =u =d) dump-updown)
+           (=u dump-up)
+           (else dump-down))
+     (cond ((and =i =x) modules)
+           (=i internal)
+           (else external)))))
+
+(define (main args)
+  (check-hv args '((package . "Guile-BAUX")
+                   (version . "0.0")
+                   (help . commentary)))
+  (frisk/qop (qop<-args
+              args '((upstream       (single-char #\u))
+                     (downstream     (single-char #\d))
+                     (internal       (single-char #\i))
+                     (external       (single-char #\x))
+                     (filez          (single-char #\z))
+                     (default-module (single-char #\m) (value #t))))))
+
+;;; frisk ends here
