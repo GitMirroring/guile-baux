@@ -1,3 +1,19 @@
+2010-08-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	Initial commit: support modules
+
+	* guile-baux/common.scm: New file.
+	* guile-baux/elide-dot-dotdot.scm: New file.
+	* guile-baux/file-newer-than.scm: New file.
+	* guile-baux/filenamez.scm: New file.
+	* guile-baux/frisker.scm: New file.
+	* guile-baux/pke.scm: New file.
+	* guile-baux/read-string.scm: New file.
+	* guile-baux/scheme-scanner.scm: New file.
+	* guile-baux/stemname.scm: New file.
+	* guile-baux/ts-base.scm: New file.
+	* guile-baux/write-string.scm: New file.
+
 
 Copyright (C) 2010 Thien-Thi Nguyen
 
