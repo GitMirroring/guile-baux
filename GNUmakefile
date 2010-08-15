@@ -56,4 +56,13 @@ update:
 	git pull
 	$(MAKE)
 
+extradist := $(addprefix doc/, guile-baux.info version.texi ref.texi snippets)
+
+dist: guile-baux-tool docs
+	dd=guile-baux-$$(./$< --version | sed 's/.* //;1q') ;	\
+	rm -rf $$dd ; mkdir $$dd ;				\
+	cp -p --parents $(extradist) $$(git ls-files) $$dd ;	\
+	GZIP=--best tar czf $$dd.tar.gz $$dd ;			\
+	rm -rf $$dd ; tar tzf $$dd.tar.gz
+
 # GNUmakefile ends here

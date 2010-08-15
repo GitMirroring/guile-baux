@@ -1,5 +1,12 @@
 2010-08-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	Add "make dist" support.
+
+	* GNUmakefile (extradist): New var.
+	(dist): New target.
+
+2010-08-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	Add "make symlink" and "make update" support.
 
 	* GNUmakefile (symlink, update): New targets.
