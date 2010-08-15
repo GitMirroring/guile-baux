@@ -48,4 +48,12 @@ guile-baux-tool: guile-baux-tool.in ChangeLog
 	chmod +x $@
 	rm TMP $(tmp-dep-files)
 
+symlink: guile-baux-tool
+	@test "$(to)" || { echo 'usage: $(MAKE) symlink to=FILENAME' ; false ; }
+	ln -s $(abspath $<) $(to)
+
+update:
+	git pull
+	$(MAKE)
+
 # GNUmakefile ends here
