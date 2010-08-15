@@ -1,5 +1,12 @@
 2010-08-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	Initial commit: files to make guile-baux-tool
+
+	* guile-baux-tool.in: New file.
+	* GNUmakefile: New file.
+
+2010-08-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	Initial commit: program modules
 
 	* guile-baux/frisk: New file.

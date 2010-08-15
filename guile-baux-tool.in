@@ -1,0 +1,386 @@
+#!/bin/sh
+exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
+!#
+;;; guile-baux-tool
+
+;; Copyright (C) 2010 Thien-Thi Nguyen
+;;
+;; This program is free software; you can redistribute it and/or
+;; modify it under the terms of the GNU General Public License as
+;; published by the Free Software Foundation; either version 3, or
+;; (at your option) any later version.
+;;
+;; This program is distributed in the hope that it will be useful,
+;; but WITHOUT ANY WARRANTY; without even the implied warranty of
+;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+;; General Public License for more details.
+;;
+;; You should have received a copy of the GNU General Public License
+;; along with this software; see the file COPYING.  If not, write to
+;; the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+;; Boston, MA 02110-1301, USA.
+
+;;; Commentary:
+
+;; Usage: guile-baux-tool [options] command [args...]
+;;
+;; Options:
+;;   -n, --dry-run     -- don't actually change filesystem;
+;;                        instead, display what would happen
+;;   -v, --verbose     -- display proceedings
+;;
+;; Commands:
+;;   list              -- list modules available from upstream
+;;   status            -- describe current installation
+;;   update            -- manage files in curr.inst. to track upstream
+;;   import MODULE...  -- add MODULE... to curr.inst.; do ‘update’
+;;   drop MODULE...    -- remove MODULE... from curr.inst.; do ‘update’
+;;   reset             -- ‘drop’ all installed
+;;
+;; The "current installation" in your project comprises the state file
+;; ‘guile-baux.state’ and the subdir ‘guile-baux’ (all under the aux dir).
+;; You should run this program from the top srcdir, where configure.ac
+;; (or alternatively, configure.in) resides, so that it can automatically
+;; detect aux dir from ‘AC_CONFIG_AUX_DIR’ (defaults to "." if unspecified).
+;;
+;; Send bug-reports to <ttn@gnuvola.org>.
+
+;;; Code:
+
+(define-module (guile-baux-tool)
+  #:export ()
+  #:use-module ((srfi srfi-1) #:select (lset-difference
+                                        lset-intersection
+                                        lset-union
+                                        filter-map
+                                        append-map))
+  #:use-module ((srfi srfi-11) #:select (let-values))
+  #:use-module ((ice-9 q) #:select (make-q q-empty? enq! deq!))
+  #:use-module ((ice-9 rdelim) #:select (read-line write-line))
+  #:use-module ((ice-9 regex) #:select (match:substring))
+  #:autoload (ice-9 pretty-print) (pretty-print)
+  #:use-module ((guile-baux common) #:select (check-hv
+                                              qop<-args
+                                              fs fso fse)))
+
+;;; program deps
+;;; support deps
+
+(define CATALOG
+  ;; entries of the form: (module-name prereqs . metadata)
+  ;; where metadata is an alist with keys:
+  ;;  files   -- list of filenames associated with this module,
+  ;;             or ‘(symbol->string module-name)’ if omitted
+  (append!
+   ;; program modules
+   (map (lambda (x)
+          `(,(car x)
+            ,(cdr x)))
+        program-deps)
+   ;; support modules
+   (map (lambda (x)
+          `(,(car x)
+            ,(cdr x)
+            (files ,(fs "~A.scm" (car x)))))
+        support-deps)))
+
+(define ((in-vicinity-proc dir) filename)
+  (in-vicinity dir filename))
+
+(define in-repo (in-vicinity-proc (in-vicinity (car %load-path) "guile-baux")))
+
+(define-macro (when-verbose . body)
+  `(cond ((qop 'verbose)
+          ,@body)))
+
+(define (die s . args)
+  (fse "~A: " (basename (car (command-line))))
+  (apply fse s args)
+  (newline (current-output-port))
+  (exit #f))
+
+(define (validate-modules ls ok blurb)
+  (for-each (lambda (name)
+              (or (memq name ok)
+                  (die blurb name)))
+            ls))
+
+(define (available)
+  (let ((ht (make-hash-table)))
+    (for-each (lambda (ent)
+                (hashq-set! ht (car ent) (cdr ent)))
+              CATALOG)
+    ht))
+
+(define (find-state qop)
+  (define (ok dir)
+    (in-vicinity dir "guile-baux.state"))
+  (define (try filename)
+    (and (file-exists? filename)
+         (open-input-file filename)))
+  (let* ((p (or (try "configure.ac")
+                (try "configure.in")
+                (die "no configure.ac, no configure.in -- panic!")))
+         (spec-rx (make-regexp "AC_CONFIG_AUX_DIR.\\[*([^][()]+)"
+                               regexp/extended)))
+    (define (next)
+      (let ((line (read-line p)))
+        (and (not (eof-object? line))
+             line)))
+    (let loop ((line (next)))
+      (cond ((not line)
+             (close-port p)
+             (when-verbose
+              (fso "no AC_CONFIG_AUX_DIR in ~A; defaulting to ./~%"
+                   (port-filename p)))
+             (ok "./"))
+            ((regexp-exec spec-rx line)
+             => (lambda (m)
+                  (let ((dir (match:substring m 1)))
+                  (when-verbose
+                   (fso "~A: AC_CONFIG_AUX_DIR: ~A/~%" (port-filename p) dir))
+                  (ok dir))))
+            (else
+             (loop (next)))))))
+
+(define (make-state filename req sup as)
+  ;; poor man's record
+  (vector filename req sup as))
+
+(define (state-munger i)
+  (make-procedure-with-setter
+   (lambda (state)
+     (vector-ref state i))
+   (lambda (state value)
+     (vector-set! state i value))))
+
+(define state-filename (state-munger 0))
+(define state-req      (state-munger 1))
+(define state-sup      (state-munger 2))
+(define state-as       (state-munger 3))
+
+(define (open-state filename)
+  (let* ((p (if (file-exists? filename)
+                (open-input-file filename)
+                (open-input-string "()()()")))
+         (req (read p))
+         (sup (read p))
+         (as (read p)))
+    (close-port p)
+    ;; poor man's record
+    (vector filename req sup as)))
+
+(define (dump-state blurb state)
+  (let ((filename (state-filename state)))
+    (fso "~A: ~S~A~%" blurb filename
+         (if (file-exists? filename)
+             ""
+             " (not yet created)")))
+  (fso "  req: ~S~%" (state-req state))
+  (fso "  sup: ~S~%" (state-sup state))
+  (fso "   as: ~S~%" (state-as  state)))
+
+(define (prep qop)
+  (let ((avail (available))
+        (state (open-state (find-state qop))))
+    (when-verbose
+     (dump-state 'current state)
+     (fso "available:~%")
+     (hash-for-each (lambda (k v)
+                      (fso "  ~A ~S ~S~%" k (car v) (cdr v)))
+                    avail))
+    (values avail state)))
+
+(define ((files avail) name)
+  (let ((meta (cdr (hashq-ref avail name))))
+    (or (assq-ref meta 'files)
+        (list (symbol->string name)))))
+
+(define (propose state avail op ls)
+  (define (sym<? a b)
+    (string<? (symbol->string a) (symbol->string b)))
+  (define ((sorted <) ls)
+    (sort ls <))
+  (let ((req (op eq? (state-req state) ls))
+        (sup '())
+        (todo (make-q)))
+    (define (todo! name)
+      (for-each (lambda (up)
+                  (enq! todo up))
+                (car (hashq-ref avail name))))
+    (for-each todo! req)
+    (let loop ()
+      (or (q-empty? todo)
+          (let ((pre (deq! todo)))
+            (cond ((memq pre req))
+                  ((memq pre sup))
+                  (else (set! sup (cons pre sup))
+                        (todo! pre)))
+            (loop))))
+    (let ((sym-sort (sorted sym<?))
+          (str-sort (sorted string<?)))
+      (make-state (state-filename state)
+                  (sym-sort req)
+                  (sym-sort sup)
+                  (str-sort (append-map (files avail)
+                                        (append req sup)))))))
+
+(define (delete-file! filename)
+  (and (file-exists? filename)
+       (delete-file filename)))
+
+(define (install . args)
+  (let ((src (car args))
+        (dst (cadr args)))
+    (delete-file! dst)
+    (copy-file src dst)))
+
+(define (zonk . args)
+  (for-each delete-file! args))
+
+(define (actions bef aft)
+  (let* ((placed (in-vicinity-proc
+                  (in-vicinity
+                   (dirname (state-filename aft))
+                   "guile-baux")))
+         (bef (state-as bef))
+         (aft (state-as aft)))
+    (define (map-diff proc one two)
+      (map proc (sort (lset-difference string=? one two) string<?)))
+    (append (let ((bye (map-diff placed bef aft)))
+              (if (null? bye)
+                  '()
+                  (list (cons zonk bye))))
+            (filter-map (lambda (filename)
+                          (let ((p (placed filename))
+                                (r (in-repo filename)))
+                            (and (< (stat:mtime (stat p))
+                                    (stat:mtime (stat r)))
+                                 (list install r p))))
+                        (lset-intersection string=? bef aft))
+            (map-diff (lambda (filename)
+                        (list install (in-repo filename) (placed filename)))
+                      aft bef))))
+
+(define (commit! qop state todo)
+  (define ((spew blurb) op)
+    (fso "~A: ~S~%" blurb (cons (procedure-name (car op)) (cdr op))))
+  (dump-state 'status state)
+  (let* ((guilty (simple-format #f "generated by ~A VERSION"
+                                (basename (car (command-line)))))
+         (filename (state-filename state))
+         (aux (dirname filename))
+         (sub (in-vicinity aux "guile-baux"))
+         (would (qop 'dry-run)))
+    (cond (would
+           (for-each (spew 'would-do) todo))
+          (else
+           (or (file-exists? sub)
+               (not (memq install (map car todo)))
+               (begin
+                 (fso "mkdir: ~S~%" sub)
+                 (mkdir sub #o755)))
+           (let ((spew (spew 'doing)))
+             (for-each (lambda (op)
+                         (spew op)
+                         (apply (car op) (cdr op)))
+                       todo))
+           (and (file-exists? sub)
+                (let ((d (opendir sub)))
+                  (let loop ((count 0))
+                    (let ((fn (readdir d)))
+                      (if (eof-object? fn)
+                          (begin (closedir d)
+                                 (zero? count))
+                          (loop (if (member fn '("." ".."))
+                                    count
+                                    (1+ count)))))))
+                (begin
+                  (fso "rmdir: ~S~%" sub)
+                  (rmdir sub)))))
+    (or would
+        (let ()
+          (define (make-backup-maybe filename)
+            (and (file-exists? filename)
+                 (not (access? filename W_OK))
+                 (rename-file filename (string-append filename "~"))))
+          (make-backup-maybe filename)
+          (with-output-to-file filename
+            (lambda ()
+              (fso ";;; ~A~%" guilty)
+              (for-each (lambda (blurb get)
+                          (fso "~%;; ~A~%~S~%" blurb (get state)))
+                        '(req sup as)
+                        (list state-req state-sup state-as))))))
+    (let ((verb (if would "would-write" "wrote")))
+      (fso "~A: ~A~%" verb filename))))
+
+(define (do! qop state avail op ls)
+  (let ((new-state (propose state avail op ls)))
+    (commit! qop new-state (actions state new-state))))
+
+(define (import! qop new)
+  (let-values (((avail state) (prep qop)))
+    (validate-modules new (hash-fold (lambda (k v ls)
+                                       (cons k ls))
+                                     '()
+                                     avail)
+                      "No such module: ~A")
+    (do! qop state avail lset-union new)))
+
+(define (drop! qop bye)
+  (let-values (((avail state) (prep qop)))
+    (validate-modules bye (state-req state) "Not currently requested: ~A")
+    (do! qop state avail lset-difference bye)))
+
+(define (main/qop qop)
+  (let ((full (qop '())))
+    (define (check-spurious-args!)
+      (or (null? (cdr full))
+          (die "spurious args: ~S" (cdr full))))
+    (define (module-names)
+      (map string->symbol (cdr full)))
+    (case (if (pair? full)
+              (string->symbol (car full))
+              (die "missing command (try --help)"))
+      ((list)
+       (check-spurious-args!)
+       (hash-for-each (let ((pp (if (qop 'verbose)
+                                    pretty-print
+                                    identity)))
+                        (lambda (k v)
+                          (write-line k)
+                          (pp v)))
+                      (available)))
+      ((status)
+       (dump-state 'status (open-state (find-state qop))))
+      ((update)
+       (check-spurious-args!)
+       (import! qop '()))
+      ((import)
+       (import! qop (module-names)))
+      ((drop)
+       (drop! qop (module-names)))
+      ((reset)
+       (check-spurious-args!)
+       (drop! qop (state-req (open-state (find-state qop)))))
+      (else
+       (die "bad command: ~A" (car full))))))
+
+(define (main args)
+  (check-hv args `((package . "Guile-BAUX")
+                   (version . "VERSION
+Copyright (C) 2010 Thien-Thi Nguyen
+License GPLv3+; GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.")
+                   (help . commentary)))
+  (main/qop (qop<-args
+             args `((dry-run (single-char #\n))
+                    (verbose (single-char #\v))))))
+
+;;; Local variables:
+;;; mode: scheme
+;;; End:
+
+;;; guile-baux-tool ends here
