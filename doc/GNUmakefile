@@ -1,0 +1,70 @@
+# GNUmakefile
+
+# Copyright (C) 2010 Thien-Thi Nguyen
+#
+# This program is free software; you can redistribute it and/or
+# modify it under the terms of the GNU General Public License as
+# published by the Free Software Foundation; either version 3, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+# General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this software; see the file COPYING.  If not, write to
+# the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+# Boston, MA 02110-1301, USA.
+
+top = guile-baux
+
+info = $(addsuffix .info, $(top))
+pdf = $(addsuffix .pdf, $(top))
+
+all: info
+
+info: $(info)
+pdf: $(pdf)
+
+sup-texi = $(addsuffix .texi, version ref)
+
+$(info) : %.info : %.texi $(sup-texi)
+	makeinfo -o $@ $<
+
+$(pdf) : %.pdf : %.texi $(sup-texi)
+	texi2pdf $<
+	rm -f $*.{aux,cp,cps,fn,ky,log,pg,toc,tp,vr}
+
+get-origin = git remote -v | sed '/^origin\t/!d;s///;s|/\.$$|/|'
+canonical-origin := git://git.sv.gnu.org/guile-baux.git
+
+version.texi: ../ChangeLog
+	date -r $< +'@set UPDATED %F %T UTC' > $@
+	../guile-baux-tool --version | sed 's/.* /@set VERSION /;1q' >> $@
+	echo '@set CANONORIGIN $(canonical-origin)' >> $@
+	origin="$$($(get-origin))" ;					\
+	test x"$$origin" = x && origin='$(canonical-origin)' ;		\
+	echo "@set ORIGIN $$origin" >> $@ ;				\
+	{ printf '@set OBLURB ' ;					\
+	  if [ "$$origin" = '$(canonical-origin)' ] ;			\
+	    then echo '(canonical).' ;					\
+	    else echo '@*(Canonical: @url{$(canonical-origin)}.)' ;	\
+	  fi ; } >> $@
+
+gbaux-do	:= $(realpath ../guile-baux/gbaux-do)
+tsar		:= $(gbaux-do) tsar $(strip $(tsar-opts) -c utf-8)
+tsin		:= $(gbaux-do) tsin $(strip $(tsin-opts) -c utf-8)
+
+snippets	:= snippets
+
+%.texi : %.texh $(snippets)
+	$(tsin) -f $(snippets) $<
+
+$(snippets): $(shell find ../guile-baux -type f \( -name '*.scm' -o -perm /+x \))
+	$(tsar) update -f $@ $?
+
+clean:
+	rm -f $(snippets) guile-baux.{aux,cp,cps,fn,info,ky,log,pdf,pg,toc,tp,vr}
+
+# GNUmakefile ends here

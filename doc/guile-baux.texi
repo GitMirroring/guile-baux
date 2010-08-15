@@ -1,0 +1,694 @@
+\input texinfo  @c -*-texinfo-*-
+@c %**start of header
+@setfilename guile-baux.info
+@settitle The Guile-BAUX Scripts/Modules
+@ifinfo
+@paragraphindent 0
+@end ifinfo
+@syncodeindex vr cp
+@syncodeindex fn cp
+@c %**end of header
+
+@dircategory Guile modules
+@direntry
+* Guile-BAUX: (guile-baux).       Scripts/modules for build-aux/ (or equiv).
+@end direntry
+
+@include version.texi
+
+@copying
+Copyright @copyright{} 2010 Thien-Thi Nguyen
+
+@quotation
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with no
+Invariant Sections, with no Front-Cover Texts, and with no Back-Cover
+Texts.  A copy of the license is included in the appendix entitled
+``GNU FDL''.
+@end quotation
+@end copying
+
+@macro tool
+@samp{guile-baux-tool}
+@end macro
+
+@macro toolcall {args}
+@samp{guile-baux-tool \args\}
+@end macro
+
+@titlepage
+@sp 10
+@center @titlefont{The Guile-BAUX Scripts/Modules}
+
+@page
+@vskip 0pt plus 1filll
+@insertcopying
+@end titlepage
+@contents
+
+@c ---------------------------------------------------------------------------
+@node Top
+@top  The Guile-BAUX Scripts/Modules
+
+This manual corresponds to Guile-BAUX @t{@value{VERSION}}
+@*(@file{ChangeLog} last modified @value{UPDATED}).
+@*Repository origin: @url{@value{ORIGIN}} @value{OBLURB}
+
+@ifinfo
+@insertcopying
+@end ifinfo
+
+@menu
+* Overview::                    What is Guile-BAUX?
+* Upstream::                    How to get a local repository.
+* Invocation::                  Commands, options.
+* Integration::                 Vestigial manualarity, oh well.
+
+* Reference::                   What does each module provide?
+
+* Extending::                   Other programs welcome!
+
+* GNU FDL::
+* Index::
+@end menu
+
+@c ---------------------------------------------------------------------------
+@node    Overview
+@chapter Overview
+
+@cindex overview
+@cindex @code{AC_CONFIG_AUX_DIR}, from @file{configure.ac}
+Guile-BAUX is a collection of scripts and modules intended to be
+installed in your project's @dfn{aux dir} (i.e., @file{build-aux/},
+or equivalent dir specified by @code{AC_CONFIG_AUX_DIR} in
+@file{configure.ac}).  There are modules for:
+
+@itemize
+@item extracting documentation / generating texinfo
+@item doing (Scheme) source-source scanning / transforming
+@item constructing / displaying modules' dependency graph
+@item generating C boilerplate
+@end itemize
+
+@noindent
+Guile-BAUX also includes the program @tool{} for managing inter-module
+dependencies and doing the actual file copy/delete operations to keep
+the @dfn{current installation} in your project up to date.
+
+@cindex repository, upstream
+@cindex interaction model
+@cindex gnulib
+In the spirit of gnulib@footnote{homepage:
+@url{http://www.gnu.org/software/gnulib/}}, Guile-BAUX is not formally
+released and does not support @samp{make install}.  Instead, you
+clone the continuously evolving (but usably stable, one hopes)
+public repository and update it as you see fit (@pxref{Upstream}).
+
+From this local repository, you import modules into your project's aux
+dir and use them from there.  At any time you can drop modules you no
+longer need.  @xref{Invocation}, for more info.
+In the aux dir, @file{guile-baux.state} (i.e., the @dfn{state file})
+records the list of requested modules, the list of supporting modules,
+and the list of files that actually manifest the functionality of these
+modules (in subdirectory @file{guile-baux}).  Here is a small diagram
+showing how the current installation fits into the scheme of things:
+
+@example
+                              PROJECT
+((INTERNET))                     +- build-aux/
+     |                           |   +- guile-baux.state
+     v                           |   +- guile-baux/
+   LOCAL                         |   |   + punify
+     |                           |   |   :
+     +---------+---- ...         |   +- install-sh
+     |         |                 |   :
+     v         v                 +- doc/
+  PROJECT   PROJECT              +- src/
+                                 :
+@end example
+
+@cindex focus, Guile-BAUX
+@cindex portability
+Unlike gnulib, the focus of these modules (the scripts are also modules) is
+solely on supporting the portability of your project's maintenance and build
+processes, rather than of the project's code.
+Here, portability is between different versions of Guile, from 1.4.x and
+upward@footnote{Long-time Guile watchers will note a similarity between
+this collection and the @samp{guile-tools} programs.  In fact, most of
+these programs derive from Guile 1.4.x's @file{scripts/}:
+
+@noindent
+@uref{http://www.gnuvola.org/software/guile/doc/Miscellaneous-Tools.html}
+
+@noindent
+Moving them to a separate package is a kind of ``distribution design
+bugfix''; had we done this from the beginning, we would have enjoyed
+faster updates and wider uptake, earlier.  Luckily with Free Software,
+it's never too late to try another way.}.
+
+Furthermore, there is no automatic integration with the GNU autotools as
+is done with gnulib; you need to make some straightforward decisions and
+enact them, manually (@pxref{Integration}).
+
+@cindex licensing
+Lastly, to keep things simple, all code is GPLv3+ (see @file{COPYING}).
+
+@c ---------------------------------------------------------------------------
+@node    Upstream
+@chapter Upstream
+
+@cindex upstream, initial clone
+Guile-BAUX is maintained in a Git repository.  To create a local copy:
+
+@example
+git clone @value{CANONORIGIN}
+@end example
+
+@noindent
+This will create the subdirectory @file{guile-baux} with many files, the
+most relevant being @file{guile-box-tool.in} in the top-level directory.
+To create @tool{} from this file, run @samp{make}.
+@xref{Invocation}, for how to use @tool{}.  Normally, this is all you need
+to do in terms of preparation, although it's strongly suggested that you
+also take a look at the manual in subdirectory @file{doc}.
+
+@cindex @tool{} invocation filename
+Although you can run @tool{} in place by typing its full filename for
+each invocation, it's more convenient to set up a shell alias (if your
+shell has that feature) or a symlink.  For example:
+
+@example
+cd .../guile-baux
+ln -s $(pwd)/guile-baux-tool ~/bin/gbaux
+@end example
+
+@noindent
+In this example, presuming @file{~/bin} is to be found in the
+environment variable @var{PATH}, the symlink makes the shorter command
+@samp{gbaux} available.  As a convenience, you can achieve the same
+effect with @samp{make symlink to=~/bin/gbaux} (see @file{GNUmakefile}).
+Be aware that if you use a hard link, running @samp{make} might not
+update @tool{} as you would expect.
+
+@cindex upstream, update
+Every so often, you might want to check the upstream repository to see if
+there are any interesting changes since the initial clone.  If so, you can
+incorporate those changes into the local copy:
+
+@example
+cd .../guile-baux
+git pull
+make
+@end example
+
+@noindent
+As a convenience, you can achieve the same effect with
+@samp{make update} (see @file{GNUmakefile}).
+
+@cindex upstream, fixed locally
+@cindex local fixes to upstream
+If you find a bug in Guile-BAUX, please report it.  In the meantime, if you
+know how to fix it, it's a good idea to create another repository (thus,
+avoiding to confuse @samp{git pull}), fix the problem there, and use that.
+In this case, you could clone upstream (again), but it's more efficient to
+clone from the existing local one:
+
+@example
+cd .../guile-baux
+git clone . ../guile-baux-fixed
+#          ^-- note space
+#     (two args: "." and "../guile-baux-fixed")
+@end example
+
+@noindent
+This example creates a sibling directory of @file{guile-baux} named
+@file{guile-baux-fixed}.  Don't forget to run @samp{make} there, as
+well.  This style of cloning is also useful for maintaining an ``old''
+(stable, known good) Guile-BAUX tree on disk for use by one project
+while another advances to the latest update.
+
+@c ---------------------------------------------------------------------------
+@node    Invocation
+@chapter Invocation
+
+Aside from the usual @samp{--help} and @samp{--version}
+invocations, @tool{} is generally invoked as:
+
+@example
+guile-baux-tool [options] command [args...]
+@end example
+
+That is, at least one arg, the @var{command}, must be given.  Here are
+the recognized commands.  If you specify args for a command that takes
+none, @tool{} signals a ``spurious args'' error.
+
+@cindex commands, @tool{}
+@cindex @tool{} commands
+@table @samp
+@item list
+@cindex list, @tool{} command
+Display available module names to stdout, one per line, and exit.
+If @samp{--verbose}, display more info on alternating lines.
+
+@item status
+@cindex status, @tool{} command
+Display current installation status, including the name of the
+state file (normally @file{build-aux/guile-baux.state}),
+the lists of requested and supporting modules, and the list of files
+involved.
+
+@item update
+@cindex update, @tool{} command
+@cindex version number, Guile-BAUX
+Write the state file, including (in a comment) the
+@dfn{Guile-BAUX version number}, which is the date and abbreviated
+hash of the @code{HEAD} commit, formatted as @samp{YYYYMMDD.HHMM.HASH}.
+You can use Guile-BAUX version number in bug reports or to
+@samp{git checkout} (using the hash portion) a particular Guile-BAUX
+tree later.
+
+Next, compute the list of files involved with the current set of
+requested and supporting modules and update the contents of
+aux dir subdirectory @file{guile-baux} (by adding and deleting files).
+If @file{guile-baux} becomes empty, delete it.
+
+This command is useful for synchronizing your project after updating
+Guile-BAUX (@pxref{Upstream}).
+
+@item import @var{module}@dots{}
+@cindex import, @tool{} command
+Add each @var{module} to the list of requested modules (perhaps moving
+it from the list of supporting modules), and @code{update} the aux dir.
+
+@item drop @var{module}@dots{}
+@cindex drop, @tool{} command
+Remove each @var{module} from the list of requested modules (perhaps
+moving it to the list of supporting modules), and @code{update} the aux
+dir.
+
+@item reset
+@cindex reset, @tool{} command
+Apply @samp{drop} on the full list of requested modules.  Leave
+state file ``empty'' (but syntactically valid).
+@end table
+
+@cindex @tool{} command-line options
+@cindex command-line options, @tool{}
+Some optional args modify the behavior of @tool{}:
+
+@table @asis
+@cindex @samp{--verbose}
+@item @samp{--verbose} (short form: @samp{-v})
+This makes @tool{} display its proceedings.
+
+@cindex @samp{--dry-run}
+@item @samp{--dry-run} (short form: @samp{-n})
+When specified, @tool{} does not modify the file system,
+but instead displays what it @strong{would} do.
+@end table
+
+@c ---------------------------------------------------------------------------
+@node    Integration
+@chapter Integration
+
+This chapter describes how to integrate Guile-BAUX into the standard GNU
+autotools flow.  Now that you have imported Guile-BAUX scripts and
+modules into your project (@pxref{Upstream}, @pxref{Invocation}), you
+probably want to use them, and you might want to distribute them so that
+your users can use them, too.
+
+@menu
+* Bootstrapping::               The initial @samp{import} or @samp{update}.
+* Using::                       Influencing @code{%load-path}.
+* Distributing::                Adding to @code{EXTRA_DIST}.
+@end menu
+
+@c ---------------------------------------------------------------------------
+@node    Bootstrapping
+@section Bootstrapping
+
+Most projects have a bootstrap script (typically named @file{autogen.sh}
+or @file{bootstrap.sh}) that invokes @samp{autoreconf} (or its
+equivalent component gettext, gettext, libtool, and various auto tools
+commands) to prepare a freshly checked-out tree for ``user-level''
+configuration (i.e., invocation of the @file{configure} script).
+This is a good place to add a call to @tool{} as well.
+If you plan to keep the state file under version control, it is sufficient
+to add:
+
+@example
+guile-baux-tool update
+@end example
+
+@noindent
+Otherwise, the @tool{} invocation should name all the modules your
+project wants to import:
+
+@example
+guile-baux-tool import MODULE...
+@end example
+
+@noindent
+Don't forget to mention Guile-BAUX and perhaps the Guile-BAUX version
+number (@pxref{Invocation}) in @file{HACKING}.
+
+@c ---------------------------------------------------------------------------
+@node    Using
+@section Using
+
+First, some background:
+Normally, given module name @code{(a b c)}, Guile looks for, under each
+directory @var{dir} in the Scheme variable @code{%load-path}, a file
+@file{@var{dir}/a/b/c} (or @file{@var{dir}/a/b/c.scm}) to @code{load}.
+
+This direct correspondance between module name and directory/file name
+is the reason why all Guile-BAUX modules have names which start with
+@code{guile-baux} (e.g., the script @samp{punify} is implemented as
+a module named @code{(guile-baux punify)}), and are found in the aux dir
+subdirectory by the same name.  In this arrangement, @file{guile-baux}
+is like @file{a/b}, and the aux dir is like @var{dir}, above.
+
+So, how can we add the aux dir to @code{%load-path}?  There are many
+ways, but the most straightforward is to add the desired directory name
+``onto the front of'' environment variable @code{GUILE_LOAD_PATH}. For
+example (using Bourne shell syntax):
+
+@example
+# Don't clobber previous value, if any.
+GUILE_LOAD_PATH="/hack/project/build-aux:$GUILE_LOAD_PATH"
+export GUILE_LOAD_PATH
+
+# Invocation; Guile should DTRT.
+/hack/project/build-aux/guile-baux/punify ...
+@end example
+
+@noindent
+This is fine for invocation from the shell, but is unwieldy for
+invocation from a Makefile, as is typically the case.  Luckily,
+Guile-BAUX provides the script @samp{gbaux-do}@footnote{Guile-BAUX
+module name: @code{gbaux-do}; Scheme module name: @code{(guile-baux
+gbaux-do)}.}, that sets the environment appropriately@footnote{Actually,
+to keep Guile-BAUX installation simple, this script relies on the name
+by which it was invoked to compute the parent directory.  This means it
+fails if invoked through a symbolic or hard link.  Lame!
+
+This is a code-enhancement opportunity (patches welcome).},
+and @samp{exec}s its first argument, passing the rest of the arguments
+to its child process.  The invocation thus shrinks from:
+
+@example
+## Makefile.am fragment
+.scm.puny:
+        GUILE_LOAD_PATH="/hack/project/build-aux:$GUILE_LOAD_PATH" \
+        /hack/project/build-aux/guile-baux/punify $< > $@@
+@end example
+
+@noindent
+to:
+
+@example
+## Makefile.am fragment
+.scm.puny:
+        /hack/project/build-aux/guile-baux/gbaux-do punify $< > $@@
+@end example
+
+@noindent
+This is fine for one Makefile, but if you need to call @samp{gbaux-do}
+from many directories, you might want to add to @file{configure.ac} a
+further abbreviation, something like:
+
+@example
+@group
+dnl configure.ac fragment
+dnl Use curly braces for usability in shell scripts.
+AC_SUBST([gbauxdo],['$@{top_srcdir@}/build-aux/guile-baux/gbaux-do'])
+
+## Makefile.am fragment
+.scm.puny:
+        $(gbauxdo) punify $< > $@@
+@end group
+@end example
+
+@noindent
+At last, something very easy on the eyes!  Alternatively, if you invoke
+Guile-BAUX programs always from a makefile (never from a script),
+another way is to set the environment in the invocation command line
+directly.  For this, you first arrange for the @samp{configure} script
+to define a makefile variable @code{auxd}; the rest can be done by
+defining variables in @file{common.mk} (for instance) to be included by
+each @file{Makefile.am}.
+
+@example
+dnl configure.ac fragment
+AC_CONFIG_AUX_DIR([build-aux])
+dnl Bummer, $ac_aux_dir is not documented as of Autoconf 2.65.
+dnl   AC_SUBST([auxd],[$ac_aux_dir])
+AC_SUBST([auxd],[build-aux])
+
+## common.mk fragment
+abs_gbauxd = $(abs_top_srcdir)/$(auxd)/guile-baux
+# NB: double '$'; '#' immediately after to ensure no trailing space.
+gbauxdo = GUILE_LOAD_PATH="$(abs_gbauxd):$$GUILE_LOAD_PATH" \
+  $(abs_gbauxd)/#
+# NB: no space between $(gbauxdo) and the command
+punify = $(gbauxdo)punify
+
+## Makefile.am fragment
+include $(top_srcdir)/.../common.mk
+.scm.puny:
+        $(punify) $< > $@@
+@end example
+
+@c ---------------------------------------------------------------------------
+@node    Distributing
+@section Distributing
+
+To distribute the current installation, add the names of the desired
+files to the top-level @file{Makefile.am} variable @code{EXTRA_DIST}.
+If you want to distribute all of them, simply add @file{guile-baux}.
+If you distribute a bootstrap script that does @toolcall{update}
+(@pxref{Bootstrapping}), you should also distribute the state file, as
+well.  For example:
+
+@example
+## top-level Makefile.am fragment
+EXTRA_DIST += $(auxd)/guile-baux
+EXTRA_DIST += $(auxd)/guile-baux.state
+@end example
+
+@noindent
+Here, @code{auxd} is defined by the @file{configure} script
+(@pxref{Using}).
+
+@c ---------------------------------------------------------------------------
+@include ref.texi
+
+@c ---------------------------------------------------------------------------
+@node    Extending
+@chapter Extending
+
+Integrating Guile-BAUX into your project takes a bit of work
+(@pxref{Integration}), but the good news is that this infrastructure
+lends itself to other scripts and modules specific to your project's
+maintenance.  Although you cannot use @tool{} to manage their
+dependencies@footnote{yet?}, it's easy enough to add a file to
+subdirectory @file{guile-baux} and modify the first few lines (aka
+@dfn{script header}), @code{define-module} form, and procedure
+@code{main} to interoperate well with those from upstream.
+
+On the flip side, if your local script/module might be of general use,
+and you are willing to (re-)license it as GNU GPLv3+, why not contribute
+it upstream?
+
+In the following description, as a running example, we build a small
+program @file{check-eol-ws} for the project ``foo''.  This program
+exports a single procedure, as well.
+
+@section script header, copyright notice
+
+The script header is actually a small @file{/bin/sh} dispatcher to the
+(runtime-selectable) Guile interpreter, specifying the entry point and
+the (pass-through) command-line arguments.  The module name should start
+with @code{guile-baux}.  You should always include a copyright notice.
+
+@example
+#!/bin/sh
+exec $@{GUILE-guile@} -e '(guile-baux check-eol-ws)' -s $0 "$@@"
+!#
+;;; check-eol-ws --- scan files for end-of-line whitespace
+
+;; Copyright (C) 2010 J. R. Hacker
+;;
+;; @var{license-notice}
+@end example
+
+@section text for @code{--help}
+
+Guile provides procedure @code{(ice-9 documentation) file-commentary},
+which Guile-BAUX wraps in @code{check-hv} (@pxref{common}), so might
+as well use it.
+
+@example
+;;; Commentary:
+
+;; Usage: check-eol-ws [FILE...]
+;;
+;; Check each FILE (or standard input if none specified)
+;; for end-of-line whitespace, displaying occurances to
+;; standard output.  Option --error (-e, for short) means
+;; exit failurefully on first occurance.
+;;
+;; Usage from Scheme:
+;; (string-trailing-whitespace? STRING) => BOOL
+
+;;; Code:
+@end example
+
+We include the section ``Usage from Scheme'' because the exported
+procedure is not documented elsewhere.  Usually, however, it is better
+to write texinfo documentation (as part of your project's manual), so
+that the procedure can be indexed.
+
+@section @code{define-module} form
+
+The module name here must coincide with the one in the script header.
+We @code{#:export} first, perhaps out of R6RS envy...
+
+@example
+(define-module (guile-baux check-eol-ws)
+  #:export (string-trailing-whitespace?)
+  #:use-module ((guile-baux common)
+                #:select (fso check-hv qop<-args))
+  #:use-module ((ice-9 rdelim)
+                #:select (read-line)))
+@end example
+
+@section script body
+
+The rest of the file defines the exported procedures and @code{main},
+along with whatever support they require.  It does not have any
+top-level (non-@code{define}) expressions.  In this example, top-level
+forms are ordered topologically (definition before use) so that
+@code{main} is last, but that's purely a matter of style.
+
+The comment immediately prior to @code{string-trailing-whitespace?}
+is formatted for easy extraction (@pxref{tsar}).
+
+@example
+;; Return non-@@code@{#f@} if @@var@{string@}
+;; ends with space, tab or carriage-return.
+;;
+(define string-trailing-whitespace?
+  (let ((rx (make-regexp "[ \t\r]$")))
+    (lambda (string)
+      (regexp-exec rx string))))
+
+(define ((scanner die?) filename)
+  (let ((p (open-input-file filename)))
+    (let loop ((line (read-line p)) (lno 1))
+      (define (more)
+        (loop (read-line p) (1+ lno)))
+      (cond ((eof-object? line)
+             (close-port p))
+            ((string-trailing-whitespace? line)
+             (fso "~A:~A: trailing whitespace!~%"
+                  filename lno)
+             (and die? (exit #f))
+             (more))
+            (else
+             (more))))))
+@end example
+
+@section @code{main} procedure
+
+In @code{main}, we use @code{check-hv} and @code{qop<-args}
+(@pxref{common}).
+
+@example
+(define (main args)
+  (check-hv args '((package . "foo")
+                   (version . "1.0")
+                   (help . commentary))
+            'v-before)
+  (let ((qop (qop<-args args '((error (single-char #\e))))))
+    (for-each (scanner (qop 'error))
+              (qop '()))))
+@end example
+
+@section scripts that do not export
+
+In the preceding example, we did @samp{--help} and @samp{--version}
+checking in @code{main}, and generally avoided non-definition
+expressions in the script body, primarily so that the module
+@code{(guile-baux check-eol-ws)} can be used (via a reference) in
+another module's @code{define-module} form.
+
+For scripts that do not export anything, you can use a more relaxed style,
+freely mixing definitions and (side-effecting) expressions in the script
+body.  Additionally, the script header need not specify an entry point.
+For example:
+
+@example
+#!/bin/sh
+exec $@{GUILE-guile@} -s $0 "$@@"
+!#
+;;; count-parens --- count parentheses (or pairs of them)
+
+;; Copyright (C) 2010 J. R. Hacker
+;;
+;; @var{license-notice}
+
+;;; Commentary:
+
+;; Usage: count-parens [--pairs | -p] [file...]
+;;
+;; Write count of parentheses in each FILE to stdout.
+;; Option --pairs reports (/ count 2), instead.
+
+;;; Code:
+
+(define-module (guile-baux count-parens)
+  #:use-module ((guile-baux common)
+                #:select (fso check-hv qop<-args)))
+
+(define CL (command-line))
+(check-hv CL '((package . "foo")
+               (version . "1.0")
+               (help . commentary)))
+
+(define ((count denom) filename)
+  (let ((p (open-input-file filename)))
+    (let loop ((n 0))
+      (let ((c (read-char p)))
+        (cond ((eof-object? c)
+               (close-port p)
+               (fso "~A: ~A~%" filename (/ n denom)))
+              (else
+               (loop (if (memq c '(#\( #\)))
+                         (1+ n)
+                         n))))))))
+
+;; "main"
+(let ((qop (qop<-args CL '((pairs (single-char #\p))))))
+  (for-each (count (if (qop 'pairs) 2 1))
+            (qop '())))
+
+;;; count-parens ends here
+@end example
+
+@c ---------------------------------------------------------------------------
+@node GNU FDL
+@appendix GNU Free Documentation License
+
+@include fdl.texi
+
+@c ---------------------------------------------------------------------------
+@node       Index
+@unnumbered Index
+
+@printindex cp
+
+@c ---------------------------------------------------------------------------
+@c ---------------------------------------------------------------------------
+@bye

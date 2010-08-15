@@ -17,10 +17,13 @@
 # the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
 # Boston, MA 02110-1301, USA.
 
-all: guile-baux-tool
+all: guile-baux-tool docs
 
 check install installcheck:
 	@echo 'Nothing to do for "make $@"'.
+
+docs:
+	$(MAKE) -C doc info
 
 gbaux-do	:= $(realpath guile-baux/gbaux-do)
 program 	:= -perm /+x

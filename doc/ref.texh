@@ -1,0 +1,683 @@
+@c ref.texh                                     -*- texinfo -*-
+
+@c Copyright (C) 2010 Thien-Thi Nguyen
+@c
+@c Permission is granted to copy, distribute and/or modify this document
+@c under the terms of the GNU Free Documentation License, Version 1.3 or
+@c any later version published by the Free Software Foundation; with no
+@c Invariant Sections, with no Front-Cover Texts, and with no Back-Cover
+@c Texts.  A copy of the license is included in the appendix entitled
+@c ``GNU FDL''.
+
+@macro filedots
+@var{file}@dots{}
+@end macro
+
+@node    Reference
+@chapter Reference
+
+This chapter describes all the program/support modules; each section
+@var{foo} describes the Guile-BAUX module of the same name, implemented
+by a scheme module named @samp{(guile-baux @var{foo})}.
+
+@menu
+* Program modules::             Commands callable from the shell.
+* Support modules::             Other Scheme functionality.
+@end menu
+
+@c ---------------------------------------------------------------------------
+@node    Program modules
+@section Program modules
+
+Note that a program that exports items functions as a support module, as well.
+
+@menu
+* frisk::                       Display frisker results.
+* inner-upstream::              Display @samp{frisk -iu} output nicely.
+* punify::                      Write sexps with minimal whitespace.
+* tsar::                        Extract/aggregate texinfo snippets.
+* tsin::                        Interpolate texinfo snippets.
+@end menu
+
+@c ---------------------------------------------------------------------------
+@node       frisk
+@subsection frisk
+
+@cindex frisk, program
+@c TODO: @tsin i "Usage" (guile-baux frisk)
+Usage: @t{frisk [options] file...}
+
+@noindent
+Analyze @filedots{} module interfaces in aggregate (as a @dfn{body}),
+and display a summary.  Modules that are @code{define-module}d are
+considered @dfn{internal} (and those not, @dfn{external}).  When module
+@var{x} uses module @var{y}, @var{x} is said to be @dfn{(a) downstream
+of} @var{y}, and @var{y} is @dfn{(an) upstream of} @var{x}.
+
+Normally, the summary displays external modules and their internal
+downstreams, as this is the usual question asked by a body.  There
+are several options that modify this output.
+
+@multitable @columnfractions .01 .28 .71
+@item
+@tab    @verb{|-u, --upstream|}
+@tab    show upstream edges
+@item
+@tab    @verb{|-d, --downstream|}
+@tab    show downstream edges (default)
+@item
+@tab    @verb{|-i, --internal|}
+@tab    show internal modules
+@item
+@tab    @verb{|-x, --external|}
+@tab    show external modules (default)
+@end multitable
+
+@noindent
+If given both upstream and downstream options (@samp{frisk -ud}), the
+output is formatted:
+
+@example
+@var{c} @var{module} --- @var{up-ls} --- @var{down-ls}
+@end example
+
+@noindent
+where @var{c} is either @samp{i} or @samp{x}, and each element of
+@var{up-ls} and @var{down-ls} is:
+
+@example
+(@var{type} @var{module-name} ...)
+@end example
+
+@noindent
+In all other cases, the "@var{c} @var{module}" occupies its own line,
+and subsequent lines list the up- or downstream edges, respectively,
+indented by some non-zero amount of whitespace.
+
+Top-level @code{use-modules} (or @code{load} or @code{primitive-load})
+forms in a file that do not follow a @code{define-module} result in an
+edge where the downstream is the @dfn{default module}, normally
+@code{(guile-user)}.  This can be set to another value by using
+the option @samp{--default-module MOD} (short form @samp{-m}).
+
+Another option is @samp{--filez} (short form @samp{-z}), which reads
+NUL-terminated filenames from the standard input, in addition to those
+specified on the command-line.
+
+@c ---------------------------------------------------------------------------
+@node       inner-upstream
+@subsection inner-upstream
+
+@cindex inner-upstream, program
+
+Usage: @t{inner-upstream [options] [file...]}
+
+Frisk @filedots{} and display the inner upstreams of modules
+with the @dfn{common prefix}, formatted as specified.
+
+@noindent
+Options (defaults in square braces):
+
+@multitable @columnfractions .01 .28 .71
+@item
+@tab    @verb{|-c, --common MPRE|}
+@tab    omit modules not named with prefix @var{mpre} @t{[()]}
+@item
+@tab    @verb{|-l, --leaf|}
+@tab    output @t{(NAME)} as @t{NAME}
+@item
+@tab    @verb{|-f, --format FMT|}
+@tab    format for output @t{["~S~%"]}
+@item
+@tab    @verb{|-z, --filez|}
+@tab    read NUL-terminated filenames from stdin
+@end multitable
+
+@c ---------------------------------------------------------------------------
+@node       punify
+@subsection punify
+
+@cindex punify, program
+
+@subsubsection command
+@c TODO: @tsin i "Usage" (guile-baux punify)
+Usage: @t{punify [-i] [-n] [file...]}
+
+Read forms from @filedots{} (or standard input if no files are
+specified) and write them to standard output, removing comments and
+non-essential whitespace.  This is useful when installing Scheme source
+to space-limited media.  An exception is made for certain whitespace
+characters appearing in a string.  They are expanded to their
+two-character ``escaped'' form (see @code{write-punily}, below).
+
+Option @samp{--newline-after-top-level-form} (or @samp{-n} for short)
+means to output a newline after each top-level form.
+Option @samp{--inplace} (or @samp{-i} for short) means to modify the
+file in place, displaying to standard output an informational message
+for each file processed.
+
+@subsubsection exports
+
+@tsin i write-punily
+@tsin i write-line-punily
+
+@c ---------------------------------------------------------------------------
+@node       tsar
+@subsection tsar
+
+@cindex tsar, program
+
+@subsubsection command
+@c TODO: @tsin i "Usage" (guile-baux tsar)
+Usage: @t{tsar [options] command file...}
+
+@noindent
+Create or update a texinfo snippet archive, scanning
+Scheme source files in the process.  Commands:
+
+@multitable @columnfractions .01 .11 .88
+@item
+@tab    @verb{|create|}
+@tab    scan @filedots{}; write a new archive
+@item
+@tab    @verb{|update|}
+@tab    scan @filedots{}; update entries in
+        an existing archive, creating one if necessary
+@item
+@tab    @verb{|rescan|}
+@tab    ignore @filedots{}; instead, scan only files already named
+        in the archive that are newer than the archive; update entries
+@item
+@tab    @verb{|concat|}
+@tab    create a new archive from archive @filedots{}
+@end multitable
+
+@noindent
+Options (defaults in square braces):
+
+@multitable @columnfractions .01 .28 .71
+@item
+@tab    @verb{|-f, --file ARCHIVE|}
+@tab    Operate on @var{archive}.
+@item
+@tab    @verb{|-c, --coding CODING|}
+@tab    Use encoding @var{coding} @t{[binary]}.
+@item
+@tab    @verb{|-z, --zstdin|}
+@tab    Read @t{NUL}-terminated filenames from stdin.
+@item
+@tab    @verb{|-m, --default MOD|}
+@tab    Use @var{mod} for non-moduled items @t{[(guile-user)]}.
+@item
+@tab    @verb{|-v, --verbose|}
+@tab    Display information to stderr.
+@end multitable
+
+@noindent
+Commands @samp{update} and @samp{rescan} require @samp{-f}.  If both
+@samp{-z} and @filedots{} are specified, @samp{-z} filenames are
+processed first.
+
+@subsubsection extraction
+
+To @dfn{scan} is to read in a Scheme source file and extract texinfo
+snippets in the form of a comment block preceding and ``touching'' a
+top-level @code{define} (or similar) form, with each line in the comment
+beginning flush left and starting with an equal number of semicolons.
+A snippet may include trailing @dfn{options}, one per line, of the form:
+
+@example
+-@var{key}: @var{value}
+@end example
+
+@noindent
+Note the leading @samp{-} (hyphen).  Scanning separates the options from
+the rest of the text, and associates these parts with an inferred name,
+module, category, arglist (if applicable) and originating location
+(filename, line and column numbers, byte offsets delimiting the
+documented item's region).  @xref{ts-base, texinfo snippet, texinfo snippet}.
+For example, the file @file{/tmp/zzz} (with line numbers on the left):
+
+@example
+1  (define-module (my mod))
+2
+3  ;; This procedure foos, or bars, depending on @@var@{baz@}.
+4  ;;-Author: Martin Grabmueller
+5  (define (foo/bar baz)
+6    (if baz (foo) (bar)))
+@end example
+
+@noindent
+results in the following information:
+
+@example
+name:     foo/bar
+module:   (my mod)
+category: procedure
+arglist:  (baz)
+location: /tmp/zzz, line 5, column 0, region 113-158
+options:  ((Author . "Martin Grabmueller"))
+blurb:    "This procedure foos, or bars, depending on @@var@{baz@}."
+@end example
+
+Scanning also recognizes comment blocks whose first line has the form
+@code{@var{ws}@{@var{title}@}@var{ws}}, where @var{ws} is horizontal
+whitespace (space or tab), for example:
+
+@example
+;; @{Elucidation of Flow@}
+;;
+;; We use the ``flow'' (@@pxref@{Flow Details@})
+;; algorithm because it's so pleasant.
+@end example
+
+@noindent
+In this case, the texinfo snippet name is @var{title} (a string) and the
+category @code{#f}, and options are not recognized.
+
+@subsubsection aggregation
+
+A @dfn{texinfo snippet archive} file is an aggregation of texinfo
+snippets in which a @code{name}, @code{module} pair is unique.  On
+collision between old and new snippets, @samp{tsar} saves the new,
+discarding the old.
+
+@c ---------------------------------------------------------------------------
+@node       tsin
+@subsection tsin
+
+@cindex tsin, program
+
+@c TODO: @tsin i "command" (guile-baux tsin) subsubsection
+@subsubsection command
+Usage: @t{tsin [options] file...}
+
+Process @code{@@tsin} directives in each @var{file}, writing output to
+a new file made by replacing the extension (if any) of the
+@code{basename} of @var{file} with @file{.texi} (e.g., for @var{file}
+@file{a/b/c.d.e}, write @file{c.d.texi} in the current working directory).
+
+@noindent
+Options (defaults in square braces):
+
+@multitable @columnfractions .01 .32 .67
+@item
+@tab    @verb{|-c, --coding CODING|}
+@tab    Use encoding @var{coding} @t{[binary]}.
+@item
+@tab    @verb{|-f, --file ARCHIVE|}
+@tab    Consult @var{archive} for texinfo snippets.
+@item
+@tab    @verb{|-m, --default MOD|}
+@tab    Use @var{mod} for non-moduled items @t{[(guile-user)]}.
+@item
+@tab    @verb{|-e, --error-if-missing|}
+@tab    Fail if a reference cannot be resolved.
+@item
+@tab    @verb{|-v, --verbose|}
+@tab    Write progress info to stderr.
+@end multitable
+
+@noindent
+The option @samp{-f} is obligatory.
+
+@subsubsection directives
+
+@cindex directives for @samp{tsin}
+Most lines (bytes delimited by newline or end-of-file) are passed to the
+output.  The exception are @dfn{directive lines}, of the form:
+
+@example
+@@tsin @var{directive} @var{args}@dots{}
+@end example
+
+@noindent
+A directive may write zero or more lines to the output file.
+Here are the directives:
+
+@macro tsindirective
+@t{tsin} Directive
+@end macro
+
+@deffn @tsindirective{} c text
+@deffnx @tsindirective{} C text
+These are @dfn{comment} directives, intended for the input file author
+to communicate progress.  They display the proper (i.e.,
+@code{read}-able) Scheme string @var{text} to stderr with format:
+
+@example
+@var{filename}:@var{lno}: @var{text}
+@end example
+
+@noindent
+The difference between them is that @code{c} only writes when given the
+command-line option @samp{--verbose}, whereas @code{C} writes
+unconditionally.
+@end deffn
+
+@deffn @tsindirective{} m module
+Aside from the current position of the input file, @samp{tsin} maintains
+one other piece of state: the order of the list of referenced modules
+read in from the archive, used for the @code{i} directive (described
+below).  The @code{m} directive moves @var{module} (a list of symbols,
+aka module name) to the head of this list.  Additionally, as a
+convenience, @samp{tsin} emits the line:
+
+@example
+@@set TSINCURMOD @var{module}
+@end example
+
+You can use @code{@@value@{TSINCURMOD@}} henceforth (until the next
+@code{m} directive) to stand for @var{module}.
+@end deffn
+
+@deffn @tsindirective{} i name [module [flags...]]
+This is the @dfn{interpolation} directive.  @samp{tsin} looks up the
+texinfo snippet with @var{name} and @var{module} and formats it to the
+output.  If @var{module} is omitted or @samp{-} (hyphen), @samp{tsin}
+searches the list of referenced modules.  If the found module
+@var{actual} is not the first, perform an implicit @code{m @var{actual}}
+(emitting @code{@@set TSINCURMOD @var{actual}}) prior to writing the
+rest of the output.
+
+If a reference cannot be resolved, @samp{tsin} writes a message to
+standard error.  Then, if given command-line option
+@samp{--error-if-missing}, @samp{tsin} exits failurefully.
+
+The @var{flags} are symbols that affect formatting (see below).
+@end deffn
+
+@subsubsection formatting
+
+On output, @samp{tsin} formats each texinfo snippet @var{ts} according
+to its category and other attributes (@pxref{ts-base}).
+
+@cindex output formatting, texinfo snippet
+@itemize
+@item
+@cindex titled text block, output format
+If @var{ts} has no category, check @var{flags} and output the @var{ts}
+name (the title of the titled text block) using the first flag, if
+specified, as a Texinfo heading command, followed by a blank line.
+As a special case, @samp{-} (hyphen) stands for @code{heading}.
+Then output the @var{ts} blurb and a newline, without further processing.
+For example, this input:
+
+@example
+(before)
+@@tsin i "Cool Stuff"
+@@tsin i "Cool Stuff" - section
+(after)
+@end example
+
+@noindent
+produces this output:
+
+@example
+(before)
+@var{blurb}
+@@section Cool Stuff
+
+@var{blurb}
+(after)
+@end example
+
+@item
+@cindex definition line, output format
+If @var{ts} has args, output @code{@@deffn}, otherwise @code{@@defvr}.
+This begins the @dfn{definition line}.
+
+@item
+Output the category, converted to a string (if necessary) and capitalized.
+Two examples:
+
+@example
+procedure @result{} "Procedure"
+"constant variable" @result{} "Constant Variable"
+@end example
+
+@item (if args)
+If @var{ts} includes a @code{sig} option, output that (string value)
+directly.  Otherwise output the args formatted according to the @var{req},
+@var{opt}, @var{var} specification (@var{ts} @code{sig}).  Basically,
+the first @var{req} argument names are displayed as-is; the next
+@var{opt} and @var{var} argument names are displayed with a leading
+square bracket; if @var{var} is non-zero, display @samp{@dots{}}; finish
+with the matching number of square brackets.  Here are some examples,
+assuming the argument names are @code{a}, @code{b}, @code{c}, etc.
+
+@example
+@var{n} 0 0 @result{} @math{arg_1 arg_2 @dots{} arg_n (@var{n} > 0)}
+0 0 0 @result{}
+0 0 1 @result{} [a...]
+0 1 0 @result{} [a]
+0 2 0 @result{} [a [b]]
+0 1 1 @result{} [a [b...]]
+0 2 1 @result{} [a [b [c...]]]
+4 2 0 @result{} a b c d [e [f]]
+@end example
+
+@cindex keyword arguments, output formatting
+If an argument name is a list, it undergoes further @dfn{keyword
+argument} processing, intended to reduce clutter on the definition line:
+
+@itemize
+@item
+In the definition line, output @verb{|@t{keyword value}@dots{}|} in
+place of the list, mixed in with the other arguments.
+
+@item
+Between the definition line and the @var{ts} blurb, output
+@code{@@cindex} entries, one line per list element, of the form:
+
+@example
+@@cindex @@t@{#:@var{keyword-arg-name}@}, @@t@{@var{procedure-name}@}
+@end example
+
+Note the @samp{#:} (hash, colon) prefix.  Also, you will need to include
+a concept index, or an index which includes concepts, in your document,
+for these entries to be useful (@pxref{Indices,,,texinfo,The GNU Texinfo
+Manual}).
+
+@cindex @t{no-kw-index}, flag for @t{@@tsin i}
+To disable @code{@@cindex} entries, specify flag @code{no-kw-index}.
+
+@item
+Output a comma-separated list of keyword arg names, indented with the
+leading text @samp{Keywords:} and a ragged right edge (should the list
+require more than one line)@footnote{Implementation Note: We render the
+keyword arg list with @code{@@example} instead of (say)
+@code{@@quotation} and @code{@@raggedright} because the latter is not
+yet (2010Q3) widely available.  This approach requires ``manual''
+filling, with fill column hardcoded to 72.  Obviously a Code Improvement
+Opportunity@dots{}}.
+
+@cindex @t{no-kw-list}, flag for @t{@@tsin i}
+@cindex @t{kw-sort}, flag for @t{@@tsin i}
+To disable this output, specify flag @code{no-kw-list}.  To output the
+list sorted (with @code{string<?}), specify flag @code{kw-sort}.
+@end itemize
+
+For example, given a procedure @code{foo} with one @var{req} arg, no
+@var{opt} args, and two @var{var} args with names @code{(a (b c d) e)},
+the initial output would be:
+
+@verbatim
+@deffn {Procedure} foo a [@t{keyword value}@dots{} [e@dots{}]]
+@cindex @t{#:b}, @t{foo}
+@cindex @t{#:c}, @t{foo}
+@cindex @t{#:d}, @t{foo}
+@example
+@r{Keywords:} b@r{,} c@r{,} d
+@end example
+@end verbatim
+
+@item
+Output the @var{ts} blurb, followed by a newline.
+
+@item
+Output the matching @code{@@end} (@code{deffn} or @code{defvr}) line.
+@end itemize
+
+@c ---------------------------------------------------------------------------
+@node    Support modules
+@section Support modules
+
+@menu
+* common::                      All modules use this one.
+* elide-dot-dotdot::            Cleaning up a filename.
+* file-newer-than::             Hey, make(1) is not the only smart one!
+* filenamez::                   Reading NUL-terminated filenames.
+* frisker::                     Grok the module interfaces of a body of files.
+* pke::                         Like @code{pk} to stderr.
+* read-string::                 Inverse of @code{object->string}.
+* scheme-scanner::              More than just @code{read}.
+* stemname::                    Like @code{basename}, with arbitrary extension.
+* ts-base::                     What @samp{tsar} and @samp{tsin} build upon.
+* write-string::                Like @code{write}, with some escaping.
+@end menu
+
+@c ---------------------------------------------------------------------------
+@node       common
+@subsection common
+
+@tsin m (guile-baux common)
+This module provides common procedures useful in a variety of contexts.
+
+@tsin i fs
+@tsin i fso
+@tsin i fse
+@tsin i die
+@tsin i check-hv
+@tsin i qop<-args
+
+@c ---------------------------------------------------------------------------
+@node       elide-dot-dotdot
+@subsection elide-dot-dotdot
+
+@tsin m (guile-baux elide-dot-dotdot)
+This module provides three procedures that operate on filename
+@dfn{components}, that is, parts between the @samp{/} (slash)
+characters.
+
+@tsin i filename-components
+@tsin i filename-components-append
+@tsin i elide-dot-dotdot
+
+@c ---------------------------------------------------------------------------
+@node       file-newer-than
+@subsection file-newer-than
+
+@tsin i file-newer-than
+
+@c ---------------------------------------------------------------------------
+@node       filenamez
+@subsection filenamez
+
+@tsin m (guile-baux filenamez)
+This module provides two procedures that read NUL- (i.e., @samp{#\nul},
+@samp{\0}) terminated filenames.  Many programs produce such lists.
+
+@tsin i read-filenamez
+@tsin i filenamez<-file
+
+@c ---------------------------------------------------------------------------
+@node       frisker
+@subsection frisker
+
+@tsin i frisker
+@tsin i mod-up-ls
+@tsin i mod-down-ls
+@tsin i mod-int?
+@tsin i edge-type
+@tsin i edge-up
+@tsin i edge-down
+
+@c ---------------------------------------------------------------------------
+@node       pke
+@subsection pke
+
+@tsin i pke
+
+@c ---------------------------------------------------------------------------
+@node       read-string
+@subsection read-string
+
+@tsin i read-string
+
+@c ---------------------------------------------------------------------------
+@node       scheme-scanner
+@subsection scheme-scanner
+
+This module provides the procedure @code{scheme-scanner}.
+
+@tsin i scheme-scanner
+
+@c ---------------------------------------------------------------------------
+@node       stemname
+@subsection stemname
+
+@tsin i stemname
+
+@c ---------------------------------------------------------------------------
+@node       ts-base
+@subsection ts-base
+
+@tsin m (guile-baux ts-base)
+This module provides procedures and constants used by the documentation
+munging programs.  The ``ts'' is short for @dfn{texinfo snippet}.
+@xref{tsar}, @xref{tsin}.
+
+@subsubsection two-part filename
+
+@tsin i unsplit
+
+@tsin i "texinfo snippet" - subsubsection
+
+@c TODO: All of this should be generated from the above @tsin.
+@deffn {Procedure} make-ts name module filename blurb category sig at options
+Return a new texinfo snippet.
+@end deffn
+
+@deffn {Procedure} ts:name ts
+@deffnx {Procedure} ts:module ts
+@deffnx {Procedure} ts:filename ts
+@deffnx {Procedure} ts:blurb ts
+@deffnx {Procedure} ts:category ts
+@deffnx {Procedure} ts:sig ts
+@deffnx {Procedure} ts:at ts
+@deffnx {Procedure} ts:options ts
+Return the specified field from texinfo snippet @var{ts}.
+@end deffn
+
+@tsin i "archive" - subsubsection
+
+@deffn {Procedure} make-ar coding dirs files modules items
+Return a new archive.
+@end deffn
+
+@deffn {Procedure} ar:coding ar
+@deffnx {Procedure} ar:dirs ar
+@deffnx {Procedure} ar:files ar
+@deffnx {Procedure} ar:modules ar
+@deffnx {Procedure} ar:items ar
+Return the specified field from archive @var{ar}.
+@end deffn
+
+@subsubsection constant variables
+
+@tsin i MAGIC
+@tsin i FINISH
+@tsin i FINISH-LEN
+
+@subsubsection other procedures
+
+@tsin i read-ar-file
+
+@c ---------------------------------------------------------------------------
+@node       write-string
+@subsection write-string
+
+@tsin i write-string
+
+@c ref.texh ends here

@@ -1,5 +1,16 @@
 2010-08-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	Initial commit: files to make documentation
+
+	* doc/GNUmakefile: New file.
+	* doc/fdl.texi: New file.
+	* doc/guile-baux.texi: New file.
+	* doc/ref.texh: New file.
+	* GNUmakefile (all): Add docs to prerequisites.
+	(docs): New target.
+
+2010-08-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	Initial commit: files to make guile-baux-tool
 
 	* guile-baux-tool.in: New file.
