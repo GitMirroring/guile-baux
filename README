@@ -1,0 +1,10 @@
+Guile-BAUX
+==========
+
+This directory contains Guile Scheme scripts and modules intended to be
+installed in your project's build-aux/, or equivalent dir specified by
+‘AC_CONFIG_AUX_DIR’ in configure.ac.
+
+In the spirit of gnulib (http://www.gnu.org/software/gnulib/), this package
+is not versioned and does not support "make install".  Full details are in
+the manual in the doc/ directory, which can be built using "make".
