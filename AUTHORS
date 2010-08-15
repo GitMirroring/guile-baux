@@ -1,0 +1,24 @@
+Thien-Thi Nguyen wrote:
+
+  GNUmakefile
+  doc/GNUmakefile
+  doc/guile-baux.texi
+  doc/ref.texh
+  guile-baux-tool.in
+  guile-baux/common.scm
+  guile-baux/elide-dot-dotdot.scm
+  guile-baux/file-newer-than.scm
+  guile-baux/filenamez.scm
+  guile-baux/frisk
+  guile-baux/frisker.scm
+  guile-baux/gbaux-do
+  guile-baux/inner-upstream
+  guile-baux/pke.scm
+  guile-baux/punify
+  guile-baux/read-string.scm
+  guile-baux/scheme-scanner.scm
+  guile-baux/stemname.scm
+  guile-baux/ts-base.scm
+  guile-baux/tsar
+  guile-baux/tsin
+  guile-baux/write-string.scm
