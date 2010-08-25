@@ -21,11 +21,13 @@ top = guile-baux
 
 info = $(addsuffix .info, $(top))
 pdf = $(addsuffix .pdf, $(top))
+html = $(addsuffix .html, $(top))
 
 all: info
 
 info: $(info)
 pdf: $(pdf)
+html: $(html)
 
 sup-texi = $(addsuffix .texi, version ref)
 
@@ -35,6 +37,9 @@ $(info) : %.info : %.texi $(sup-texi)
 $(pdf) : %.pdf : %.texi $(sup-texi)
 	texi2pdf $<
 	rm -f $*.{aux,cp,cps,fn,ky,log,pg,toc,tp,vr}
+
+$(html) : %.html : %.texi $(sup-texi)
+	makeinfo -o $@ --html --no-split $<
 
 get-origin = git remote -v | sed '/^origin\t/!d;s///;s|/\.$$|/|'
 canonical-origin := http://www.gnuvola.org/software/guile-baux.git
@@ -65,6 +70,6 @@ $(snippets): $(shell find ../guile-baux -type f \( -name '*.scm' -o -perm /+x \)
 	$(tsar) update -f $@ $?
 
 clean:
-	rm -f $(snippets) guile-baux.{aux,cp,cps,fn,info,ky,log,pdf,pg,toc,tp,vr}
+	rm -f $(snippets) $(top).{aux,cp,cps,fn,html,info,ky,log,pdf,pg,toc,tp,vr}
 
 # GNUmakefile ends here
