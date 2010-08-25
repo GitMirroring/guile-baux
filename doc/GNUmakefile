@@ -37,7 +37,7 @@ $(pdf) : %.pdf : %.texi $(sup-texi)
 	rm -f $*.{aux,cp,cps,fn,ky,log,pg,toc,tp,vr}
 
 get-origin = git remote -v | sed '/^origin\t/!d;s///;s|/\.$$|/|'
-canonical-origin := git://git.sv.gnu.org/guile-baux.git
+canonical-origin := http://www.gnuvola.org/software/guile-baux.git
 
 version.texi: ../ChangeLog
 	date -r $< +'@set UPDATED %F %T UTC' > $@
