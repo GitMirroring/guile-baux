@@ -584,20 +584,21 @@ is formatted for easy extraction (@pxref{tsar}).
     (lambda (string)
       (regexp-exec rx string))))
 
-(define ((scanner die?) filename)
-  (let ((p (open-input-file filename)))
-    (let loop ((line (read-line p)) (lno 1))
-      (define (more)
-        (loop (read-line p) (1+ lno)))
-      (cond ((eof-object? line)
-             (close-port p))
-            ((string-trailing-whitespace? line)
-             (fso "~A:~A: trailing whitespace!~%"
-                  filename lno)
-             (and die? (exit #f))
-             (more))
-            (else
-             (more))))))
+(define (scanner die?)
+  (lambda (filename)
+    (let ((p (open-input-file filename)))
+      (let loop ((line (read-line p)) (lno 1))
+        (define (more)
+          (loop (read-line p) (1+ lno)))
+        (cond ((eof-object? line)
+               (close-port p))
+              ((string-trailing-whitespace? line)
+               (fso "~A:~A: trailing whitespace!~%"
+                    filename lno)
+               (and die? (exit #f))
+               (more))
+              (else
+               (more)))))))
 @end example
 
 @section @code{main} procedure
@@ -657,17 +658,18 @@ exec $@{GUILE-guile@} -s $0 "$@@"
                (version . "1.0")
                (help . commentary)))
 
-(define ((count denom) filename)
-  (let ((p (open-input-file filename)))
-    (let loop ((n 0))
-      (let ((c (read-char p)))
-        (cond ((eof-object? c)
-               (close-port p)
-               (fso "~A: ~A~%" filename (/ n denom)))
-              (else
-               (loop (if (memq c '(#\( #\)))
-                         (1+ n)
-                         n))))))))
+(define (count denom)
+  (lambda (filename)
+    (let ((p (open-input-file filename)))
+      (let loop ((n 0))
+        (let ((c (read-char p)))
+          (cond ((eof-object? c)
+                 (close-port p)
+                 (fso "~A: ~A~%" filename (/ n denom)))
+                (else
+                 (loop (if (memq c '(#\( #\)))
+                           (1+ n)
+                           n)))))))))
 
 ;; "main"
 (let ((qop (qop<-args CL '((pairs (single-char #\p))))))
