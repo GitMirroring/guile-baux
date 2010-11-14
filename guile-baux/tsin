@@ -40,6 +40,7 @@ exec ${GUILE-guile} -e '(guile-baux tsin)' -s $0 "$@" # -*- scheme -*-
 ;;; Code:
 
 (define-module (guile-baux tsin)
+  #:export (main)
   #:use-module ((guile-baux common) #:select (fs fso fse die check-hv qop<-args))
   #:use-module ((guile-baux ts-base) #:select (ts:name
                                                ts:module

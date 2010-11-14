@@ -36,6 +36,7 @@ exec ${GUILE-guile} -e '(guile-baux inner-upstream)' -s $0 "$@" # -*- scheme -*-
 ;;; Code:
 
 (define-module (guile-baux inner-upstream)
+  #:export (main)
   #:use-module ((guile-baux read-string) #:select (read-string))
   #:use-module ((guile-baux frisker) #:select (frisker
                                                mod-up-ls mod-down-ls mod-int?

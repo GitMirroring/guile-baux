@@ -56,7 +56,7 @@ exec ${GUILE-guile} -e '(guile-baux frisk)' -s $0 "$@" # -*- scheme -*-
 ;;; Code:
 
 (define-module (guile-baux frisk)
-  #:export ()
+  #:export (main)
   #:use-module ((guile-baux frisker) #:select (frisker
                                                mod-up-ls mod-down-ls mod-int?
                                                edge-type edge-up edge-down))

@@ -48,6 +48,7 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
 ;;; Code:
 
 (define-module (guile-baux tsar)
+  #:export (main)
   #:use-module ((guile-baux common) #:select (fs fso fse die check-hv qop<-args))
   #:use-module ((guile-baux filenamez) #:select (read-filenamez))
   #:use-module ((guile-baux file-newer-than) #:select (file-newer-than))

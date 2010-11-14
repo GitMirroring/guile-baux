@@ -1,3 +1,13 @@
+2010-11-14  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	Export ‘main’ in scripts that use ‘-e ENTRY-POINT’.
+
+	* guile-baux/frisk (main): Export.
+	* guile-baux/inner-upstream: Likewise.
+	* guile-baux/punify: Likewise.
+	* guile-baux/tsar: Likewise.
+	* guile-baux/tsin: Likewise.
+
 2010-08-25  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[doc] Avoid ‘(define ((foo a) b) ...)’ in documentation.

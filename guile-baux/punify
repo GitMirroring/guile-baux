@@ -42,7 +42,7 @@ exec ${GUILE-guile} -e '(guile-baux punify)' -s $0 "$@" # -*- scheme -*-
 ;;; Code:
 
 (define-module (guile-baux punify)
-  #:export (write-punily write-line-punily)
+  #:export (main write-punily write-line-punily)
   #:use-module ((guile-baux common) #:select (check-hv qop<-args))
   #:use-module ((guile-baux write-string) #:select (write-string))
   #:use-module ((ice-9 q) #:select (make-q enq!)))
