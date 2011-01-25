@@ -554,10 +554,14 @@ that the procedure can be indexed.
 
 The module name here must coincide with the one in the script header.
 We @code{#:export} first, perhaps out of R6RS envy...
+We always export @code{main} because some versions of Guile
+require the entry point to be public, and doing so doesn't
+hurt those that don't.
 
 @example
 (define-module (guile-baux check-eol-ws)
-  #:export (string-trailing-whitespace?)
+  #:export (string-trailing-whitespace?
+            main)
   #:use-module ((guile-baux common)
                 #:select (fso check-hv qop<-args))
   #:use-module ((ice-9 rdelim)
