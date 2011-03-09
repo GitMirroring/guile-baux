@@ -1,3 +1,11 @@
+2011-03-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	New program module: as-C-char-array
+
+	* guile-baux/as-C-byte-array: New file.
+	* doc/ref.texh (Program modules): Add "as-C-byte-array" to menu.
+	(as-C-byte-array): New node/subsection.
+
 2011-01-25  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Document ‘main’ export requirement.

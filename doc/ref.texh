@@ -32,12 +32,42 @@ by a scheme module named @samp{(guile-baux @var{foo})}.
 Note that a program that exports items functions as a support module, as well.
 
 @menu
+* as-C-byte-array::             Format file contents as C code.
 * frisk::                       Display frisker results.
 * inner-upstream::              Display @samp{frisk -iu} output nicely.
 * punify::                      Write sexps with minimal whitespace.
 * tsar::                        Extract/aggregate texinfo snippets.
 * tsin::                        Interpolate texinfo snippets.
 @end menu
+
+@c ---------------------------------------------------------------------------
+@node       as-C-byte-array
+@subsection as-C-byte-array
+
+@cindex as-C-byte-array, program
+@c TODO: @tsin i "Usage" (guile-baux as-C-byte-array)
+Usage: @t{as-C-byte-array [options] [file...]}
+
+@noindent
+Write concatenated contents of @var{file}@dots{} as one C @code{uint8_t}
+array.  The array length is one more than the combined file sizes; its
+last element is always @code{\0} (i.e., @code{#\nul}).
+
+@multitable @columnfractions .01 .28 .71
+@item
+@tab    @verb{|-g, --global|}
+@tab    omit @code{static} qualifier
+@item
+@tab    @verb{|-t, --type NAME|}
+@tab    use type @var{name} @code{[uint8_t]}
+@item
+@tab    @verb{|-v, --var NAME|}
+@tab    use variable @var{name} @code{[bytes]}
+@end multitable
+
+This program is useful for embedding source code (e.g., for ``internal
+load'' implementation).  In such cases, you probably want to remove
+extraneous bits to make loading more efficient (@pxref{punify}).
 
 @c ---------------------------------------------------------------------------
 @node       frisk
