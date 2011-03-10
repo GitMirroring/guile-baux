@@ -1,6 +1,6 @@
 @c ref.texh                                     -*- texinfo -*-
 
-@c Copyright (C) 2010 Thien-Thi Nguyen
+@c Copyright (C) 2010, 2011 Thien-Thi Nguyen
 @c
 @c Permission is granted to copy, distribute and/or modify this document
 @c under the terms of the GNU Free Documentation License, Version 1.3 or
@@ -236,6 +236,9 @@ Options (defaults in square braces):
 @tab    @verb{|-z, --zstdin|}
 @tab    Read @t{NUL}-terminated filenames from stdin.
 @item
+@tab    @verb{|-l, --language NAME|}
+@tab    Prefix category with @var{name}.
+@item
 @tab    @verb{|-m, --default MOD|}
 @tab    Use @var{mod} for non-moduled items @t{[(guile-user)]}.
 @item
@@ -304,6 +307,15 @@ whitespace (space or tab), for example:
 @noindent
 In this case, the texinfo snippet name is @var{title} (a string) and the
 category @code{#f}, and options are not recognized.
+
+@tsin i "categories" - subsubsection
+
+These categories are a good fit for documenting pure-Scheme programs and
+libraries.  In the case where Scheme code is mixed with other (typically,
+C language) code, you can use the command-line option @samp{--language}
+to prefix the category with a name useful for disambiguating the mixed
+interfaces.  For example, specifying @samp{-l scheme} results in
+@code{scheme syntax}, @code{scheme procedure}, and so on.
 
 @subsubsection aggregation
 

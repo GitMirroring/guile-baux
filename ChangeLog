@@ -1,3 +1,16 @@
+2011-03-10  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	New tsar option: -l, --language NAME
+
+	* guile-baux/tsar (categories): New titled comment block.
+	(process-file): Take arg LANGUAGE; if non-‘#f’,
+	use it as the prefix for the computed category.
+	(run): Take arg LANGUAGE; update call to ‘process-file’.
+	(main/qop): Update call to ‘run’.
+	(main): Add option ‘language’.
+	* doc/ref.texh (tsar): Update usage; add @tsin
+	for "categories"; document new command-line option.
+
 2011-03-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	New program module: as-C-char-array

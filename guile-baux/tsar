@@ -3,7 +3,7 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
 !#
 ;;; tsar --- Extract/aggregate texinfo snippets from Scheme files
 
-;; Copyright (C) 2010 Thien-Thi Nguyen
+;; Copyright (C) 2010, 2011 Thien-Thi Nguyen
 ;;
 ;; This program is free software; you can redistribute it and/or
 ;; modify it under the terms of the GNU General Public License as
@@ -39,6 +39,7 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
 ;;  -f, --file ARCHIVE   -- Operate on ARCHIVE.
 ;;  -c, --coding CODING  -- Use encoding CODING [binary].
 ;;  -z, --zstdin         -- Read NUL-terminated filenames from stdin.
+;;  -l, --language NAME  -- Prefix category with NAME.
 ;;  -m, --default MOD    -- Use MOD for non-moduled items [(guile-user)].
 ;;  -v, --verbose        -- Display information to stderr.
 ;;
@@ -211,13 +212,44 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
               (anon-proc-info (car (last-pair form))))
              (else #f))))
 
+;; {categories}
+;;
+;; With the exception of @code{expression}, categories are all
+;; definitions of some type or other.
+;;
+;; @table @code
+;; @item syntax
+;; A macro definition, recognized by @code{defmacro},
+;; @code{defmacro-public}, @code{defmacro*}, @code{defmacro*-public},
+;; or @code{define-syntax}.
+;;
+;; @item procedure
+;; A procedure definition, recognized by either:@*
+;; @code{(define (@var{name} @dots{}) @dots{})} or
+;; @code{(define @dots{} (lambda @dots{}))}, i.e., a definition
+;; with the last (recursively extracted) element of the sequence a
+;; @code{lambda} form.
+;;
+;; In the place of @code{define}, there may be instead
+;; @code{define-public}, @code{define*} or @code{define*-public}.
+;; In the place of @code{lambda}, there may be instead @code{lambda*}.
+;;
+;; @item define-module
+;; A @code{define-module} form.
+;;
+;; @item define
+;; @itemx define-public
+;; A definition that doesn't fit elsewhere.
+;;
+;; @item expression
+;; A non-definition form or literal.
+;; @end table
+
 ;; Return details of @var{form} as an alist, with symbolic keys:
 ;;
 ;; @table @code
 ;; @item category
-;; A symbol, one of: @code{expression}, @code{define},
-;; @code{define-public}, @code{define-module}, @code{syntax},
-;; @code{procedure}.
+;; The category, a symbol.
 ;;
 ;; @item name
 ;; The value is a symbol for definitions, and @code{#f}
@@ -455,7 +487,7 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
         ;; rv
         (list->vector (append! rov names)))))
 
-(define (process-file explain default-module filename split)
+(define (process-file explain language default-module filename split)
   (let* ((current-module default-module)
          (all-modules '())
          (items '()))
@@ -481,7 +513,10 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
         (pile! (make-ts
                 name current-module split
                 (string-trim-both (string-join blurb-ls "\n") #\newline)
-                category args
+                (if language
+                    (fs "~A ~A" language category)
+                    category)
+                args
                 (list->vector (assq-ref (cdr form) 'at))
                 options)
                items))
@@ -623,7 +658,7 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
                 (display FINISH))
               neck blurbs)))
 
-(define (run cmd bummer explain on-disk coding default-module input)
+(define (run cmd bummer explain on-disk coding language default-module input)
   (or (memq cmd '(create update rescan concat))
       (bummer "unknown command: ~A" cmd))
   (let ((update? (memq cmd '(update rescan)))
@@ -691,7 +726,8 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
              (set! all (remove! (lambda (ts)
                                   (equal? split (ts:filename ts)))
                                 all)))
-        (let-values (((modules items) (process-file explain default-module
+        (let-values (((modules items) (process-file explain language
+                                                    default-module
                                                     filename split)))
           (cond ((pair? items)
                  (set! mods (lset-union equal? mods modules))
@@ -741,6 +777,8 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
          (qop 'file)
          ;; coding
          (or (qop 'coding string->symbol) 'binary)
+         ;; language
+         (qop 'language)
          ;; default-module
          (or (qop 'default read-string)
              '(guile-user))
@@ -761,6 +799,7 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
    (qop<-args args '((coding (single-char #\c) (value #t))
                      (file (single-char #\f) (value #t))
                      (zstdin (single-char #\z))
+                     (language (single-char #\l) (value #t))
                      (default (single-char #\m) (value #t))
                      (verbose (single-char #\v))))))
 
