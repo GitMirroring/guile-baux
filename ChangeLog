@@ -1,3 +1,11 @@
+2011-04-16  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	New support module: temporary-file
+
+	* guile-baux/temporary-file.scm: New file.
+	* doc/ref.texh (Support modules): Add "temporary-file" to menu.
+	(temporary-file): New node/subsection.
+
 2011-03-10  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	New tsar option: -l, --language NAME

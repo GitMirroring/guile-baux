@@ -577,6 +577,7 @@ Output the matching @code{@@end} (@code{deffn} or @code{defvr}) line.
 * stemname::                    Like @code{basename}, with arbitrary extension.
 * ts-base::                     What @samp{tsar} and @samp{tsin} build upon.
 * write-string::                Like @code{write}, with some escaping.
+* temporary-file::              I/O port to auto-managed filesystem space.
 @end menu
 
 @c ---------------------------------------------------------------------------
@@ -721,5 +722,11 @@ Return the specified field from archive @var{ar}.
 @subsection write-string
 
 @tsin i write-string
+
+@c ---------------------------------------------------------------------------
+@node       temporary-file
+@subsection temporary-file
+
+@tsin i temporary-file
 
 @c ref.texh ends here
