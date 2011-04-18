@@ -1,3 +1,10 @@
+2011-04-18  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	New (guile-baux ts-base) proc: split-filename
+
+	* guile-baux/ts-base.scm (split-filename): New proc, exported.
+	* doc/ref.texh (ts-base): Add @tsin ‘split-filename’.
+
 2011-04-16  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	New support module: temporary-file

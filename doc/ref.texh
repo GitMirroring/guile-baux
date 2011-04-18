@@ -673,6 +673,7 @@ munging programs.  The ``ts'' is short for @dfn{texinfo snippet}.
 
 @subsubsection two-part filename
 
+@tsin i split-filename
 @tsin i unsplit
 
 @tsin i "texinfo snippet" - subsubsection

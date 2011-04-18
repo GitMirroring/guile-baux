@@ -20,7 +20,8 @@
 ;;; Code:
 
 (define-module (guile-baux ts-base)
-  #:export (unsplit
+  #:export (split-filename
+            unsplit
 
             make-ts
             ts:name ts:module ts:filename ts:blurb
@@ -37,6 +38,14 @@
   #:use-module ((ice-9 rdelim) #:select (read-line))
   #:use-module ((ice-9 regex) #:select (match:substring))
   #:use-module ((ice-9 rw) #:select (read-string!/partial)))
+
+;; Split @var{filename} into its directory and non-directory portions.
+;; Return a pair @code{(@var{dir} . @var{non-dir})}, where @var{dir}
+;; always ends with @samp{/} (slash).
+;;
+(define (split-filename filename)
+  (cons (string-append (dirname filename) "/")
+        (basename filename)))
 
 ;; Return a new string made from appending the @sc{car}
 ;; and @sc{cdr} of @var{pair} (both strings).
