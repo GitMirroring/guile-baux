@@ -575,7 +575,8 @@ Output the matching @code{@@end} (@code{deffn} or @code{defvr}) line.
 * read-string::                 Inverse of @code{object->string}.
 * scheme-scanner::              More than just @code{read}.
 * stemname::                    Like @code{basename}, with arbitrary extension.
-* ts-base::                     What @samp{tsar} and @samp{tsin} build upon.
+* ts-base::                     What other @samp{ts*} offerings build upon.
+* ts-output::                   Serialization support.
 * write-string::                Like @code{write}, with some escaping.
 * temporary-file::              I/O port to auto-managed filesystem space.
 @end menu
@@ -717,6 +718,12 @@ Return the specified field from archive @var{ar}.
 @subsubsection other procedures
 
 @tsin i read-ar-file
+
+@c ---------------------------------------------------------------------------
+@node       ts-output
+@subsection ts-output
+
+@tsin i write-ar
 
 @c ---------------------------------------------------------------------------
 @node       write-string

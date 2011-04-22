@@ -1,3 +1,11 @@
+2011-04-22  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	New support module: ts-output
+
+	* guile-baux/ts-output.scm: New file.
+	* doc/ref.texh (Support modules): Add "ts-output" to menu.
+	(ts-output): New node/subsection.
+
 2011-04-18  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	New (guile-baux ts-base) proc: split-filename
