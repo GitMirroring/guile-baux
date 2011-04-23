@@ -735,6 +735,7 @@ Return the specified field from archive @var{ar}.
 @node       temporary-file
 @subsection temporary-file
 
+@tsin i unlink-port-filename
 @tsin i temporary-file
 
 @c ref.texh ends here

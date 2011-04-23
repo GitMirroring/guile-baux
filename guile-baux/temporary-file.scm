@@ -20,7 +20,23 @@
 ;;; Code:
 
 (define-module (guile-baux temporary-file)
-  #:export (temporary-file))
+  #:export (unlink-port-filename
+            temporary-file))
+
+;; Remove the filename associated with @var{port} from the filesystem.
+;; Optional arg @var{close?} non-@code{#f} means do @code{close-port}
+;; as well (prior to the actual unlink operation).
+;;
+;;-args: (- 1 0)
+;;
+(define (unlink-port-filename port . close?)
+  (let ((filename (port-filename port)))
+    (and (pair? close?)
+         (car close?)
+         (close-port port))
+    (and (string? filename)
+         (file-exists? filename)
+         (delete-file filename))))
 
 ;; Return an input/output port to a unique temporary file named
 ;; using the directory prefix @code{P_tmpdir} defined in
@@ -53,10 +69,7 @@
   (define (fake port)
 
     (define (zonk!)
-      (let ((filename (port-filename port)))
-        (and (string? filename)
-             (file-exists? filename)
-             (delete-file filename)))
+      (unlink-port-filename port)
       #t)
 
     ;; Unlink immediately, ...
