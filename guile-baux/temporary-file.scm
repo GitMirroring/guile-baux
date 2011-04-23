@@ -21,6 +21,7 @@
 
 (define-module (guile-baux temporary-file)
   #:export (unlink-port-filename
+            unique-i/o-file-port
             temporary-file))
 
 ;; Remove the filename associated with @var{port} from the filesystem.
@@ -38,6 +39,33 @@
          (file-exists? filename)
          (delete-file filename))))
 
+;; Return a new i/o port opened on a file named using string
+;; @var{base}.  The actual assigned filename, which can be
+;; retrieved using @code{port-filename}, is @var{base} appended
+;; with six random characters.  Optional arg @var{suffix} is a
+;; string to append to the assigned filename.  For example:
+;;
+;; @lisp
+;; (define p (unique-i/o-file-port "/tmp/foo-" ".c"))
+;; (port-filename p)
+;; @result{} "/tmp/foo-hoQtxh.c"
+;; @end lisp
+;;
+;; Implementation/portability note: This procedure is a wrapper
+;; around @code{mkstemp} and @code{mkstemp!} (tried in that order).
+;;
+;;-args: (- 1 0)
+;;
+(define (unique-i/o-file-port base . suffix)
+  (let ((port (or (false-if-exception (mkstemp base))
+                  (mkstemp! (string-append base "XXXXXX")))))
+    (or (null? suffix)
+        (let* ((old (port-filename port))
+               (new (string-append old (car suffix))))
+          (rename-file old new)
+          (set-port-filename! port new)))
+    port))
+
 ;; Return an input/output port to a unique temporary file named
 ;; using the directory prefix @code{P_tmpdir} defined in
 ;; @file{stdio.h}.  The file is automatically deleted when the
@@ -46,7 +74,7 @@
 ;; the default directory prefix.
 ;;
 ;; Implementation/portability note: This procedure is a wrapper
-;; around @code{tmpfile}, @code{mkstemp} and @code{mkstemp!} (tried
+;; around @code{tmpfile} and @code{unique-i/o-file-port} (tried
 ;; in that order), falling back to a ``manual'' implementation if
 ;; all else fails.  The filename portion of the prefix (i.e., the
 ;; non-directory part) is unspecified for @code{tmpfile}; for the
@@ -82,8 +110,7 @@
     port)
 
   (or (false-if-exception (tmpfile))
-      (false-if-exception (fake (mkstemp (base "."))))
-      (false-if-exception (fake (mkstemp! (base ".XXXXXX"))))
+      (false-if-exception (fake (unique-i/o-file-port (base "."))))
       ;; If the last fallback throws an exception, don't mask it.
       (fake (let* ((now (gettimeofday))
                    (big (* (getpid) (car now) (if (zero? (cdr now))

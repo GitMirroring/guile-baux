@@ -1,5 +1,14 @@
 2011-04-23  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	New (guile-baux temporary-file) proc: unique-i/o-file-port
+
+	* guile-baux/temporary-file.scm
+	(unique-i/o-file-port): New proc, exported.
+	(temporary-file): Use ‘unique-i/o-file-port’.
+	* doc/ref.texh (temporary-file): Add @tsin ‘unlink-port-filename’.
+
+2011-04-23  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	New (guile-baux temporary-file) proc: unlink-port-filename
 
 	* guile-baux/temporary-file.scm
