@@ -723,6 +723,7 @@ Return the specified field from archive @var{ar}.
 @node       ts-output
 @subsection ts-output
 
+@tsin i extract-options-deleting!
 @tsin i write-ar
 
 @c ---------------------------------------------------------------------------

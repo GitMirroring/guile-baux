@@ -1,3 +1,12 @@
+2011-04-24  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	New (guile-baux ts-output) proc: extract-options-deleting!
+
+	* guile-baux/ts-output.scm:
+	Use modules (srfi srfi-13), (ice-9 regex).
+	(extract-options-deleting!): New proc, exported.
+	* doc/ref.texh (ts-output): Add @tsin ‘extract-options-deleting!’.
+
 2011-04-23  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	New (guile-baux temporary-file) proc: unique-i/o-file-port

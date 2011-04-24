@@ -20,7 +20,8 @@
 ;;; Code:
 
 (define-module (guile-baux ts-output)
-  #:export (write-ar)
+  #:export (extract-options-deleting!
+            write-ar)
   #:use-module ((guile-baux common) #:select (fs))
   #:use-module ((guile-baux ts-base) #:select (ts:blurb
                                                ts:filename ts:category
@@ -32,8 +33,37 @@
   #:use-module ((guile-baux temporary-file) #:select (temporary-file))
   #:use-module ((srfi srfi-1) #:select (fold
                                         append-map!))
+  #:use-module ((srfi srfi-13) #:select (string-trim-right))
+  #:use-module ((ice-9 regex) #:select (match:substring
+                                        match:suffix))
   #:use-module ((ice-9 rw) #:select (read-string!/partial
                                      write-string/partial)))
+
+;; Return an alist of options destructively extracted from @var{ls}, a
+;; list of strings, each ending in @code{#\newline}.  An option line
+;; begins with @samp{-} (hyphen), followed by a Scheme symbol (the
+;; @dfn{key}), @samp{:} (colon), and one or more spaces.  The rest of
+;; the line (sans trailing whitespace) constitutes the @dfn{value} (a
+;; string).
+;;
+;; Note that if the first element of @var{ls} is an option line,
+;; it will fail to be removed from @var{ls}.
+;;
+(define extract-options-deleting!
+  (let ((rx (make-regexp "^-([^ :]+): +")))
+    ;; extract-options-deleting!
+    (lambda (ls)
+      (let loop ((ls (cons #f ls)) (opts '()))
+        (cond ((null? (cdr ls))
+               opts)
+              ((regexp-exec rx (cadr ls))
+               => (lambda (m)
+                    (set-cdr! ls (cddr ls))
+                    (loop ls (acons (string->symbol (match:substring m 1))
+                                    (string-trim-right (match:suffix m))
+                                    opts))))
+              (else
+               (loop (cdr ls) opts)))))))
 
 ;; Return a procedure to measure the actual on-disk byte-length of up
 ;; to @var{count} strings (as output via @code{display}), and also
