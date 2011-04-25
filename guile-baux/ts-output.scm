@@ -83,7 +83,7 @@
 ;; @item reflow @var{port} @var{list}
 ;; Send each string in the @var{list} to @var{port}.
 ;; @end table
-;;
+
 (define (reality count)
 
   ;; Adapted from Guile 1.4.x ‘read-string!/partial/never-fewer’,
