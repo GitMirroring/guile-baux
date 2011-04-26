@@ -1,5 +1,15 @@
 2011-04-26  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[int] Use ‘extract-options-deleting!’ more.
+
+	* guile-baux/tsar: Import ‘extract-options-deleting!’;
+	don't import ‘match:suffix’.
+	(option-prefix): Delete proc.
+	(process-file extract-options-deleting): Likewise.
+	(process-file acc-maybe): Use ‘extract-options-deleting!’.
+
+2011-04-26  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	New program module: c-tsar
 
 	* guile-baux/c-tsar: New file.

@@ -65,9 +65,9 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
                                                ar:modules ar:items
                                                MAGIC FINISH FINISH-LEN
                                                read-ar-file))
+  #:use-module ((guile-baux ts-output) #:select (extract-options-deleting!))
   #:use-module ((ice-9 and-let-star) #:select (and-let*))
-  #:use-module ((ice-9 regex) #:select (match:suffix
-                                        match:substring))
+  #:use-module ((ice-9 regex) #:select (match:substring))
   #:use-module ((srfi srfi-1) #:select (lset-union
                                         fold
                                         member
@@ -375,14 +375,6 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
                             string-length
                             (error "cannot determine suitable ‘string-byte-len’")))
 
-(define option-prefix
-  (let ((rx (make-regexp "^-([-A-Za-z]+):[ \t]*")))
-    (lambda (s)
-      (and=> (regexp-exec rx s)
-             (lambda (m)
-               (cons (string->symbol (match:substring m 1))
-                     (match:suffix m)))))))
-
 ;; ☡: Like Common Lisp @code{push} (☡!).
 ;;
 (define-macro (pile! object place)
@@ -492,17 +484,6 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
          (all-modules '())
          (items '()))
 
-    (define (extract-options-deleting ls)
-      (let loop ((ls (cons #f ls)) (opts '()))
-        (cond ((null? (cdr ls))
-               opts)
-              ((option-prefix (cadr ls))
-               => (lambda (pair)
-                    (set-cdr! ls (cddr ls))
-                    (loop ls (cons pair opts))))
-              (else
-               (loop (cdr ls) opts)))))
-
     (define (extract type field x)
       (and (eq? type (car x))
            (assq-ref (cdr x) field)))
@@ -540,7 +521,7 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
             (set! current-module (cadr sexp))
             (and-let* ((comment (extract 'comment 'text-list stash))
                        ((zero? (cadr (extract 'comment 'at stash))))
-                       (options (extract-options-deleting comment))
+                       (options (extract-options-deleting! comment))
                        ;; Don't bother with non-definitions, for now.
                        (name (detail 'name)))
               (pile?! current-module all-modules)
