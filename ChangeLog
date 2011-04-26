@@ -1,3 +1,11 @@
+2011-04-26  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	New program module: c-tsar
+
+	* guile-baux/c-tsar: New file.
+	* doc/ref.texh (Program modules): Add "c-tsar" to menu.
+	(c-tsar): New node/subsection.
+
 2011-04-24  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	New (guile-baux ts-output) proc: extract-options-deleting!
