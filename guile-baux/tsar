@@ -50,26 +50,22 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
 
 (define-module (guile-baux tsar)
   #:export (main)
-  #:use-module ((guile-baux common) #:select (fs fso fse die check-hv qop<-args))
+  #:use-module ((guile-baux common) #:select (fs fse die check-hv qop<-args))
   #:use-module ((guile-baux filenamez) #:select (read-filenamez))
   #:use-module ((guile-baux file-newer-than) #:select (file-newer-than))
   #:use-module ((guile-baux read-string) #:select (read-string))
   #:use-module ((guile-baux scheme-scanner) #:select (scheme-scanner))
   #:use-module ((guile-baux ts-base) #:select (make-ts
                                                ts:name ts:module ts:filename
-                                               ts:blurb ts:category ts:sig
-                                               ts:at ts:options
+                                               ts:category
                                                unsplit
                                                make-ar
-                                               ar:coding ar:dirs ar:files
-                                               ar:modules ar:items
-                                               MAGIC FINISH FINISH-LEN
                                                read-ar-file))
-  #:use-module ((guile-baux ts-output) #:select (extract-options-deleting!))
+  #:use-module ((guile-baux ts-output) #:select (extract-options-deleting!
+                                                 write-ar))
   #:use-module ((ice-9 and-let-star) #:select (and-let*))
   #:use-module ((ice-9 regex) #:select (match:substring))
   #:use-module ((srfi srfi-1) #:select (lset-union
-                                        fold
                                         member
                                         take
                                         drop
@@ -78,7 +74,6 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
                                         filter!))
   #:use-module ((srfi srfi-11) #:select (let-values))
   #:use-module ((srfi srfi-13) #:select (string-join
-                                         string-prefix-length
                                          string-trim-both)))
 
 ;; Filter @var{forms}, combining contiguous comment forms that have the
@@ -366,15 +361,6 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
     ;; rv
     alist))
 
-;; Runtime-checked alias for a procedure that gives the byte length
-;; of a string.  Try @code{string-length} first.
-;;
-;;-type: procedure
-;;
-(define string-byte-len (if (= 3 (string-length "☡"))
-                            string-length
-                            (error "cannot determine suitable ‘string-byte-len’")))
-
 ;; ☡: Like Common Lisp @code{push} (☡!).
 ;;
 (define-macro (pile! object place)
@@ -550,95 +536,6 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
                          items)))
     (values all-modules items)))
 
-(define (write-ar ar)
-
-  (define (find-root-directory dirs)
-    (if (null? dirs)
-        ""
-        (fold (lambda (dir root)
-                (substring root 0 (string-prefix-length root dir)))
-              (car dirs)
-              (cdr dirs))))
-
-  (define (write-block count ls)
-    (fso "~A~A~%" #\np count)
-    (for-each (lambda (x)
-                (write x)
-                (newline))
-              ls))
-
-  (define (neck-info idx-of)
-    (define (f-squashed ts)
-      (idx-of (ts:filename ts)))
-    (lambda (ts blurb-size)
-      (with-output-to-string
-        (lambda ()
-          (fso "~A~S~%"
-               #\np
-               (list blurb-size
-                     (f-squashed  ts)
-                     (ts:category ts)
-                     (ts:sig      ts)
-                     (ts:at       ts)
-                     (ts:options  ts)))))))
-
-  (let* ((dirs    (ar:dirs ar))
-         (files   (ar:files ar))
-         (modules (ar:modules ar))
-         (d-count (length dirs))
-         (f-count (length files))
-         (m-count (length modules))
-         (idx-of  (let ((ht (make-hash-table)))
-                    (define (idx! len ls)
-                      (for-each (lambda (x i)
-                                  (hash-set! ht x i))
-                                ls (iota len)))
-                    (idx! d-count dirs)
-                    (idx! f-count files)
-                    (idx! m-count modules)
-                    (lambda (x)
-                      (hash-ref ht x))))
-         (root    (find-root-directory dirs))
-         (items   (ar:items ar))
-         (blurbs  (map ts:blurb items))
-         (b-len   (map string-byte-len blurbs))
-         (neck    (map (neck-info idx-of) items b-len)))
-    (fso "~A~A ; -*- mode: ~A; coding: ~A; -*-~%"
-         MAGIC (integer->char 1)
-         'text (ar:coding ar))
-    (fso "~S~%" root)
-    (write-block d-count (map (let ((redundant (string-byte-len root)))
-                                (lambda (s)
-                                  (substring s redundant)))
-                              dirs))
-    (write-block f-count (map (lambda (split)
-                                (cons (idx-of (car split))
-                                      (cdr split)))
-                              files))
-    (write-block m-count modules)
-    (write-block (length items)
-                 (map (lambda (ofs ts)
-                        (list* ofs
-                               (idx-of (ts:module ts))
-                               (ts:name ts)))
-                      ;; ofs
-                      (reverse!
-                       (cdr (fold (lambda (s b-len so-far)
-                                    (cons (+ (car so-far)
-                                             (string-byte-len s)
-                                             b-len
-                                             FINISH-LEN)
-                                          so-far))
-                                  (list 0)
-                                  neck b-len)))
-                      ;; ts
-                      items))
-    (for-each (lambda (neck blurb)
-                (display neck)
-                (display blurb)
-                (display FINISH))
-              neck blurbs)))
-
 (define (run cmd bummer explain on-disk coding language default-module input)
   (or (memq cmd '(create update rescan concat))
       (bummer "unknown command: ~A" cmd))
@@ -736,10 +633,9 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
                            (map unsplit files))
                   input))
 
-    (with-output-to-port (or (and=> on-disk open-output-file)
-                             (current-output-port))
-      (lambda ()
-        (write-ar (make-ar coding dirs files mods all))))))
+    (write-ar (make-ar coding dirs files mods all)
+              (or (and=> on-disk open-output-file)
+                  (current-output-port)))))
 
 (define (main/qop me qop)
   (define (bummer s . rest)

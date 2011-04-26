@@ -1,5 +1,16 @@
 2011-04-26  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[int] Use ‘write-ar’ more.
+
+	* guile-baux/tsar: Don't import ‘fso’, ‘ts:blurb’, ‘ts:sig’,
+	‘ts:at’, ‘ts:options’, ‘ar:coding’, ‘ar:dirs’, ‘ar:files’,
+	‘ar:modules’, ‘ar:items’, ‘MAGIC’, ‘FINISH’, ‘FINISH-LEN’;
+	‘fold’, ‘string-prefix-length’; import ‘write-ar’.
+	(string-byte-len, write-ar): Delete procs.
+	(run): Use imported ‘write-ar’.
+
+2011-04-26  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[int] Use ‘extract-options-deleting!’ more.
 
 	* guile-baux/tsar: Import ‘extract-options-deleting!’;
