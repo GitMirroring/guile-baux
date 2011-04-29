@@ -1,3 +1,11 @@
+2011-04-29  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	New support module: forms-from
+
+	* guile-baux/forms-from.scm: New file.
+	* doc/ref.texh (Support modules): Add "forms-from" to menu.
+	(forms-from): New node/subsection.
+
 2011-04-26  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[int] Use ‘write-ar’ more.

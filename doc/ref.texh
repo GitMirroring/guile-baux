@@ -815,6 +815,7 @@ unlike @samp{tsar}, does not provide the @samp{concat} command.)
 
 @menu
 * common::                      All modules use this one.
+* forms-from::                  List forms @code{read} from various places.
 * elide-dot-dotdot::            Cleaning up a filename.
 * file-newer-than::             Hey, make(1) is not the only smart one!
 * filenamez::                   Reading NUL-terminated filenames.
@@ -842,6 +843,18 @@ This module provides common procedures useful in a variety of contexts.
 @tsin i die
 @tsin i check-hv
 @tsin i qop<-args
+
+@c ---------------------------------------------------------------------------
+@node       forms-from
+@subsection forms-from
+
+@tsin m (guile-baux forms-from)
+This module provides procedures to @code{read} forms from various places,
+useful for configuration files and other small, well-defined data sets.
+@xref{scheme-scanner}, for more fanciness.
+
+@tsin i forms<-port
+@tsin i forms<-file
 
 @c ---------------------------------------------------------------------------
 @node       elide-dot-dotdot
