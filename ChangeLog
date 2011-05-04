@@ -1,3 +1,11 @@
+2011-05-04  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	New support module: alist-from-plist
+
+	* guile-baux/alist-from-plist.scm: New file.
+	* doc/ref.texh (Support modules): Add "alist-from-plist" to menu.
+	(alist-from-plist): New node/subsection.
+
 2011-04-29  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	New support module: forms-from

@@ -816,6 +816,7 @@ unlike @samp{tsar}, does not provide the @samp{concat} command.)
 @menu
 * common::                      All modules use this one.
 * forms-from::                  List forms @code{read} from various places.
+* alist-from-plist::            Convert @code{(p1 v1 @dots{})} to an alist.
 * elide-dot-dotdot::            Cleaning up a filename.
 * file-newer-than::             Hey, make(1) is not the only smart one!
 * filenamez::                   Reading NUL-terminated filenames.
@@ -855,6 +856,15 @@ useful for configuration files and other small, well-defined data sets.
 
 @tsin i forms<-port
 @tsin i forms<-file
+
+@c ---------------------------------------------------------------------------
+@node       alist-from-plist
+@subsection alist-from-plist
+
+@tsin m (guile-baux alist-from-plist)
+This module provides the procedure @code{alist<-plist}.
+
+@tsin i alist<-plist
 
 @c ---------------------------------------------------------------------------
 @node       elide-dot-dotdot
