@@ -54,6 +54,8 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
   #:use-module
   ((guile-baux common) #:select (fs fso fse die check-hv qop<-args))
   #:use-module
+  ((guile-baux a-dash-dash-b) #:select (a-dash-dash-b))
+  #:use-module
   ((guile-baux read-string) #:select (read-string))
   #:use-module
   ((guile-baux temporary-file) #:select (unlink-port-filename
@@ -681,9 +683,7 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
                    (help . commentary)))
   ;; Unfortunately, ‘getopt-long’ discards the "--" so we need to
   ;; "manually" split the args as PROGRAM-ARGS "--" CPP-OPTIONS.
-  (let-values (((program-args etc) (break (lambda (x)
-                                            (string=? "--" x))
-                                          args)))
+  (let-values (((program-args cpp-options) (a-dash-dash-b args)))
     (main/qop
      (qop<-args program-args
                 '((coding   (value #t) (single-char #\c))
@@ -692,9 +692,6 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
                   (file     (value #t) (single-char #\f))
                   (language (value #t) (single-char #\l))
                   (verbose             (single-char #\v))))
-     (if (null? etc)
-         etc
-         ;; Omit "--" from the CPP-OPTIONS.
-         (cdr etc)))))
+     cpp-options)))
 
 ;;; c-tsar ends here

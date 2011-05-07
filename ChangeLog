@@ -1,5 +1,12 @@
 2011-05-07  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[int] Use ‘a-dash-dash-b’ more.
+
+	* guile-baux/c-tsar: Import ‘a-dash-dash-b’.
+	(main): Use ‘a-dash-dash-b’.
+
+2011-05-07  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	New program module: c2x
 
 	* guile-baux/c2x: New file.
