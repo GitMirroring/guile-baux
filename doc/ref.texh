@@ -39,6 +39,7 @@ Note that a program that exports items functions as a support module, as well.
 * tsar::                        Extract/aggregate texinfo snippets.
 * tsin::                        Interpolate texinfo snippets.
 * c-tsar::                      Like @samp{tsar}, for C source code.
+* c2x::                         Extract/condense init code from C.
 @end menu
 
 @c ---------------------------------------------------------------------------
@@ -808,6 +809,121 @@ values.
 
 @xref{tsar}, for a description of this phase.  (However, @samp{c-tsar},
 unlike @samp{tsar}, does not provide the @samp{concat} command.)
+
+@c ---------------------------------------------------------------------------
+@node       c2x
+@subsection c2x
+
+@cindex c2x, program
+
+@subsubsection command
+@c TODO: @tsin i "Usage" (guile-baux c2x)
+Usage: @t{c2x [options] infile -- [cpp-options]}
+
+@noindent
+Process @var{infile} using the C preprocessor.
+Write output to a file or to the standard output when
+no filename has been specified or when the filename is "-".
+If there are errors during processing, delete the output file
+and exit with non-zero status.
+
+@noindent
+Options (defaults in square braces):
+
+@multitable @columnfractions .01 .28 .71
+@item
+@tab    @verb{|-o, --output OUTFILE|}
+@tab    Write to @var{outfile} [stdout].
+@item
+@tab    @verb{|    --cpp PROGRAM|}
+@tab    Use @var{program} to preprocess (see below).
+@item
+@tab    @verb{|-d, --dumb|}
+@tab    Inhibit condensation pass.
+@end multitable
+
+@noindent
+The default C preprocessor is taken as either the value of
+env var @code{CPP}, or @samp{cpp}.  You can specify a program
+with args for @var{program} (e.g., @samp{gcc -E}).
+
+@subsubsection C preprocessor
+
+Extraction is done by applying the C pre-processor to @var{infile} along
+with @var{cpp-options}@footnote{Note the @samp{--} (dash-dash) used to
+separate the program arguments from the @var{cpp-options}.}, and
+processing the ``magically snarfed'' output.
+
+Immediately prior to invoking the C pre-processor, if @var{outfile} is
+specified, @samp{c2x} writes a C comment into @var{outfile}.  This is
+because normally @var{infile} @samp{#include}s @var{outfile} and often
+that directive is not guarded.  It is not sufficient to simply touch
+@var{outfile}, as some older C pre-processors have trouble with empty
+input.
+
+In addition to the usual magic, @samp{c2x} uses extra magic powers to
+determine and abstract over @dfn{revised} vs @dfn{classic} magic (tried in
+the that order).
+
+The revised magic involves defining @code{SCM_MAGIC_SNARF_INITS} and
+looking for entries framed by @verb{|"^^"|} and @verb{|"^:^"|}.
+
+The classic magic involves defining @code{SCM_MAGIC_SNARFER} and
+looking for entries framed by @verb{|"SCM__I"|} and @verb{|"SCM__D"|}.
+
+The @samp{c2x} magic is not extensible (although it might be in the
+future); please see the source and the header @file{libguile/snarf.h}
+for more information.
+
+@subsubsection condensation
+
+@samp{c2x} knows how to condense some kinds of entries, converting
+repeated calls to some init function (with varying args) to one or more
+space-efficient data tables specifying the args and a loop on that init
+function.  This reduces the code footprint which may yield some
+performance gain.
+
+@verbatim
+/* before */
+ scm_make_gsubr (s_lob_lo_creat, 2, 0, 0, (SCM (*)()) lob_lo_creat);
+ scm_make_gsubr (s_lob_lo_open, 3, 0, 0, (SCM (*)()) lob_lo_open);
+ kwd_envvar = scm_permanent_object (scm_c_make_keyword ("envvar"));
+ kwd_compiled = scm_permanent_object (scm_c_make_keyword ("compiled"));
+
+/* after */
+{
+  struct { SCM *to; char const *s; } *pairs1w, pairs1[2] = {
+    {&kwd_compiled, "compiled"},
+    {&kwd_envvar, "envvar"}
+  };
+  for (pairs1w = pairs1; pairs1w < pairs1 + 2; pairs1w++)
+    *pairs1w->to = scm_permanent_object (scm_c_make_keyword (pairs1w->s));
+}
+{
+  struct { char const *nm; SCM (*fn)(); } *d, def[2] = {
+    {s_lob_lo_open, lob_lo_open},
+    {s_lob_lo_creat, lob_lo_creat}
+  };
+  /* NOTE: All ‘v’ are zero.  */
+  unsigned char *r, rov[2] = {
+    /* (3 0 0) */ 0x03,
+    /* (2 0 0) */ 0x02
+  };
+  for (d = def, r = rov; r < rov + 2; d++, r++)
+    scm_make_gsubr (d->nm, (*r) & 0xf, ((*r) >> 4) & 0xf, 0, d->fn);
+}
+@end verbatim
+
+In this example, all the procedures have a @dfn{var count} (from the
+triple @code{(REQ OPT VAR)}) of zero, so @samp{c2x} packs each triple
+into a single byte.  Presence of a procedure with non-zero var count
+forces use of @code{unsigned short}, instead.
+
+The current @samp{c2x} can condense these classic@footnote{Support for
+revised snarfing is currently (2011 Q2) work-in-progress.  Stay tuned!}
+constructs: @code{SCM_DEFINE}, @code{SCM_KEYWORD}, @code{SCM_SYMBOL}.
+To disable condensation completely,
+specify @samp{--dumb} on the command line.
 
 @c ---------------------------------------------------------------------------
 @node    Support modules

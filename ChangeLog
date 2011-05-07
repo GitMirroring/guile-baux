@@ -1,5 +1,13 @@
 2011-05-07  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	New program module: c2x
+
+	* guile-baux/c2x: New file.
+	* doc/ref.texh (Program modules): Add "c2x" to menu.
+	(c2x): New node/subsection.
+
+2011-05-07  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	New support module: a-dash-dash-b
 
 	* guile-baux/a-dash-dash-b.scm: New file.
