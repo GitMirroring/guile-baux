@@ -1,3 +1,11 @@
+2011-05-07  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	New support module: a-dash-dash-b
+
+	* guile-baux/a-dash-dash-b.scm: New file.
+	* doc/ref.texh (Support modules): Add "a-dash-dash-b" to menu.
+	(a-dash-dash-b): New node/subsection.
+
 2011-05-04  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	New support module: alist-from-plist

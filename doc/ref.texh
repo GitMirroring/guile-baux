@@ -829,6 +829,7 @@ unlike @samp{tsar}, does not provide the @samp{concat} command.)
 * ts-output::                   Serialization support.
 * write-string::                Like @code{write}, with some escaping.
 * temporary-file::              I/O port to auto-managed filesystem space.
+* a-dash-dash-b::               Work around @code{getopt-long} overefficiency.
 @end menu
 
 @c ---------------------------------------------------------------------------
@@ -1010,5 +1011,11 @@ Return the specified field from archive @var{ar}.
 @tsin i unlink-port-filename
 @tsin i unique-i/o-file-port
 @tsin i temporary-file
+
+@c ---------------------------------------------------------------------------
+@node       a-dash-dash-b
+@subsection a-dash-dash-b
+
+@tsin i a-dash-dash-b
 
 @c ref.texh ends here
