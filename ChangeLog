@@ -1,5 +1,13 @@
 2011-05-10  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	Fix bug: Handle multiple dirs in ‘write-ar’.
+
+	Omission from 2011-04-22, "New support module: ts-output".
+
+	* guile-baux/ts-output.scm: Import ‘string-prefix-length’.
+
+2011-05-10  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	New (guile-baux ts-output) proc: ar<-snippets
 
 	* guile-baux/ts-output.scm: Import ‘make-ar’, ‘delete-duplicates!’.

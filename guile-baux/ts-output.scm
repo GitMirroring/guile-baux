@@ -36,7 +36,8 @@
   #:use-module ((srfi srfi-1) #:select (fold
                                         delete-duplicates!
                                         append-map!))
-  #:use-module ((srfi srfi-13) #:select (string-trim-right))
+  #:use-module ((srfi srfi-13) #:select (string-prefix-length
+                                         string-trim-right))
   #:use-module ((ice-9 regex) #:select (match:substring
                                         match:suffix))
   #:use-module ((ice-9 rw) #:select (read-string!/partial
