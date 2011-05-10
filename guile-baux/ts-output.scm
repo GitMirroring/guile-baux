@@ -21,17 +21,20 @@
 
 (define-module (guile-baux ts-output)
   #:export (extract-options-deleting!
+            ar<-snippets
             write-ar)
   #:use-module ((guile-baux common) #:select (fs))
   #:use-module ((guile-baux ts-base) #:select (ts:blurb
                                                ts:filename ts:category
                                                ts:sig ts:at ts:options
                                                ts:module ts:name
+                                               make-ar
                                                ar:coding ar:dirs
                                                ar:files ar:modules ar:items
                                                MAGIC FINISH FINISH-LEN))
   #:use-module ((guile-baux temporary-file) #:select (temporary-file))
   #:use-module ((srfi srfi-1) #:select (fold
+                                        delete-duplicates!
                                         append-map!))
   #:use-module ((srfi srfi-13) #:select (string-trim-right))
   #:use-module ((ice-9 regex) #:select (match:substring
@@ -64,6 +67,20 @@
                                     opts))))
               (else
                (loop (cdr ls) opts)))))))
+
+;; Return a new ar object with @var{coding} containing @var{snippets},
+;; a list of ts objects.  This is a wrapper for @code{make-ar} that
+;; ensures uniqueness of the filenames, modules and snippets.
+;;
+(define (ar<-snippets coding snippets)
+  (define (unique proc ls)
+    (delete-duplicates! (map proc ls)))
+  (let ((all-files (unique ts:filename snippets)))
+    (make-ar coding
+             (unique car all-files)
+             all-files
+             (unique ts:module snippets)
+             snippets)))
 
 ;; Return a procedure to measure the actual on-disk byte-length of up
 ;; to @var{count} strings (as output via @code{display}), and also

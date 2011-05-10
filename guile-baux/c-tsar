@@ -71,13 +71,13 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
                                   read-ar-file))
   #:use-module
   ((guile-baux ts-output) #:select (extract-options-deleting!
+                                    ar<-snippets
                                     write-ar))
   #:use-module
   ((srfi srfi-1) #:select (take
                            find
                            remove!
                            break
-                           delete-duplicates!
                            append-map!))
   #:use-module
   ((srfi srfi-11) #:select (let-values))
@@ -523,16 +523,6 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
     (delq! #f (map canonicalize inp))))
 
 ;; dispatch
-
-(define (ar<-snippets coding snippets)
-  (define (unique proc ls)
-    (delete-duplicates! (map proc ls)))
-  (let ((all-files (unique ts:filename snippets)))
-    (make-ar coding
-             (unique car all-files)
-             all-files
-             (unique ts:module snippets)
-             snippets)))
 
 (define (pretty-localtime stat-object)
   (strftime "%Y-%m-%d %T" (localtime (stat:mtime stat-object))))

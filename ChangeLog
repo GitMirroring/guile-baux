@@ -1,3 +1,14 @@
+2011-05-10  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	New (guile-baux ts-output) proc: ar<-snippets
+
+	* guile-baux/ts-output.scm: Import ‘make-ar’, ‘delete-duplicates!’.
+	(ar<-snippets): New proc, exported.
+	* guile-baux/c-tsar: Import ‘ar<-snippets’;
+	don't import ‘delete-duplicates!’.
+	(ar<-snippets): Delete proc.
+	* doc/ref.texh (ts-output): Add @tsin ‘ar<-snippets’.
+
 2011-05-07  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[int] Use ‘a-dash-dash-b’ more.

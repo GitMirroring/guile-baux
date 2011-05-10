@@ -1112,6 +1112,7 @@ Return the specified field from archive @var{ar}.
 @subsection ts-output
 
 @tsin i extract-options-deleting!
+@tsin i ar<-snippets
 @tsin i write-ar
 
 @c ---------------------------------------------------------------------------
