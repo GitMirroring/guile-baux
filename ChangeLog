@@ -1,3 +1,11 @@
+2011-05-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	New program module: gen-scheme-wrapper
+
+	* guile-baux/gen-scheme-wrapper: New file.
+	* doc/ref.texh (Program modules): Add "gen-scheme-wrapper" to menu.
+	(gen-scheme-wrapper): New node/subsection.
+
 2011-05-10  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Fix bug: Handle multiple dirs in ‘write-ar’.

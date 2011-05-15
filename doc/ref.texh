@@ -40,6 +40,7 @@ Note that a program that exports items functions as a support module, as well.
 * tsin::                        Interpolate texinfo snippets.
 * c-tsar::                      Like @samp{tsar}, for C source code.
 * c2x::                         Extract/condense init code from C.
+* gen-scheme-wrapper::          Create two Scheme forms to wrap foo.so.
 @end menu
 
 @c ---------------------------------------------------------------------------
@@ -924,6 +925,102 @@ revised snarfing is currently (2011 Q2) work-in-progress.  Stay tuned!}
 constructs: @code{SCM_DEFINE}, @code{SCM_KEYWORD}, @code{SCM_SYMBOL}.
 To disable condensation completely,
 specify @samp{--dumb} on the command line.
+
+@c ---------------------------------------------------------------------------
+@node       gen-scheme-wrapper
+@subsection gen-scheme-wrapper
+
+@cindex gen-scheme-wrapper, program
+
+@subsubsection command
+@c TODO: @tsin i "Usage" (guile-baux gen-scheme-wrapper)
+Usage: @t{gen-scheme-wrapper [options] la-file}
+
+@noindent
+Output two Scheme forms that can dynamically link and
+initialize the shared object library represented by libtool
+archive description file @var{la-file}, additionally (re-)exporting
+the library's interface elements.  @var{la-file} should be named
+@var{stem}.la.
+
+@noindent
+Options (defaults in square braces):
+
+@multitable @columnfractions .01 .28 .71
+@item
+@tab    @verb{|-o, --output OUTFILE|}
+@tab    Write to @var{outfile} [stdout].
+@item
+@tab    @verb{|-g, --group GROUP|}
+@tab    Use @var{group} as module name prefix.
+@item
+@tab    @verb{|-m, --module NAME|}
+@tab    Specify @var{name} explicitly.
+@item
+@tab    @verb{|-e, --exports FILE|}
+@tab    Read exports from @var{file} [@var{stem}@t{.exports}].
+@item
+@tab    @verb{|-t, --thunk FUNC|}
+@tab    Call @var{func} to initialize the module.
+@item
+@tab    @verb{|-i, --instdir DIR|}
+@tab    Look for shared object library in @var{dir}.
+@item
+@tab    @verb{|-v, --verbose|}
+@tab    Display progress messages to stderr.
+@end multitable
+
+@noindent
+If @samp{--module NAME} is specified, that is the module name to use.
+Otherwise, the @var{group} (either a single symbol or a list of symbols)
+is appropriately prefixed onto @var{stem} to form the module name.
+Both @samp{--thunk} and @samp{--instdir} are required.  If @var{func}
+contains the two-character sequence @samp{~A}, then that portion is
+replaced by the module name, without parentheses, and with characters
+not in @code{char-set:letter+digit} replaced by underscore.
+
+@subsubsection module name construction
+
+Here are some examples that show the resulting module name given various
+command-line options.  Note that @samp{--module} overrides everything.
+
+@example
+foo.la @result{} (foo)
+-g foo bar.la @result{} (foo bar)
+-g '(foo bar)' baz.la @result{} (foo bar baz)
+-m '(a b c)' -g foo bar.la @result{} (a b c)
+@end example
+
+@subsubsection thunk name ~A interpolation
+
+Here are some examples that show the resulting thunk name given various
+module names and the constant @samp{-t bef_~A_aft} command-line option.
+
+@example
+(foo) @result{} bef_foo_aft
+(a b c) @result{} bef_a_b_c_aft
+(!ok!9 -z-) @result{} bef__ok_9__z__aft
+(++ -- ++) @result{} bef__________aft
+@end example
+
+@subsubsection complete example
+
+Here is a Makefile fragment to create a wrapper for @code{(my mod)},
+with the shared object library to be installed in @code{pkglibdir}.
+The init thunk is named @code{init_my_mod}.
+
+@example
+mod.exports: $(mod_la_SOURCES)
+        > $@ \
+        $(SED) -e '/^(mymod_[^,]*,/!d' \
+               -e 's/^.*"\(.*\)".*/\1/' \
+               $^
+
+mod.scm: mod.la mod.exports
+        $(gx) gen-scheme-wrapper \
+          -o $@ $< -g my -t init_~A \
+          -i '$(pkglibdir)'
+@end example
 
 @c ---------------------------------------------------------------------------
 @node    Support modules
