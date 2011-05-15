@@ -1,6 +1,6 @@
 # GNUmakefile for Guile-BAUX
 
-# Copyright (C) 2010 Thien-Thi Nguyen
+# Copyright (C) 2010, 2011 Thien-Thi Nguyen
 #
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License as
@@ -62,7 +62,7 @@ dist: guile-baux-tool docs
 	dd=guile-baux-$$(./$< --version | sed 's/.* //;1q') ;	\
 	rm -rf $$dd ; mkdir $$dd ;				\
 	cp -p --parents $(extradist) $$(git ls-files) $$dd ;	\
-	GZIP=--best tar czf $$dd.tar.gz $$dd ;			\
-	rm -rf $$dd ; tar tzf $$dd.tar.gz
+	tar cjf $$dd.tar.bz2 $$dd ;				\
+	rm -rf $$dd ; tar tjf $$dd.tar.bz2
 
 # GNUmakefile ends here

@@ -1,5 +1,11 @@
 2011-05-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[build] Create tar.bz2 for "make dist".
+
+	* GNUmakefile (dist): Create tar.bz2, not tar.gz.
+
+2011-05-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	New program module: gen-scheme-wrapper
 
 	* guile-baux/gen-scheme-wrapper: New file.
