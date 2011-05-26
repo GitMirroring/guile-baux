@@ -48,7 +48,7 @@ exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
 ;;; Code:
 
 (define-module (guile-baux-tool)
-  #:export ()
+  #:export (main)
   #:use-module ((srfi srfi-1) #:select (lset-difference
                                         lset-intersection
                                         lset-union
