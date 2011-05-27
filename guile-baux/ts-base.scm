@@ -270,8 +270,11 @@
                (blurb-len (car neck))
                ;; TODO: Save promise if not ‘for-merge?’.
                (blurb (make-string blurb-len)))
-          ;; TODO: Loop on short read.
-          (read-string!/partial blurb p)
+          (let loop ((wpos 0))
+            (and (< wpos blurb-len)
+                 (and=> (read-string!/partial blurb p wpos)
+                        (lambda (more)
+                          (loop (+ wpos more))))))
           ;; Check ‘FINISH’.
           (or (and (eq? FINISH-LEN (read-string!/partial synch p))
                    (string=? FINISH synch))
