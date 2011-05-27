@@ -1,5 +1,11 @@
 2011-05-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[doc] Make sure doc/version.texi is rebuilt.
+
+	* doc/GNUmakefile (all): Add version.texi to prereq list.
+
+2011-05-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[doc] Fix bug: Say "$@@" in example, not "$@".
 
 	* doc/ref.texh (gen-scheme-wrapper): Say "$@@" in example.

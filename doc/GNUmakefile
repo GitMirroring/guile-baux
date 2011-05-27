@@ -23,7 +23,7 @@ info = $(addsuffix .info, $(top))
 pdf = $(addsuffix .pdf, $(top))
 html = $(addsuffix .html, $(top))
 
-all: info
+all: version.texi info
 
 info: $(info)
 pdf: $(pdf)
