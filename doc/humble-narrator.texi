@@ -1,0 +1,2 @@
+@set HUMBLENARRATOR Thien-Thi Nguyen
+@set BUGREPORTEMAIL ttn@@gnuvola.org

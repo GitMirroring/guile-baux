@@ -14,6 +14,7 @@
 * Guile-BAUX: (guile-baux).       Scripts/modules for build-aux/ (or equiv).
 @end direntry
 
+@include humble-narrator.texi
 @include version.texi
 
 @copying
@@ -208,7 +209,9 @@ As a convenience, you can achieve the same effect with
 
 @cindex upstream, fixed locally
 @cindex local fixes to upstream
-If you find a bug in Guile-BAUX, please report it.  In the meantime, if you
+If you find a bug in Guile-BAUX, please report it
+to @email{@value{BUGREPORTEMAIL}} (@value{HUMBLENARRATOR}).
+In the meantime, if you
 know how to fix it, it's a good idea to create another repository (thus,
 avoiding to confuse @samp{git pull}), fix the problem there, and use that.
 In this case, you could clone upstream (again), but it's more efficient to
@@ -227,6 +230,9 @@ This example creates a sibling directory of @file{guile-baux} named
 well.  This style of cloning is also useful for maintaining an ``old''
 (stable, known good) Guile-BAUX tree on disk for use by one project
 while another advances to the latest update.
+For long-lived local repositories, consider also updating
+@file{doc/humble-narrator.texi} so that downstream users know
+who to contact in case of problems.  ``Recursion: n. See recursion.''
 
 @c ---------------------------------------------------------------------------
 @node    Invocation

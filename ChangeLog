@@ -1,3 +1,14 @@
+2011-05-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[doc] Fix bug: Document bug-report email addr + local-override.
+
+	Reported by Mike Gran.
+
+	* doc/humble-narrator.texi: New file.
+	* doc/guile-baux.texi: include humble-narrator.texi.
+	(Upstream): Mention bug-report email address and humble narrator;
+	also, suggest override for long-lived local repositories.
+
 2011-05-26  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Fix bug: Make guile-baux-tool usable outside Guile 1.4.x.
