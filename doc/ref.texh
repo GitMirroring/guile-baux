@@ -1018,7 +1018,7 @@ mod.exports: $(mod_la_SOURCES)
 
 mod.scm: mod.la mod.exports
         $(gx) gen-scheme-wrapper \
-          -o $@ $< -g my -t init_~A \
+          -o $@@ $< -g my -t init_~A \
           -i '$(pkglibdir)'
 @end example
 

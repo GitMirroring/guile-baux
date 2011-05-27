@@ -1,5 +1,11 @@
 2011-05-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[doc] Fix bug: Say "$@@" in example, not "$@".
+
+	* doc/ref.texh (gen-scheme-wrapper): Say "$@@" in example.
+
+2011-05-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[doc] Fix bug: Document bug-report email addr + local-override.
 
 	Reported by Mike Gran.
