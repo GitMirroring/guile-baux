@@ -966,6 +966,9 @@ Options (defaults in square braces):
 @tab    @verb{|-i, --instdir DIR|}
 @tab    Look for shared object library in @var{dir}.
 @item
+@tab    @verb{|-d, --dlname|}
+@tab    Mine dlname from @var{la-file} [@var{stem}].
+@item
 @tab    @verb{|-v, --verbose|}
 @tab    Display progress messages to stderr.
 @end multitable
@@ -990,6 +993,29 @@ foo.la @result{} (foo)
 -g '(foo bar)' baz.la @result{} (foo bar baz)
 -m '(a b c)' -g foo bar.la @result{} (a b c)
 @end example
+
+@subsubsection dlname construction
+
+Normally, the filename specifying the shared-object library is a
+straightforward concatenation (more precisely, using @code{in-vicinity})
+of @var{dir}, from @samp{--instdir}, and @var{stem}.  Optional arg
+@samp{--dlname} means to mine the @var{filename} from the line in
+@var{la-file} that has the form:
+
+@example
+dlname='@var{filename}'
+@end example
+
+@noindent
+and use that in place of @var{stem}.  Most of the time, this will in
+fact include @var{stem} plus one or more system-specific extensions
+(e.g., @file{foo.so.0}).  Unfortunately, whether or not one should use
+@samp{--dlname} is highly dependent on the collective mood of Libtool's
+libltdl, Guile's module system support for dlopening and, of course, the
+phase of the moon.  Thus, we have not yet characterized (for automatic
+configuration) the process.  This means you might have to expose this
+weary detail to the package users.  We hope to study this more and
+handle things better in the future.
 
 @subsubsection thunk name ~A interpolation
 

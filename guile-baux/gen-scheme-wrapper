@@ -37,6 +37,7 @@ exec ${GUILE-guile} -e '(guile-baux gen-scheme-wrapper)' -s $0 "$@" # -*- scheme
 ;;  -e, --exports FILE    -- Read exports from FILE [STEM.exports].
 ;;  -t, --thunk FUNC      -- Call FUNC to initialize the module.
 ;;  -i, --instdir DIR     -- Look for shared object library in DIR.
+;;  -d, --dlname          -- Mine dlname from LA-FILE [STEM].
 ;;  -v, --verbose         -- Display progress messages to stderr.
 ;;
 ;; If ‘--module NAME’ is specified, that is the module name to use.
@@ -119,7 +120,9 @@ exec ${GUILE-guile} -e '(guile-baux gen-scheme-wrapper)' -s $0 "$@" # -*- scheme
          (module (or (qop 'module read-string)
                      (append (or group '())
                              (list (string->symbol stem)))))
-         (dlname (find "dlname" la))
+         (dlname (if (qop 'dlname)
+                     (find "dlname" la)
+                     stem))
          (exports (forms<-file (or (qop 'exports)
                                    (fs "~A.exports" stem))))
          (thunk (let ((raw (qop 'thunk)))
@@ -165,6 +168,7 @@ exec ${GUILE-guile} -e '(guile-baux gen-scheme-wrapper)' -s $0 "$@" # -*- scheme
                       (o? #\e 'exports)
                       (o! #\t 'thunk)
                       (o! #\i 'instdir)
+                      '(dlname (single-char #\d))
                       '(verbose (single-char #\v))))))
   #t)
 
