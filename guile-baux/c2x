@@ -144,6 +144,15 @@ exec ${GUILE-guile} -e '(guile-baux c2x)' -s $0 "$@" # -*- scheme -*-
             op-op
             (juice #f))))
 
+(define strain
+  ;; Guile 1.8.7 sometimes neglects to end a statement w/ semicolon.
+  (let ((rx (make-regexp "; *$")))
+    ;; strain
+    (lambda (s)
+      (if (regexp-exec rx s)
+	  s
+	  (string-append s ";")))))
+
 (define (condense op-op juice)
   ;; FIXME: This procedure is only valid for Guile 1.4.
   (let ((count 0)
@@ -301,7 +310,7 @@ exec ${GUILE-guile} -e '(guile-baux c2x)' -s $0 "$@" # -*- scheme -*-
                (howdy)
                (for-each write-line (if (or (null? op-op)
                                             (qop 'dumb))
-                                        juice
+                                        (map strain juice)
                                         (condense op-op juice)))
                (close-port p)))
             (else

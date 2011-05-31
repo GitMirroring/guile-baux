@@ -1,3 +1,10 @@
+2011-05-31  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[c2x] Handle missing semicolon for Guile 1.8.7.
+
+	* guile-baux/c2x (strain): New proc.
+	(main/qop): If not ‘condense’able, use ‘strain’.
+
 2011-05-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Fix bug: Handle short reads in ‘read-ar-file’.
