@@ -1,3 +1,12 @@
+2011-06-02  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[scheme] Use ‘cons*’ instead of ‘list*’.
+
+	Apparently, ‘list*’ is not cool enough for some Guile versions.
+
+	* guile-baux/ts-output.scm (write-ar): Use ‘cons*’, not ‘list*’.
+	* guile-baux/scheme-scanner.scm (scheme-scanner ok): Likewise.
+
 2011-05-31  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[gen-scheme-wrapper] Add option ‘--dlname’; default to STEM.

@@ -244,7 +244,7 @@
     (write-block m-count modules)
     (write-block i-count
                  (map (lambda (ofs ts)
-                        (list* ofs
+                        (cons* ofs
                                (idx-of (ts:module ts))
                                (ts:name ts)))
                       ;; ofs

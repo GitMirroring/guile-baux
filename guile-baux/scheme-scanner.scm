@@ -86,7 +86,7 @@
             (line (more)))
 
         (define (ok type . rest)
-          (list* type `(at ,lno ,col ,start ,(ftell p))
+          (cons* type `(at ,lno ,col ,start ,(ftell p))
                  (let loop ((acc '()) (ls rest))
                    (if (null? ls)
                        acc
