@@ -1,3 +1,11 @@
+2011-06-05  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	New program module: re-prefixed-site-dirs
+
+	* guile-baux/re-prefixed-site-dirs: New file.
+	* doc/ref.texh (Program modules): Add "re-prefixed-site-dirs" to menu.
+	(re-prefixed-site-dirs): New node/subsection.
+
 2011-06-02  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[scheme] Use ‘cons*’ instead of ‘list*’.

@@ -32,6 +32,7 @@ by a scheme module named @samp{(guile-baux @var{foo})}.
 Note that a program that exports items functions as a support module, as well.
 
 @menu
+* re-prefixed-site-dirs::       Display var assignments for configure.
 * as-C-byte-array::             Format file contents as C code.
 * frisk::                       Display frisker results.
 * inner-upstream::              Display @samp{frisk -iu} output nicely.
@@ -42,6 +43,58 @@ Note that a program that exports items functions as a support module, as well.
 * c2x::                         Extract/condense init code from C.
 * gen-scheme-wrapper::          Create two Scheme forms to wrap foo.so.
 @end menu
+
+@c ---------------------------------------------------------------------------
+@node       re-prefixed-site-dirs
+@subsection re-prefixed-site-dirs
+
+@cindex re-prefixed-site-dirs, program
+@c TODO: @tsin i "Usage" (guile-baux re-prefixed-site-dirs)
+Usage: @t{re-prefixed-site-dirs guile-config-program vprefix}
+
+@noindent
+Retrieve build information either from @code{%guile-build-info} (if
+builtin) or by running @var{guile-config-program} (otherwise), and
+display three lines representing a shell-script fragment that sets
+variables @code{@var{vprefix}_libsite}, @code{@var{vprefix}_site}
+and @code{@var{vprefix}_cv_minstroot}.
+
+The last variable is usually equal to one of the first two.  It is
+distinguished by being the first directory in @code{%load-path} whose
+name ends in @file{/site}.  Also, its name includes @samp{_cv_},
+making it easy to cache.
+
+All values are @dfn{re-prefixed}, which means the initial portion is
+replaced with either @code{$@{prefix@}} or @code{$@{exec_prefix@}}.
+This is useful when @samp{make check} does an in-tree install and
+needs to embed (before @samp{make install}) or otherwise fix up
+(after @samp{make install}) temporary paths.
+
+Typically, you would use this program by calling it from the
+@file{configure} script, capturing and caching its output for further
+processing.  For example:
+
+@example
+GUILE_PROGS
+
+AC_CACHE_CHECK([where to install modules],[mypkg_cv_minstroot],[
+eval `GUILE="$GUILE" \
+      $srcdir/build-aux/guile-baux/gbaux-do \
+      re-prefixed-site-dirs "$GUILE_CONFIG" mypkg`
+])
+
+GUILE_LIBSITE="$mypkg_cv_minstroot"
+AC_SUBST([GUILE_LIBSITE])
+@end example
+
+@noindent
+In this example we use @code{GUILE_PROGS} to determine the absolute
+filenames for programs @samp{guile} and @samp{guile-config}, and
+@samp{gbaux-do} for dispatch (@pxref{Using}).
+
+The result is normally @code{$@{exec_prefix@}/lib/guile/site} for
+Guile 1.4.x, and @code{$@{prefix@}/share/guile/site} for other
+versions.
 
 @c ---------------------------------------------------------------------------
 @node       as-C-byte-array
