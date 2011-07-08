@@ -3,7 +3,7 @@ exec ${GUILE-guile} -e '(guile-baux tsin)' -s $0 "$@" # -*- scheme -*-
 !#
 ;;; tsin --- Interpolate texinfo snippets
 
-;; Copyright (C) 2010 Thien-Thi Nguyen
+;; Copyright (C) 2010, 2011 Thien-Thi Nguyen
 ;;
 ;; This program is free software; you can redistribute it and/or
 ;; modify it under the terms of the GNU General Public License as
@@ -33,6 +33,7 @@ exec ${GUILE-guile} -e '(guile-baux tsin)' -s $0 "$@" # -*- scheme -*-
 ;;  -f, --file ARCHIVE      -- Consult ARCHIVE for texinfo snippets.
 ;;  -m, --default MOD       -- Use MOD for non-moduled items [(guile-user)].
 ;;  -e, --error-if-missing  -- Fail if a reference cannot be resolved.
+;;  -s, --same-dir          -- Write to same directory as FILE [cwd].
 ;;  -v, --verbose           -- Write progress info to stderr.
 ;;
 ;; The option `-f' is obligatory.
@@ -167,7 +168,8 @@ exec ${GUILE-guile} -e '(guile-baux tsin)' -s $0 "$@" # -*- scheme -*-
                blurb
                dtype)))))
 
-(define (run bummer explain on-disk coding default-module error-if-missing? input)
+(define (run bummer explain on-disk coding default-module
+             error-if-missing? same-dir? input)
   (let* ((ar (read-ar-file bummer coding #f on-disk))
          (modules (ar:modules ar))
          (items (ar:items ar)))
@@ -254,7 +256,10 @@ exec ${GUILE-guile} -e '(guile-baux tsin)' -s $0 "$@" # -*- scheme -*-
                    (loop)))))))
 
     (define (output-name filename)
-      (fs "~A.texi" (stemname filename)))
+      (let ((texi (fs "~A.texi" (stemname filename))))
+        (if same-dir?
+            (in-vicinity (dirname filename) texi)
+            texi)))
 
     (define (one filename output)
       (with-output-to-file output
@@ -283,6 +288,8 @@ exec ${GUILE-guile} -e '(guile-baux tsin)' -s $0 "$@" # -*- scheme -*-
            '(guile-user))
        ;; error-if-missing?
        (qop 'error-if-missing)
+       ;; same-dir?
+       (qop 'same-dir)
        ;; input
        (qop '())))
 
@@ -298,6 +305,7 @@ exec ${GUILE-guile} -e '(guile-baux tsin)' -s $0 "$@" # -*- scheme -*-
                      (file (single-char #\f) (value #t))
                      (default (single-char #\m) (value #t))
                      (error-if-missing (single-char #\e))
+                     (same-dir (single-char #\s))
                      (verbose (single-char #\v))))))
 
 ;;; tsin ends here

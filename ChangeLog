@@ -1,3 +1,13 @@
+2011-07-08  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[tsin] Add option ‘--same-dir’.
+
+	* guile-baux/tsin (run): Take arg ‘same-dir?’;
+	if non-#f, write output in the same dir as the input.
+	(main/qop): Handle option ‘same-dir’.
+	(main): Add option ‘same-dir’.
+	* doc/ref.texh (tsin): Document ‘same-dir’.
+
 2011-06-05  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	New program module: re-prefixed-site-dirs
