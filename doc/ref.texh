@@ -49,8 +49,8 @@ Note that a program that exports items functions as a support module, as well.
 @subsection re-prefixed-site-dirs
 
 @cindex re-prefixed-site-dirs, program
-@c TODO: @tsin i "Usage" (guile-baux re-prefixed-site-dirs)
-Usage: @t{re-prefixed-site-dirs guile-config-program vprefix}
+
+Usage: @verb{!re-prefixed-site-dirs guile-config-program vprefix!}
 
 @noindent
 Retrieve build information either from @code{%guile-build-info} (if
@@ -101,8 +101,8 @@ versions.
 @subsection as-C-byte-array
 
 @cindex as-C-byte-array, program
-@c TODO: @tsin i "Usage" (guile-baux as-C-byte-array)
-Usage: @t{as-C-byte-array [options] [file...]}
+
+Usage: @verb{!as-C-byte-array [options] [file...]!}
 
 @noindent
 Write concatenated contents of @var{file}@dots{} as one C @code{uint8_t}
@@ -130,8 +130,8 @@ extraneous bits to make loading more efficient (@pxref{punify}).
 @subsection frisk
 
 @cindex frisk, program
-@c TODO: @tsin i "Usage" (guile-baux frisk)
-Usage: @t{frisk [options] file...}
+
+Usage: @verb{!frisk [options] file...!}
 
 @noindent
 Analyze @filedots{} module interfaces in aggregate (as a @dfn{body}),
@@ -196,7 +196,7 @@ specified on the command-line.
 
 @cindex inner-upstream, program
 
-Usage: @t{inner-upstream [options] [file...]}
+Usage: @verb{!inner-upstream [options] [file...]!}
 
 Frisk @filedots{} and display the inner upstreams of modules
 with the @dfn{common prefix}, formatted as specified.
@@ -226,8 +226,8 @@ Options (defaults in square braces):
 @cindex punify, program
 
 @subsubsection command
-@c TODO: @tsin i "Usage" (guile-baux punify)
-Usage: @t{punify [-i] [-n] [file...]}
+
+Usage: @verb{!punify [-i] [-n] [file...]!}
 
 Read forms from @filedots{} (or standard input if no files are
 specified) and write them to standard output, removing comments and
@@ -254,8 +254,8 @@ for each file processed.
 @cindex tsar, program
 
 @subsubsection command
-@c TODO: @tsin i "Usage" (guile-baux tsar)
-Usage: @t{tsar [options] command file...}
+
+Usage: @verb{!tsar [options] command file...!}
 
 @noindent
 Create or update a texinfo snippet archive, scanning
@@ -386,9 +386,9 @@ discarding the old.
 
 @cindex tsin, program
 
-@c TODO: @tsin i "command" (guile-baux tsin) subsubsection
 @subsubsection command
-Usage: @t{tsin [options] file...}
+
+Usage: @verb{!tsin [options] file...!}
 
 Process @code{@@tsin} directives in each @var{file}, writing output to
 a new file made by replacing the extension (if any) of the
@@ -642,8 +642,8 @@ Output the matching @code{@@end} (@code{deffn} or @code{defvr}) line.
 @cindex c-tsar, program
 
 @subsubsection command
-@c TODO: @tsin i "Usage" (guile-baux c-tsar)
-Usage: @t{c-tsar [options] command file... -- [cpp-options]}
+
+Usage: @verb{!c-tsar [options] command file... -- [cpp-options]!}
 
 @noindent
 Create or update a texinfo snippet archive, scanning
@@ -889,8 +889,8 @@ unlike @samp{tsar}, does not provide the @samp{concat} command.)
 @cindex c2x, program
 
 @subsubsection command
-@c TODO: @tsin i "Usage" (guile-baux c2x)
-Usage: @t{c2x [options] infile -- [cpp-options]}
+
+Usage: @verb{!c2x [options] infile -- [cpp-options]!}
 
 @noindent
 Process @var{infile} using the C preprocessor.
@@ -1004,8 +1004,8 @@ specify @samp{--dumb} on the command line.
 @cindex gen-scheme-wrapper, program
 
 @subsubsection command
-@c TODO: @tsin i "Usage" (guile-baux gen-scheme-wrapper)
-Usage: @t{gen-scheme-wrapper [options] la-file}
+
+Usage: @verb{!gen-scheme-wrapper [options] la-file!}
 
 @noindent
 Output two Scheme forms that can dynamically link and

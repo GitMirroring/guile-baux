@@ -1,3 +1,11 @@
+2011-07-19  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	Doc fix: Use @verb in ‘Usage’ lines.
+
+	This preserves the double-dash (--) in c2x and c-tsar in Info output.
+
+	* doc/ref.texh: Throughout, use ‘@verb’ in ‘Usage’ lines.
+
 2011-07-08  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[tsin] Add option ‘--same-dir’.
