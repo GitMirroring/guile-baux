@@ -106,7 +106,7 @@
            (fso "~A~A ~A~%"
                 (basename program)
                 (cond ((det 'package) => (lambda (s)
-                                           (simple-format #f " (~A)" s)))
+                                           (fs " (~A)" s)))
                       (else ""))
                 (string-trim-both
                  (let ((v (det 'version)))

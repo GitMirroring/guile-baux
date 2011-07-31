@@ -1,3 +1,11 @@
+2011-07-31  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[int] Use ‘fs’, ‘fso’ more.
+
+	* guile-baux/common.scm (check-hv): Use ‘fs’.
+	* guile-baux/punify: Import ‘fso’.
+	(punify-one-in-place, punify-in-place): Use ‘fso’.
+
 2011-07-19  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Doc fix: Use @verb in ‘Usage’ lines.

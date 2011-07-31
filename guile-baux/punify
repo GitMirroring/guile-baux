@@ -43,7 +43,7 @@ exec ${GUILE-guile} -e '(guile-baux punify)' -s $0 "$@" # -*- scheme -*-
 
 (define-module (guile-baux punify)
   #:export (main write-punily write-line-punily)
-  #:use-module ((guile-baux common) #:select (check-hv qop<-args))
+  #:use-module ((guile-baux common) #:select (check-hv qop<-args fso))
   #:use-module ((guile-baux write-string) #:select (write-string))
   #:use-module ((ice-9 q) #:select (make-q enq!)))
 
@@ -139,8 +139,7 @@ exec ${GUILE-guile} -e '(guile-baux punify)' -s $0 "$@" # -*- scheme -*-
                          (enq! forms form)
                          (loop (read p)))))))
            (close-port p)
-           (simple-format #t "punify: ignoring ~A (error during read)~%"
-                          filename))
+           (fso "punify: ignoring ~A (error during read)~%" filename))
           (else
            (seek p 0 SEEK_SET)
            (with-output-to-port p
@@ -152,16 +151,16 @@ exec ${GUILE-guile} -e '(guile-baux punify)' -s $0 "$@" # -*- scheme -*-
            (set! aft-sz (seek p 0 SEEK_CUR))
            (truncate-file p)
            (close-port p)
-           (simple-format #t "punify: wrote ~A (~A ~A ~A%)~%"
-                          filename bef-sz aft-sz
-                          (/ (inexact->exact (* 1000 (/ (- bef-sz aft-sz)
-                                                        bef-sz)))
-                             10))))))
+           (fso "punify: wrote ~A (~A ~A ~A%)~%"
+                filename bef-sz aft-sz
+                (/ (inexact->exact (* 1000 (/ (- bef-sz aft-sz)
+                                              bef-sz)))
+                   10))))))
 
 (define (punify-in-place . input)
   (for-each (lambda (x)
               (define (ignoring! why)
-                (simple-format #t "punify: ignoring ~A (~A)~%" x why))
+                (fso "punify: ignoring ~A (~A)~%" x why))
               (cond ((not (file-exists? x))
                      (ignoring! "no such file"))
                     ((not (access? x W_OK))
