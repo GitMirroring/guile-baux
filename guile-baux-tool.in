@@ -33,6 +33,7 @@ exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
 ;;   list              -- list modules available from upstream
 ;;   describe MODULE.. -- show information on MODULE...
 ;;   describe-all      -- show information on all modules
+;;   history MODULE... -- do "git log" for MODULE... (or full repo)
 ;;   status            -- describe current installation
 ;;   update            -- manage files in curr.inst. to track upstream
 ;;   import MODULE...  -- add MODULE... to curr.inst.; do ‘update’
@@ -384,6 +385,23 @@ exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
     (validate/dispatch! name known))
   (for-each one sel))
 
+(define HISTORY-COMMAND
+  ;; TODO:  This should be user-customizable somehow.
+  "git log --date=short --pretty=format:' %cd | %s' --")
+
+(define (history! sel)
+  (define (one name)
+    (define (known ent)
+      (let* ((top (car %load-path))
+             (prog (in-vicinity top (fs "guile-baux/~A" name)))
+             (ext (if (file-exists? prog) "" ".scm")))
+        (fso "~A~A: (guile-baux ~A)~%" prog ext name)
+        (sys! "cd ~A && ~A guile-baux/~A~A" top HISTORY-COMMAND name ext)))
+    (validate/dispatch! name known))
+  (if (null? sel)
+      (sys! "cd ~A && ~A" (car %load-path) HISTORY-COMMAND)
+      (for-each one sel)))
+
 (define (main/qop qop)
   (let ((full (qop '())))
     (define (check-spurious-args!)
@@ -420,6 +438,8 @@ exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
       ((describe-all)
        (check-spurious-args!)
        (describe! (map car CATALOG)))
+      ((history)
+       (history! (module-names)))
       (else
        (die "bad command: ~A" (car full))))))
 

@@ -269,6 +269,12 @@ Show information on each @var{module} and exit.  For program modules,
 this additionally invokes the program with @samp{--version} and
 @samp{--help}.  The command @samp{describe-all} does this for all
 modules.
+
+@item history @var{module}@dots{}
+@cindex history, @tool{} command
+Summarize the commit history (via @samp{git log}) of the file
+that implements @var{module} and exit.  If no module is specified,
+summarize the commit history of the entire repository.
 @end table
 
 @section Commands that work on/in the current installation

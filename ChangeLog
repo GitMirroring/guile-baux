@@ -1,5 +1,14 @@
 2011-07-31  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[tool] Add command: history
+
+	* guile-baux-tool.in (HISTORY-COMMAND): New string.
+	(history!): New proc.
+	(main/qop): Handle command ‘history’.
+	* doc/guile-baux.texi (Invocation): Document ‘history’.
+
+2011-07-31  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[tool 2.x] Avoid ‘(define ((foo a) b) ...)’ in guile-baux-tool.
 
 	Such syntax is not supported out-of-the-box by Guile 2.x.
