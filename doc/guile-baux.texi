@@ -251,12 +251,28 @@ none, @tool{} signals a ``spurious args'' error.
 
 @cindex commands, @tool{}
 @cindex @tool{} commands
+
+@section Commands for Guile-BAUX introspection
 @table @samp
 @item list
 @cindex list, @tool{} command
 Display available module names to stdout, one per line, and exit.
 If @samp{--verbose}, display more info on alternating lines.
 
+@item describe @var{module}@dots{}
+@itemx describe-all
+@cindex describe, @tool{} command
+@cindex describe-all, @tool{} command
+@cindex invoking @samp{--help} for program modules
+@cindex help for program modules
+Show information on each @var{module} and exit.  For program modules,
+this additionally invokes the program with @samp{--version} and
+@samp{--help}.  The command @samp{describe-all} does this for all
+modules.
+@end table
+
+@section Commands that work on/in the current installation
+@table @samp
 @item status
 @cindex status, @tool{} command
 Display current installation status, including the name of the

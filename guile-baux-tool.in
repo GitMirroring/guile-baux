@@ -31,6 +31,8 @@ exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
 ;;
 ;; Commands:
 ;;   list              -- list modules available from upstream
+;;   describe MODULE.. -- show information on MODULE...
+;;   describe-all      -- show information on all modules
 ;;   status            -- describe current installation
 ;;   update            -- manage files in curr.inst. to track upstream
 ;;   import MODULE...  -- add MODULE... to curr.inst.; do ‘update’
@@ -58,6 +60,7 @@ exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
   #:use-module ((ice-9 q) #:select (make-q q-empty? enq! deq!))
   #:use-module ((ice-9 rdelim) #:select (read-line write-line))
   #:use-module ((ice-9 regex) #:select (match:substring))
+  #:use-module ((ice-9 popen) #:select (open-input-pipe))
   #:autoload (ice-9 pretty-print) (pretty-print)
   #:use-module ((guile-baux common) #:select (check-hv
                                               qop<-args
@@ -333,6 +336,50 @@ exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
     (validate-modules bye (state-req state) "Not currently requested: ~A")
     (do! qop state avail lset-difference bye)))
 
+(define (validate/dispatch! name ok)
+  (cond ((assq-ref CATALOG name) => ok)
+        (else (fso "No such module: ~A~%" name))))
+
+(define (sys! s . args)
+  (let ((p (open-input-pipe (apply fs s args))))
+    (let loop ()
+      (let ((line (read-line p 'concat)))
+        (cond ((eof-object? line)
+               (close-port p)
+               (or (zero? (port-column (current-output-port)))
+                   (newline)))
+              (else (display line)
+                    (loop)))))))
+
+(define (describe! sel)
+  (define (one name)
+    (define (known ent)
+      (define (>details prefix)
+        (fso "~A~S" prefix (car ent))
+        (for-each (lambda (x)
+                    (fso " ~S" x))
+                  (cdr ent))
+        (newline))
+      (fso "~A: " name)
+      (let* ((top (car %load-path))
+             (prog (in-vicinity top (fs "guile-baux/~A" name))))
+        (define (run arg)
+          (sys! "GUILE_LOAD_PATH=~A ~A --~A" top prog arg))
+        (cond
+         ;; Special case: Don't invoke gbaux-do.
+         ((eq? 'gbaux-do name)
+          (fso "(dispatcher program)~%")
+          (>details "  "))
+         ((file-exists? prog)
+          (fso "(program) ")
+          (run 'version)
+          (>details "  ")
+          (run 'help))
+         (else
+          (>details "")))))
+    (validate/dispatch! name known))
+  (for-each one sel))
+
 (define (main/qop qop)
   (let ((full (qop '())))
     (define (check-spurious-args!)
@@ -364,13 +411,18 @@ exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
       ((reset)
        (check-spurious-args!)
        (drop! qop (state-req (open-state (find-state qop)))))
+      ((describe)
+       (describe! (module-names)))
+      ((describe-all)
+       (check-spurious-args!)
+       (describe! (map car CATALOG)))
       (else
        (die "bad command: ~A" (car full))))))
 
 (define (main args)
   (check-hv args `((package . "Guile-BAUX")
                    (version . "VERSION
-Copyright (C) 2010 Thien-Thi Nguyen
+Copyright (C) 2010, 2011 Thien-Thi Nguyen
 License GPLv3+; GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
 This is free software: you are free to change and redistribute it.
 There is NO WARRANTY, to the extent permitted by law.")

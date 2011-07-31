@@ -1,5 +1,16 @@
 2011-07-31  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[tool] Add commands: describe, describe-all
+
+	* guile-baux-tool.in: Import ‘(ice-9 popen) open-input-pipe’.
+	(validate/dispatch!, sys!, describe!): New procs.
+	(main/qop): Handle commands ‘describe’, ‘describe-all’.
+	* doc/guile-baux.texi (Invocation): Split command table into
+	two, for introspection vs current-installation; add @section
+	directives; add to table docs for ‘describe’, ‘describe-all’.
+
+2011-07-31  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[int] Use ‘fs’, ‘fso’ more.
 
 	* guile-baux/common.scm (check-hv): Use ‘fs’.
