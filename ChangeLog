@@ -1,5 +1,14 @@
 2011-07-31  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[tool 2.x] Avoid ‘(define ((foo a) b) ...)’ in guile-baux-tool.
+
+	Such syntax is not supported out-of-the-box by Guile 2.x.
+
+	* guile-baux-tool.in (in-vicinity-proc, files, propose sorted)
+	(commit! spew): Reformulate with explicitly nested ‘lambda’.
+
+2011-07-31  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[tool] Add commands: describe, describe-all
 
 	* guile-baux-tool.in: Import ‘(ice-9 popen) open-input-pipe’.
