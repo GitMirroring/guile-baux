@@ -168,7 +168,7 @@ git clone @value{CANONORIGIN}
 
 @noindent
 This will create the subdirectory @file{guile-baux} with many files, the
-most relevant being @file{guile-box-tool.in} in the top-level directory.
+most relevant being @file{guile-baux-tool.in} in the top-level directory.
 To create @tool{} from this file, run @samp{make}.
 @xref{Invocation}, for how to use @tool{}.  Normally, this is all you need
 to do in terms of preparation, although it's strongly suggested that you

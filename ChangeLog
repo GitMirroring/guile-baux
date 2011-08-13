@@ -1,3 +1,12 @@
+2011-08-13  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[doc] Fix typo.
+
+	Reported by Mike Gran.
+
+	* doc/guile-baux.texi (Upstream):
+	Spell "guile-baux-tool.in" correctly.
+
 2011-07-31  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[tool] Add command: history
