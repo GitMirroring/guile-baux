@@ -1108,7 +1108,7 @@ The init thunk is named @code{init_my_mod}.
 
 @example
 mod.exports: $(mod_la_SOURCES)
-        > $@ \
+        > $@@ \
         $(SED) -e '/^(mymod_[^,]*,/!d' \
                -e 's/^.*"\(.*\)".*/\1/' \
                $^
