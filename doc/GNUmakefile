@@ -29,7 +29,7 @@ info: $(info)
 pdf: $(pdf)
 html: $(html)
 
-sup-texi = $(addsuffix .texi, version ref)
+sup-texi = $(addsuffix .texi, version ref support-deps)
 
 $(info) : %.info : %.texi $(sup-texi)
 	makeinfo -o $@ $<
@@ -68,6 +68,29 @@ snippets	:= snippets
 
 $(snippets): $(shell find ../guile-baux -type f \( -name '*.scm' -o -perm /+x \))
 	$(tsar) update -f $@ $?
+
+# The ‘(and)’ below is to avoid writing ‘#t’, for Emacs' sake.
+define format-support-deps
+(use-modules (ice-9 format) (srfi srfi-1) (srfi srfi-11))	\
+(let-values (((y n) (partition (lambda (x)			\
+                                 (pair? (cdr x)))		\
+                               support-deps)))			\
+  (format (and) "~A~%~:{~A: ~{~A~^, ~}~%~}~A~%~%"		\
+          "@example"						\
+          (map cons						\
+               (map car y)					\
+               (map list (map cdr y)))				\
+          "@end example")					\
+  (format (and) "~A~%(~A: ~{@t{~S}~^, ~}.)~%"			\
+          "@noindent"						\
+          "Standalone, i.e., no dependencies whatsoever"	\
+          (map car n)))
+endef
+
+support-deps.texi: ../guile-baux-tool
+	sed '/define support-deps/!d' $< > TMP
+	guile -l TMP -c '$(format-support-deps)' > $@
+	rm -f TMP
 
 clean:
 	rm -f $(snippets) $(top).{aux,cp,cps,fn,html,info,ky,log,pdf,pg,toc,tp,vr}

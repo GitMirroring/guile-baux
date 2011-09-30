@@ -1,3 +1,15 @@
+2011-09-30  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[pu doc] Add "make mux-like-wrapper", chapter "Personal Use".
+
+	* GNUmakefile (f0-dispatch, f0-bin, f0-programs): New vars.
+	(mux-like-wrapper): New target.
+	* doc/GNUmakefile (sup-texi): Add support-deps.texi.
+	(format-support-deps): New var, via ‘define’ block.
+	(support-deps.texi): New target.
+	* doc/guile-baux.texi (Top): Add "Personal Use" to menu.
+	(Personal Use): New node/chapter.
+
 2011-08-14  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[doc] Fix typo.

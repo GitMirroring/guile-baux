@@ -56,6 +56,24 @@ update:
 	git pull
 	$(MAKE)
 
+# See manual: (info "(guile-baux) Personal Use").
+f0-dispatch = gbaux-do
+f0-bin = $(HOME)/bin
+f0-programs =
+
+mux-like-wrapper: guile-baux/gbaux-do
+	{ echo '#!/bin/sh' ;				\
+	  echo 'program=$$(basename $$0)' ;		\
+	  echo 'exec $(abspath $<) $$program "$$@"' ;	\
+	} > $(f0-bin)/$(f0-dispatch)
+	chmod +x $(f0-bin)/$(f0-dispatch)
+	if [ -n "$(f0-programs)" ] ; then	\
+	  cd $(f0-bin) ;			\
+	  for p in $(f0-programs) ;		\
+	    do ln -sf $(f0-dispatch) $$p ;	\
+	  done ;				\
+	fi
+
 extradist := $(addprefix doc/, guile-baux.info version.texi ref.texi snippets)
 
 dist: guile-baux-tool docs

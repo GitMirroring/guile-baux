@@ -69,6 +69,7 @@ This manual corresponds to Guile-BAUX @t{@value{VERSION}}
 * Reference::                   What does each module provide?
 
 * Extending::                   Other programs welcome!
+* Personal Use::                Programmers are users, too.
 
 * GNU FDL::
 * Index::
@@ -710,6 +711,124 @@ exec $@{GUILE-guile@} -s $0 "$@@"
 
 ;;; count-parens ends here
 @end example
+
+@c ---------------------------------------------------------------------------
+@node    Personal Use
+@chapter Personal Use
+
+@cindex freedom 0
+Although the scope of Guile-BAUX is ostensibly oriented towards making life
+easier for the downstream users of your project, there is no harm (and indeed,
+some benefit) to slipping some of its functionality ``sideways'' for personal
+use.  We are talking about freedom 0, after
+all@footnote{@uref{http://www.gnu.org/philosophy/free-sw.html}}.
+
+@cindex personal use
+Practically, this translates into the question: How can I use Guile-BAUX
+program and support modules outside the scope of a particular project's
+current installation?
+
+In the following sections, we will assume Guile-BAUX lives in directory
+@file{$HOME/build/guile-baux}, such that:
+
+@example
+$ GBX=$HOME/build/guile-baux
+$ export GBX
+$ test -d $GBX/.git && echo ok
+ok
+@end example
+
+@noindent
+You should substitute an appropriate value for @code{GBX}, of course.
+
+@section support
+
+@cindex as-is support module usage
+@cindex re-prefixed support module usage
+There are two ways to use support modules: @dfn{as-is} and @dfn{re-prefixed}.
+Using a support module as-is is very simple.  All you need to do is make sure
+that @code{GBX} is mentioned in @code{%load-path} somehow, e.g., by adding it
+to env var @code{GUILE_LOAD_PATH}.  On the other hand, using the modules
+re-prefixed is more hairy; you need to:
+
+@itemize
+@item copy the module's implementation to another place;
+@item edit its @code{define-module} form to change the first part of
+the module name from @code{guile-baux} to something appropriate to the
+new location;
+@item recurse likewise for all @code{#:use-modules} clauses
+that use a Guile-BAUX module;
+@end itemize
+
+@noindent
+and finally, make sure the new location is resolvable via @code{%load-path}.
+Luckily, the branchiness of the support modules is pretty low; degenerate
+recursion is not so tedious:
+
+@include support-deps.texi
+
+To offset this extra work, a re-prefixed module has another property: you can
+modify it, for example, to remove bloat or improve an interface.  (If the
+modification is a useful refactoring of some sort, please consider pushing it
+upstream.)
+
+@section program
+
+In contrast to the support modules, program modules always have internal
+dependencies, so the work required for using them re-prefixed is non-trivial.
+(Anyway, it's possible --- just use the technique outlined above.)
+
+This section describes a couple ways to create a wrapper for the program
+modules for installation into @file{~/bin} (presumed to be the current working
+directory): the @dfn{one-off} wrapper and the @dfn{mux-like} wrapper.
+
+@cindex one-off program module usage
+The one-off wrapper is very simple.  For example, say you want to use the
+Guile-BAUX @file{frisk} program (because @code{guile-tools frisk} under Guile
+1.8.7 is deficient).  Just create @file{~/bin/frisk} (don't forget to
+@samp{chmod +x} it):
+
+@example
+#!/bin/sh
+exec $GBX/guile-baux/gbaux-do frisk "$@@"
+@end example
+
+@noindent
+Henceforth, assuming @file{~/bin} is in env var @code{PATH}, you can invoke it
+directly, e.g., @samp{frisk --help}.
+@cindex mux-like program module usage
+The mux-like wrapper is slightly more complicated.
+You create a wrapper for @file{gbaux-do}:
+
+@example
+#!/bin/sh
+program=$(basename $0)
+exec $GBX/guile-baux/gbaux-do $program "$@@"
+@end example
+
+@noindent
+then use that to dispatch to other programs:
+
+@example
+$ for p in frisk c2x punify ; do ln -sf gbaux-do $p ; done
+@end example
+
+The advantage of the mux-like wrapper is that, should @code{GBX} change in the
+future, you need to update only one file and all the programs will work as
+before.
+@cindex @code{mux-like-wrapper} (@file{GNUmakefile} target)
+In fact, we like this approach so much, there is support for it in
+the top-level @file{GNUmakefile}.  The above can be done with:
+
+@example
+make mux-like-wrapper f0-programs='frisk c2x punify'
+@end example
+
+@noindent
+Aside from @code{f0-programs} (default: empty), you can also specify
+@code{f0-bin} (default: @code{$(HOME)/bin}) and @code{f0-dispatch} (default:
+@file{gbaux-do}).  If @code{f0-programs} is empty, then
+@samp{make mux-like-wrapper} creates only the dispatch program.
 
 @c ---------------------------------------------------------------------------
 @node GNU FDL
