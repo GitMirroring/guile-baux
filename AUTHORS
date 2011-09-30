@@ -3,22 +3,33 @@ Thien-Thi Nguyen wrote:
   GNUmakefile
   doc/GNUmakefile
   doc/guile-baux.texi
+  doc/humble-narrator.texi
   doc/ref.texh
   guile-baux-tool.in
+  guile-baux/a-dash-dash-b.scm
+  guile-baux/alist-from-plist.scm
+  guile-baux/as-C-byte-array
+  guile-baux/c-tsar
+  guile-baux/c2x
   guile-baux/common.scm
   guile-baux/elide-dot-dotdot.scm
   guile-baux/file-newer-than.scm
   guile-baux/filenamez.scm
+  guile-baux/forms-from.scm
   guile-baux/frisk
   guile-baux/frisker.scm
   guile-baux/gbaux-do
+  guile-baux/gen-scheme-wrapper
   guile-baux/inner-upstream
   guile-baux/pke.scm
   guile-baux/punify
+  guile-baux/re-prefixed-site-dirs
   guile-baux/read-string.scm
   guile-baux/scheme-scanner.scm
   guile-baux/stemname.scm
+  guile-baux/temporary-file.scm
   guile-baux/ts-base.scm
+  guile-baux/ts-output.scm
   guile-baux/tsar
   guile-baux/tsin
   guile-baux/write-string.scm
