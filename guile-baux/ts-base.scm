@@ -163,6 +163,15 @@
 ;;
 (define FINISH-LEN (string-length FINISH))
 
+(define (open-input-file/fully-buffered filename)
+  ;; This works around a bug in Guile 1.8.7 whereby ‘read-string!/partial’
+  ;; for synching ‘FINISH’ gets confused, omits the newline and returns 1.
+  ;; Another solution is to completely unbuffer, but we prefer to be lame
+  ;; in the other direction, risking failure on oversize files, for speed.
+  (let ((port (open-input-file filename)))
+    (setvbuf port _IOFBF (stat:size (stat port)))
+    port))
+
 (define check-magic
   (let ((want (string-length MAGIC)))
     (lambda (port)
@@ -202,7 +211,7 @@
   ;; TODO: Change ‘for-merge?’ to vector of merge procs.
   ;; TODO: Partial curry: ((read-ar-file ....) filename).
   (let* ((synch (make-string FINISH-LEN))
-         (p (open-input-file filename))
+         (p (open-input-file/fully-buffered filename))
          (coding (read-top p)))
 
     (define (corruption! back what)

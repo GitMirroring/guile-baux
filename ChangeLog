@@ -1,3 +1,10 @@
+2011-11-25  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	Work around bug in Guile 1.8.7 ‘read-string!/partial’.
+
+	* guile-baux/ts-base.scm (open-input-file/fully-buffered): New proc.
+	(read-ar-file): Use ‘open-input-file/fully-buffered’.
+
 2011-09-30  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[pu doc] Add "make mux-like-wrapper", chapter "Personal Use".
