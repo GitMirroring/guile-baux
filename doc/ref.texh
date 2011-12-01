@@ -837,7 +837,7 @@ subsequently (@pxref{tsin}) rendered as:
 instead of:
 
 @example
-@@deffn @{Procedure@} zxz first [rest@@dots@{@}]
+@@deffn @{Procedure@} zz first [rest@@dots@{@}]
 @end example
 
 @noindent

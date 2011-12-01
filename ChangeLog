@@ -1,3 +1,9 @@
+2011-12-01  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[doc] Fix typo.
+
+	* doc/ref.texh (c-tsar): Spell proc name correctly in example.
+
 2011-11-25  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Work around bug in Guile 1.8.7 ‘read-string!/partial’.
