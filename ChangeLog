@@ -1,3 +1,14 @@
+2011-12-07  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[c2x] Fix bug: Handle uncoalesced sequence of C strings.
+
+	Such constructs are typical C preprocessor output.
+
+	* guile-baux/c2x: Import SRFI 13 ‘string-count’, ‘string-every’,
+	‘string-tokenize’; import SRFI 14 ‘char-set-complement’, ‘char-set’.
+	(DQ): New constant string.
+	(grok save): Do C-string concat if ‘line’ has 3+ ‘DQ’.
+
 2011-12-01  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[doc] Fix typo.

@@ -54,7 +54,12 @@ exec ${GUILE-guile} -e '(guile-baux c2x)' -s $0 "$@" # -*- scheme -*-
   #:use-module ((srfi srfi-1) #:select (find))
   #:use-module ((srfi srfi-11) #:select (let-values))
   #:use-module ((srfi srfi-13) #:select (string-join
+                                         string-count
+                                         string-every
+                                         string-tokenize
                                          string-contains))
+  #:use-module ((srfi srfi-14) #:select (char-set-complement
+                                         char-set))
   #:use-module ((ice-9 q) #:select (make-q
                                     enq!))
   #:use-module ((ice-9 regex) #:select (match:substring
@@ -94,18 +99,48 @@ exec ${GUILE-guile} -e '(guile-baux c2x)' -s $0 "$@" # -*- scheme -*-
                          (apply fs s args)))
           (car glop)))))
 
+(define DQ #\")
+
 (define (grok feed)
   (let ((inp (open-input-pipe feed))
         (beg #f)
         (end #f)
         (op-op #f)                      ; optimization opportunity
+        (not-dq (char-set-complement
+                 (char-set DQ)))
+        (dq-string (string DQ))
         (juice (output-lines)))
 
     (define (save line)
-      (juice (cond ((string-contains line end)
-                    => (lambda (pos)
-                         (substring line 0 pos)))
-                   (else line))))
+      (juice
+       (let ((line (cond ((string-contains line end)
+                          => (lambda (pos)
+                               (substring line 0 pos)))
+                         (else line))))
+         ;; Do C-string concatenation now, to make things easier for
+         ;; the recognition regexps later.  We convert, for example,
+         ;;   ... "foo" "bar" "baz" ...
+         ;;          AXXXB CXXXD
+         ;; into
+         ;;   ... "foobarbaz" ...
+         ;;          AB CD
+         ;; by splitting on ‘DQ’, ignoring elements that are only
+         ;; whitespace, ‘string-append’ing the surrounding elements.
+         ;; (End result: the characters marked with X are removed.)
+         (if (< 2 (string-count line DQ))
+             (let loop ((acc '()) (ls (string-tokenize line not-dq)))
+               (if (null? ls)
+                   (string-join (reverse! acc) dq-string)
+                   (let ((head (car ls))
+                         (tail (cdr ls)))
+                     (if (string-every char-whitespace? head)
+                         (loop (cons (string-append (car acc)
+                                                    (car tail))
+                                     (cdr acc))
+                               (cdr tail))
+                         (loop (cons head acc)
+                               tail)))))
+             line))))
 
     (define (next)
       (read-line inp))
