@@ -1,3 +1,9 @@
+2011-12-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[doc] Explicitly declare UTF-8.
+
+	* doc/guile-baux.texi <header>: Add ‘@documentencoding utf-8’.
+
 2011-12-07  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[c2x] Fix bug: Handle uncoalesced sequence of C strings.

@@ -1,5 +1,6 @@
 \input texinfo  @c -*-texinfo-*-
 @c %**start of header
+@documentencoding utf-8
 @setfilename guile-baux.info
 @settitle The Guile-BAUX Scripts/Modules
 @ifinfo
