@@ -1,3 +1,13 @@
+2012-03-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[tsar] Add rudimentary support for ‘type’ category.
+
+	This is rudimentary because ‘tsin’ renders it using ‘@defvr’,
+	not ‘@deftp’, and there is no support for type "attributes".
+
+	* guile-baux/tsar (form-details): Recognize ‘define-record-type’
+	form; in that case, note ‘name’ and note ‘category’ as ‘type’.
+
 2011-12-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[doc] Explicitly declare UTF-8.

@@ -3,7 +3,7 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
 !#
 ;;; tsar --- Extract/aggregate texinfo snippets from Scheme files
 
-;; Copyright (C) 2010, 2011 Thien-Thi Nguyen
+;; Copyright (C) 2010, 2011, 2012 Thien-Thi Nguyen
 ;;
 ;; This program is free software; you can redistribute it and/or
 ;; modify it under the terms of the GNU General Public License as
@@ -229,6 +229,9 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
 ;; @code{define-public}, @code{define*} or @code{define*-public}.
 ;; In the place of @code{lambda}, there may be instead @code{lambda*}.
 ;;
+;; @item type
+;; A @code{define-record-type} form.
+;;
 ;; @item define-module
 ;; A @code{define-module} form.
 ;;
@@ -347,6 +350,14 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
                   (eq? '() (cadr sr)))))
       (signature! (cadr form) '(...))
       (category! 'syntax))
+
+     ;; (define-record-type NAME ...)
+     ((and (list? form)
+           (eq? 'define-record-type (car form))
+           (pair? (cdr form))
+           (symbol? (cadr form)))
+      (category! 'type)
+      (name! (cadr form)))
 
      ;; (define-module ...)                       ;; misc definition
      ((and (list? form)
