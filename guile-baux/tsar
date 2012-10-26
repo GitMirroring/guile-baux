@@ -556,15 +556,14 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
         (mods (list))
         (all (list)))
 
-    (define ts=?
-      (let* ((same (lambda (x)
-                     (lambda (a b)
-                       (equal? (x a) (x b)))))
-             (same-module? (same ts:module))
-             (same-name?   (same ts:name)))
-        (lambda (a b)
-          (and (same-module? a b)
-               (same-name?   a b)))))
+    (define (ts=? a b)
+
+      (define (same aspect)
+        (equal? (aspect a)
+                (aspect b)))
+
+      (and (same ts:module)
+           (same ts:name)))
 
     (define (merge-ts ts)
       (define (flat-filename ts)

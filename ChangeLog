@@ -1,3 +1,10 @@
+2012-10-26  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[int] Use ‘let’ + ‘lambda’ less, ‘define’ more.
+
+	* guile-baux/frisk (dump-up/dn-proc dump-edge): Use ‘define’.
+	* guile-baux/tsar (run ts=?): Rewrite.
+
 2012-03-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[tsar] Add rudimentary support for ‘type’ category.

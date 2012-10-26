@@ -85,15 +85,18 @@ exec ${GUILE-guile} -e '(guile-baux frisk)' -s $0 "$@" # -*- scheme -*-
             modules))
 
 (define (dump-up/dn-proc edge-up/dn up/dn-ls)
-  (let ((dump-edge (lambda (edge)
-                     (fln "\t\t\t ~A\t~A"
-                          (edge-type edge)
-                          (edge-up/dn edge)))))
-    (lambda (modules)
+
+  (define (dump-edge edge)
+    (fln "\t\t\t ~A\t~A"
+         (edge-type edge)
+         (edge-up/dn edge)))
+
+  ;; rv
+  (lambda (modules)
       (for-each (lambda (m)
                   (fln "~A ~A" (i-or-x m) m)
                   (for-each dump-edge (up/dn-ls m)))
-                modules))))
+                modules)))
 
 (define dump-up   (dump-up/dn-proc edge-up   mod-up-ls))
 (define dump-down (dump-up/dn-proc edge-down mod-down-ls))
