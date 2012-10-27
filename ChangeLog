@@ -1,3 +1,11 @@
+2012-10-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[punify] Handle ‘quasiquote’, ‘unquote’, ‘unquote-splicing’.
+
+	* guile-baux/punify (punify list-is-quote?): Delete proc.
+	(punify list-quotish): New proc.
+	(punify): Use ‘list-quotish’.
+
 2012-10-26  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[int] Use ‘let’ + ‘lambda’ less, ‘define’ more.
