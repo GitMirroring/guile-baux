@@ -1,10 +1,22 @@
+2012-11-20  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[punify] Fix bug: Handle "truly list" detection uniformly.
+
+	Regression introduced 2012-10-27, "Handle ‘quasiquote’, ‘unquote’,
+	‘unquote-splicing’".  The "truly list" detection was updated for
+	list CDR elements, but not for the list CAR.  Now, detection is
+	applied to all elements, uniformly.
+
+	* guile-baux/punify (write-punily truly-list?): New proc.
+	(write-punily): Use ‘truly-list?’ for all list elements.
+
 2012-10-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[punify] Handle ‘quasiquote’, ‘unquote’, ‘unquote-splicing’.
 
-	* guile-baux/punify (punify list-is-quote?): Delete proc.
-	(punify list-quotish): New proc.
-	(punify): Use ‘list-quotish’.
+	* guile-baux/punify (write-punily list-is-quote?): Delete proc.
+	(write-punily list-quotish): New proc.
+	(write-punily): Use ‘list-quotish’.
 
 2012-10-26  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
