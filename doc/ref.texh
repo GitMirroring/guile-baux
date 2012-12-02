@@ -1140,6 +1140,7 @@ mod.scm: mod.la mod.exports
 * write-string::                Like @code{write}, with some escaping.
 * temporary-file::              I/O port to auto-managed filesystem space.
 * a-dash-dash-b::               Work around @code{getopt-long} overefficiency.
+* bv::                          Alias for @code{make-bitvector} et al.
 @end menu
 
 @c ---------------------------------------------------------------------------
@@ -1328,5 +1329,28 @@ Return the specified field from archive @var{ar}.
 @subsection a-dash-dash-b
 
 @tsin i a-dash-dash-b
+
+@c ---------------------------------------------------------------------------
+@node       bv
+@subsection bv
+
+@c No ts support for ‘cond-expand’; have to do things manually.
+
+@set TSINCURMOD (guile-baux bv)
+
+@deffn {Procedure} make-bv size init
+Alias for @code{make-bitvector}, if available.
+Otherwise, a workalilke implementation.
+@end deffn
+
+@deffn {Procedure} bv-set! bv index bool
+Alias for @code{bitvector-set!}, if available,
+or @code{uniform-vector-set!}, otherwise.
+@end deffn
+
+@deffn {Procedure} bv-ref index
+Alias for @code{bitvector-ref}, if available,
+or @code{uniform-vector-ref}, otherwise.
+@end deffn
 
 @c ref.texh ends here
