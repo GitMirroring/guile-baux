@@ -34,9 +34,11 @@ sup-texi = $(addsuffix .texi, version ref support-deps)
 $(info) : %.info : %.texi $(sup-texi)
 	makeinfo -o $@ $<
 
+pdf-grunge = aux cp cps fn ky log pg toc tp vr
+
 $(pdf) : %.pdf : %.texi $(sup-texi)
 	texi2pdf $<
-	rm -f $*.{aux,cp,cps,fn,ky,log,pg,toc,tp,vr}
+	rm -f $(addprefix $*., $(pdf-grunge))
 
 $(html) : %.html : %.texi $(sup-texi)
 	makeinfo -o $@ --html --no-split $<
@@ -93,6 +95,6 @@ support-deps.texi: ../guile-baux-tool
 	rm -f TMP
 
 clean:
-	rm -f $(snippets) $(top).{aux,cp,cps,fn,html,info,ky,log,pdf,pg,toc,tp,vr}
+	rm -f $(snippets) $(addprefix $(top)., $(pdf-grunge) html info)
 
 # GNUmakefile ends here
