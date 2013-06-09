@@ -1,5 +1,14 @@
 2013-06-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[doc] Fix "corresponds" para and ‘Top’ node disposition.
+
+	* doc/guile-baux.texi (copying): Move "This manual
+	corresponds" paragraph here; make sure ‘@*’ is at EOL.
+	(Top): Surround w/ @‘ifnottex’ instead of @‘ifinfo’;
+	remove "This manual corresponds" paragraph.
+
+2013-06-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	gbaux-do: If PROGRAM includes ‘/’, exec it directly.
 
 	* guile-baux/gbaux-do <top-level>: ...here.

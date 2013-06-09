@@ -19,6 +19,10 @@
 @include version.texi
 
 @copying
+This manual corresponds to Guile-BAUX @t{@value{VERSION}}.@*
+@file{ChangeLog} last modified @value{UPDATED}.@*
+Repository origin: @url{@value{ORIGIN}} @value{OBLURB}
+
 Copyright @copyright{} 2010, 2011 Thien-Thi Nguyen
 
 @quotation
@@ -49,17 +53,13 @@ Texts.  A copy of the license is included in the appendix entitled
 @end titlepage
 @contents
 
+@ifnottex
 @c ---------------------------------------------------------------------------
 @node Top
 @top  The Guile-BAUX Scripts/Modules
 
-This manual corresponds to Guile-BAUX @t{@value{VERSION}}
-@*(@file{ChangeLog} last modified @value{UPDATED}).
-@*Repository origin: @url{@value{ORIGIN}} @value{OBLURB}
-
-@ifinfo
 @insertcopying
-@end ifinfo
+@end ifnottex
 
 @menu
 * Overview::                    What is Guile-BAUX?
