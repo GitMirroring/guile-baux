@@ -421,8 +421,19 @@ gx = $(top_srcdir)/build-aux/guile-baux/gbaux-do
 
 .scm.puny:
         $(gx) punify $< > $@@
+
+.scm.foo:
+        $(gx) $(srcdir)/scan-foo $< > $@
 @end group
 @end example
+
+@noindent
+This shows gbaux-do (in the form of makefile var @code{gx})
+dispatching to a Guile-BAUX program (@pxref{Program modules})
+as well as to a program in the package (that presumably
+uses other Guile-BAUX functionality --- @pxref{Support modules}).
+These are distinguished by the absence or presence,
+respectively, of @samp{/} (slash) in @var{program}.
 
 @c ---------------------------------------------------------------------------
 @node    Distributing
@@ -591,7 +602,10 @@ another module's @code{define-module} form.
 
 For scripts that do not export anything, you can use a more relaxed style,
 freely mixing definitions and (side-effecting) expressions in the script
-body.  Additionally, the script header need not specify an entry point.
+body.  Additionally, the script header can omit the entry point,
+the script body can omit the @code{define-module}, and, if you use
+gbaux-do (recommended, @pxref{Using}), the script can live anywhere
+in the tree; it need not be in the subdirectory @file{guile-baux}.
 For example:
 
 @example
@@ -613,9 +627,9 @@ exec $@{GUILE-guile@} -s $0 "$@@"
 
 ;;; Code:
 
-(define-module (guile-baux count-parens)
-  #:use-module ((guile-baux common)
-                #:select (fso check-hv qop<-args)))
+(use-modules
+ ((guile-baux common)
+  #:select (fso check-hv qop<-args)))
 
 (define CL (command-line))
 (check-hv CL '((package . "foo")

@@ -1,5 +1,16 @@
 2013-06-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	gbaux-do: If PROGRAM includes ‘/’, exec it directly.
+
+	* guile-baux/gbaux-do <top-level>: ...here.
+	* doc/guile-baux.texi (Using): Add rule to Makefile.am
+	frag example; add blurb explaining two invocation modes.
+	(Extending): Expand on "more relaxed style"; mention
+	live-anywhere possibility w/ gbaux-do; add its @pxref;
+	convert ‘define-module’ form in example to ‘use-modules’.
+
+2013-06-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[doc] Drastically simplify section "Using".
 
 	* doc/guile-baux.texi (Using): Remove discussion and most

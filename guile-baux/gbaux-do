@@ -14,5 +14,8 @@ exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
         (else
          (setenv glp TOP))))
 
-(let ((program (in-vicinity IN (cadr CL))))
+(let ((program (let ((name (cadr CL)))
+                 (if (string-index name #\/)
+                     name
+                     (in-vicinity IN name)))))
   (apply execl program program (cddr CL)))
