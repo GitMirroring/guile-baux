@@ -399,95 +399,29 @@ a module named @code{(guile-baux punify)}), and are found in the aux dir
 subdirectory by the same name.  In this arrangement, @file{guile-baux}
 is like @file{a/b}, and the aux dir is like @var{dir}, above.
 
+@cindex dispatch script
+@cindex gbaux-do
 So, how can we add the aux dir to @code{%load-path}?  There are many
-ways, but the most straightforward is to add the desired directory name
-``onto the front of'' environment variable @code{GUILE_LOAD_PATH}. For
-example (using Bourne shell syntax):
-
-@example
-# Don't clobber previous value, if any.
-GUILE_LOAD_PATH="/hack/project/build-aux:$GUILE_LOAD_PATH"
-export GUILE_LOAD_PATH
-
-# Invocation; Guile should DTRT.
-/hack/project/build-aux/guile-baux/punify ...
-@end example
-
-@noindent
-This is fine for invocation from the shell, but is unwieldy for
-invocation from a Makefile, as is typically the case.  Luckily,
-Guile-BAUX provides the script @samp{gbaux-do}@footnote{Guile-BAUX
+ways, but the most straightforward is to use the script
+@samp{gbaux-do}@footnote{Guile-BAUX
 module name: @code{gbaux-do}; Scheme module name: @code{(guile-baux
-gbaux-do)}.}, that sets the environment appropriately@footnote{Actually,
+gbaux-do)}.}, which sets the environment appropriately@footnote{Actually,
 to keep Guile-BAUX installation simple, this script relies on the name
 by which it was invoked to compute the parent directory.  This means it
 fails if invoked through a symbolic or hard link.  Lame!
 
 This is a code-enhancement opportunity (patches welcome).},
-and @samp{exec}s its first argument, passing the rest of the arguments
-to its child process.  The invocation thus shrinks from:
-
-@example
-## Makefile.am fragment
-.scm.puny:
-        GUILE_LOAD_PATH="/hack/project/build-aux:$GUILE_LOAD_PATH" \
-        /hack/project/build-aux/guile-baux/punify $< > $@@
-@end example
-
-@noindent
-to:
-
-@example
-## Makefile.am fragment
-.scm.puny:
-        /hack/project/build-aux/guile-baux/gbaux-do punify $< > $@@
-@end example
-
-@noindent
-This is fine for one Makefile, but if you need to call @samp{gbaux-do}
-from many directories, you might want to add to @file{configure.ac} a
-further abbreviation, something like:
+and @samp{exec}s its first argument, the @var{program},
+passing the rest of the arguments to @var{program}.
+For example, here is a @file{Makefile.am} fragment:
 
 @example
 @group
-dnl configure.ac fragment
-dnl Use curly braces for usability in shell scripts.
-AC_SUBST([gbauxdo],['$@{top_srcdir@}/build-aux/guile-baux/gbaux-do'])
+gx = $(top_srcdir)/build-aux/guile-baux/gbaux-do
 
-## Makefile.am fragment
 .scm.puny:
-        $(gbauxdo) punify $< > $@@
+        $(gx) punify $< > $@@
 @end group
-@end example
-
-@noindent
-At last, something very easy on the eyes!  Alternatively, if you invoke
-Guile-BAUX programs always from a makefile (never from a script),
-another way is to set the environment in the invocation command line
-directly.  For this, you first arrange for the @samp{configure} script
-to define a makefile variable @code{auxd}; the rest can be done by
-defining variables in @file{common.mk} (for instance) to be included by
-each @file{Makefile.am}.
-
-@example
-dnl configure.ac fragment
-AC_CONFIG_AUX_DIR([build-aux])
-dnl Bummer, $ac_aux_dir is not documented as of Autoconf 2.65.
-dnl   AC_SUBST([auxd],[$ac_aux_dir])
-AC_SUBST([auxd],[build-aux])
-
-## common.mk fragment
-abs_gbauxd = $(abs_top_srcdir)/$(auxd)/guile-baux
-# NB: double '$'; '#' immediately after to ensure no trailing space.
-gbauxdo = GUILE_LOAD_PATH="$(abs_gbauxd):$$GUILE_LOAD_PATH" \
-  $(abs_gbauxd)/#
-# NB: no space between $(gbauxdo) and the command
-punify = $(gbauxdo)punify
-
-## Makefile.am fragment
-include $(top_srcdir)/.../common.mk
-.scm.puny:
-        $(punify) $< > $@@
 @end example
 
 @c ---------------------------------------------------------------------------
@@ -503,13 +437,9 @@ well.  For example:
 
 @example
 ## top-level Makefile.am fragment
-EXTRA_DIST += $(auxd)/guile-baux
-EXTRA_DIST += $(auxd)/guile-baux.state
+EXTRA_DIST += build-aux/guile-baux
+EXTRA_DIST += build-aux/guile-baux.state
 @end example
-
-@noindent
-Here, @code{auxd} is defined by the @file{configure} script
-(@pxref{Using}).
 
 @c ---------------------------------------------------------------------------
 @include ref.texi

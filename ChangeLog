@@ -1,5 +1,15 @@
 2013-06-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[doc] Drastically simplify section "Using".
+
+	* doc/guile-baux.texi (Using): Remove discussion and most
+	examples; leave only a single Makefile.am frag example;
+	add some @cindex entries for ‘gbaux-do’.
+	(Distributing): Use "build-aux" directly
+	in example; prune blurb explaining ‘$(auxd)’.
+
+2013-06-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[maint] Avoid bashism in GNUmakefile.
 
 	* doc/GNUmakefile (pdf-grunge): New var.
