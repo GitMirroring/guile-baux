@@ -1,5 +1,13 @@
 2013-06-10  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	New support module: text-db-table
+
+	* guile-baux/text-db-table.scm: New file.
+	* doc/ref.texh (Support modules): Add "text-db-table" to menu.
+	(text-db-table): New node/subsection.
+
+2013-06-10  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	c-tsar: Default preprocessor to "cpp -P".
 
 	* guile-baux/c-tsar (main/qop): ...here.

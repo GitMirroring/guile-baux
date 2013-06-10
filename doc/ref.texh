@@ -1142,6 +1142,7 @@ mod.scm: mod.la mod.exports
 * temporary-file::              I/O port to auto-managed filesystem space.
 * a-dash-dash-b::               Work around @code{getopt-long} overefficiency.
 * bv::                          Alias for @code{make-bitvector} et al.
+* text-db-table::               Schema plus textual records on disk.
 @end menu
 
 @c ---------------------------------------------------------------------------
@@ -1375,5 +1376,53 @@ or @code{uniform-vector-set!}, otherwise.
 Alias for @code{bitvector-ref}, if available,
 or @code{uniform-vector-ref}, otherwise.
 @end deffn
+
+@c ---------------------------------------------------------------------------
+@node       text-db-table
+@subsection text-db-table
+
+@tsin m (guile-baux text-db-table)
+
+A @dfn{text-db-table} is a file whose first form (as per @code{read})
+looks like:
+
+@example
+(text-db-table-config
+  (meta . META)          ; @r{optional, defaults to} #f
+  (delim . "\f")
+  (fields (NAME1 TYPE1)
+          (NAME2 TYPE2)
+          ...))
+@end example
+
+@noindent
+Each @var{name} is a symbol or keyword; @var{type} is one of the symbols:
+
+@table @code
+@item sexp
+Use @code{read}.
+
+@item sexp-line
+Use @code{read}, then discard trailing whitespace.
+
+@item line
+Use @code{read-line}, discarding eol chars (@code{CR}, @code{LF}).
+
+@item rest-lines
+Read lines, including eol chars, until next delim.
+
+@item rest-lines-trim
+Like @code{rest-lines} but result is @code{string-trim-both}ed.
+@end table
+
+@noindent
+Following the Scheme form is text terminated by the delimiter (a form
+feed in the above example), which is also ignored.  Following this are
+the records of the database, separated by the delimiter, until the end
+of the file.  The delimiter should NOT be at the end of the file.
+
+@tsin i read-text-db-table
+
+@tsin i read-text-db-table-records
 
 @c ref.texh ends here
