@@ -1,5 +1,11 @@
 2013-06-10  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	c-tsar: Default preprocessor to "cpp -P".
+
+	* guile-baux/c-tsar (main/qop): ...here.
+
+2013-06-10  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[doc] Make sure each ‘@tsin i’ is surrounded by blank lines.
 
 	This is for Texinfo 5.x, which doesn't add blank lines

@@ -3,7 +3,7 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
 !#
 ;;; c-tsar --- Extract/aggregate texinfo snippets from C files
 
-;; Copyright (C) 2011 Thien-Thi Nguyen
+;; Copyright (C) 2011, 2013 Thien-Thi Nguyen
 ;;
 ;; This program is free software; you can redistribute it and/or
 ;; modify it under the terms of the GNU General Public License as
@@ -44,8 +44,8 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
 ;;
 ;; Commands `update' and `rescan' require `--file ARCHIVE'.
 ;; The default C preprocessor is taken as either the value of
-;; env var CPP, or "cpp".  You can specify a program with args
-;; for PROGRAM (e.g., "gcc -E").
+;; env var CPP, or "cpp -P".  You can specify a program with args
+;; for PROGRAM (e.g., "gcc -E -P").
 
 ;;; Code:
 
@@ -663,7 +663,7 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
      ;; cpp
      (or (qop 'cpp)
          (getenv "CPP")
-         "cpp")
+         "cpp -P")
      ;; cpp-options
      (string-join cpp-options " "))))
 
