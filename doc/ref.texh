@@ -245,6 +245,7 @@ for each file processed.
 @subsubsection exports
 
 @tsin i write-punily
+
 @tsin i write-line-punily
 
 @c ---------------------------------------------------------------------------
@@ -1151,10 +1152,15 @@ mod.scm: mod.la mod.exports
 This module provides common procedures useful in a variety of contexts.
 
 @tsin i fs
+
 @tsin i fso
+
 @tsin i fse
+
 @tsin i die
+
 @tsin i check-hv
+
 @tsin i qop<-args
 
 @c ---------------------------------------------------------------------------
@@ -1167,6 +1173,7 @@ useful for configuration files and other small, well-defined data sets.
 @xref{scheme-scanner}, for more fanciness.
 
 @tsin i forms<-port
+
 @tsin i forms<-file
 
 @c ---------------------------------------------------------------------------
@@ -1188,7 +1195,9 @@ This module provides three procedures that operate on filename
 characters.
 
 @tsin i filename-components
+
 @tsin i filename-components-append
+
 @tsin i elide-dot-dotdot
 
 @c ---------------------------------------------------------------------------
@@ -1206,6 +1215,7 @@ This module provides two procedures that read NUL- (i.e., @samp{#\nul},
 @samp{\0}) terminated filenames.  Many programs produce such lists.
 
 @tsin i read-filenamez
+
 @tsin i filenamez<-file
 
 @c ---------------------------------------------------------------------------
@@ -1213,11 +1223,17 @@ This module provides two procedures that read NUL- (i.e., @samp{#\nul},
 @subsection frisker
 
 @tsin i frisker
+
 @tsin i mod-up-ls
+
 @tsin i mod-down-ls
+
 @tsin i mod-int?
+
 @tsin i edge-type
+
 @tsin i edge-up
+
 @tsin i edge-down
 
 @c ---------------------------------------------------------------------------
@@ -1258,6 +1274,7 @@ munging programs.  The ``ts'' is short for @dfn{texinfo snippet}.
 @subsubsection two-part filename
 
 @tsin i split-filename
+
 @tsin i unsplit
 
 @tsin i "texinfo snippet" - subsubsection
@@ -1295,7 +1312,9 @@ Return the specified field from archive @var{ar}.
 @subsubsection constant variables
 
 @tsin i MAGIC
+
 @tsin i FINISH
+
 @tsin i FINISH-LEN
 
 @subsubsection other procedures
@@ -1307,7 +1326,9 @@ Return the specified field from archive @var{ar}.
 @subsection ts-output
 
 @tsin i extract-options-deleting!
+
 @tsin i ar<-snippets
+
 @tsin i write-ar
 
 @c ---------------------------------------------------------------------------
@@ -1321,7 +1342,9 @@ Return the specified field from archive @var{ar}.
 @subsection temporary-file
 
 @tsin i unlink-port-filename
+
 @tsin i unique-i/o-file-port
+
 @tsin i temporary-file
 
 @c ---------------------------------------------------------------------------

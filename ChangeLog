@@ -1,3 +1,12 @@
+2013-06-10  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[doc] Make sure each ‘@tsin i’ is surrounded by blank lines.
+
+	This is for Texinfo 5.x, which doesn't add blank lines
+	automagically, like Texinfo 4.13 does.
+
+	* doc/ref.texh: ...here, throughout, by adding blank lines.
+
 2013-06-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[doc] Fix "corresponds" para and ‘Top’ node disposition.
