@@ -1,3 +1,11 @@
+2013-06-20  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	New support module: pascal-pool
+
+	* guile-baux/pascal-pool.scm: New file.
+	* doc/ref.texh (Support modules): Add "pascal-pool" to menu.
+	(pascal-pool): New node/subsection.
+
 2013-06-10  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	New support module: text-db-table
