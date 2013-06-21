@@ -142,9 +142,9 @@ exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
             ((regexp-exec spec-rx line)
              => (lambda (m)
                   (let ((dir (match:substring m 1)))
-                  (when-verbose
-                   (fso "~A: AC_CONFIG_AUX_DIR: ~A/~%" (port-filename p) dir))
-                  (ok dir))))
+                    (when-verbose
+                     (fso "~A: AC_CONFIG_AUX_DIR: ~A/~%" (port-filename p) dir))
+                    (ok dir))))
             (else
              (loop (next)))))))
 
