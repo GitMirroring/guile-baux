@@ -1,5 +1,13 @@
 2013-06-22  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	Fix bug: Replace humdrum discrepent ‘VECREF’ w/ ‘VECTOR_REF’.
+
+	* other/humdrum.h (VECREF): Delete #define:s.
+	(VECTOR_REF): New #define [GI_LEVEL_1_8] and macro [!GI_LEVEL_1_8].
+	* doc/ref.texh (humdrum.h): Update table.
+
+2013-06-22  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	Incorporate SNUGGLE.
 
 	The files in other/ are from a 2013-06-22 snapshot,

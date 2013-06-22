@@ -44,7 +44,7 @@
 #define C_ULONG           scm_to_ulong
 #define C_DOUBLE          scm_to_double
 #define VECTOR_LEN        scm_c_vector_length
-#define VECREF            scm_c_vector_ref
+#define VECTOR_REF        scm_c_vector_ref
 #define EQ                scm_is_eq
 #define CONS              scm_cons
 #define CAR               scm_car
@@ -97,7 +97,7 @@
 #define C_ULONG           gh_scm2ulong
 #define C_DOUBLE          gh_scm2double
 #define VECTOR_LEN        gh_vector_length
-#define VECREF            gh_vector_ref
+#define VECTOR_REF(v,ix)  gh_vector_ref (v, NUM_ULONG (ix))
 #define EQ                gh_eq_p
 #define CONS              gh_cons
 #define CAR               gh_car
