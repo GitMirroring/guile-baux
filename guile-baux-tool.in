@@ -3,7 +3,7 @@ exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
 !#
 ;;; guile-baux-tool
 
-;; Copyright (C) 2010, 2011 Thien-Thi Nguyen
+;; Copyright (C) 2010, 2011, 2013 Thien-Thi Nguyen
 ;;
 ;; This program is free software; you can redistribute it and/or
 ;; modify it under the terms of the GNU General Public License as
@@ -39,12 +39,17 @@ exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
 ;;   import MODULE...  -- add MODULE... to curr.inst.; do ‘update’
 ;;   drop MODULE...    -- remove MODULE... from curr.inst.; do ‘update’
 ;;   reset             -- ‘drop’ all installed
+;;   snuggle EXT DIR   -- copy .EXT files to DIR
 ;;
 ;; The "current installation" in your project comprises the state file
 ;; ‘guile-baux.state’ and the subdir ‘guile-baux’ (all under the aux dir).
 ;; You should run this program from the top srcdir, where configure.ac
 ;; (or alternatively, configure.in) resides, so that it can automatically
 ;; detect aux dir from ‘AC_CONFIG_AUX_DIR’ (defaults to "." if unspecified).
+;;
+;; The ‘snuggle’ command is special; instead of the normal module
+;; interaction, guile-baux-tool copies either Autoconf macro files
+;; (EXT is ‘m4’) or C header files (EXT is ‘h’) to DIR, then exits.
 ;;
 ;; Send bug-reports to <ttn@gnuvola.org>.
 
@@ -58,6 +63,7 @@ exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
                                         filter-map
                                         append-map))
   #:use-module ((srfi srfi-11) #:select (let-values))
+  #:use-module ((srfi srfi-13) #:select (string-suffix?))
   #:use-module ((ice-9 q) #:select (make-q q-empty? enq! deq!))
   #:use-module ((ice-9 rdelim) #:select (read-line write-line))
   #:use-module ((ice-9 regex) #:select (match:substring))
@@ -402,6 +408,45 @@ exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
       (sys! "cd ~A && ~A" (car %load-path) HISTORY-COMMAND)
       (for-each one sel)))
 
+(define (snuggle ext dir)
+
+  (define (actually?)
+    (and (file-exists? dir)
+         (eq? 'directory (stat:type (stat dir)))))
+
+  (define (sdie s . args)
+    (apply die (string-append "snuggle: " s) args))
+
+  (define otherfile (in-vicinity-proc (in-vicinity (car %load-path)
+                                                   "other")))
+
+  (define (copy! filename)
+    (let ((src (otherfile filename))
+          (dst (in-vicinity dir filename)))
+      (and (file-exists? dst)
+           (delete-file dst))
+      (copy-file src dst)
+      (if (file-exists? dst)
+          (fso "wrote: ~A~%" dst)
+          (sdie "could not create file ‘~A’" dst))))
+
+  (or (member ext '("m4" "h"))
+      (sdie "bad EXT: ~A" ext))
+  (or (actually?)
+      (begin (mkdir dir) (actually?))
+      (sdie "could not create directory ‘~A’" dir))
+  (let ((ds (opendir (otherfile ".")))
+        (ext (fs ".~A" ext)))
+    (let loop ()
+      (let ((filename (readdir ds)))
+        (cond ((eof-object? filename)
+               (closedir ds))
+              ((string-suffix? ext filename)
+               (copy! filename)
+               (loop))
+              (else
+               (loop)))))))
+
 (define (main/qop qop)
   (let ((full (qop '())))
     (define (check-spurious-args!)
@@ -440,13 +485,19 @@ exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
        (describe! (map car CATALOG)))
       ((history)
        (history! (module-names)))
+      ((snuggle)
+       (cond ((> 3 (length full)) (die "missing arg (try --help)"))
+             ((< 3 (length full)) (die "spurious args: ~S"
+                                       (list-tail full 3)))
+             (else (apply snuggle (cdr full))
+                   (exit #t))))
       (else
        (die "bad command: ~A" (car full))))))
 
 (define (main args)
   (check-hv args `((package . "Guile-BAUX")
                    (version . "VERSION
-Copyright (C) 2010, 2011 Thien-Thi Nguyen
+Copyright (C) 2010, 2011, 2013 Thien-Thi Nguyen
 License GPLv3+; GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
 This is free software: you are free to change and redistribute it.
 There is NO WARRANTY, to the extent permitted by law.")

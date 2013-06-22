@@ -1,3 +1,27 @@
+2013-06-22  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	Incorporate SNUGGLE.
+
+	The files in other/ are from a 2013-06-22 snapshot,
+	on track for the imminent SNUGGLE 0.4 release.
+
+	* other/defsmob.h: New file.
+	* other/finangle.h: Likewise.
+	* other/humdrum.h: Likewise.
+	* other/level.h: Likewise.
+	* other/mkhash.h: Likewise.
+	* other/modsup.h: Likewise.
+	* other/snuggle.m4: Likewise.
+
+	* guile-baux-tool.in (snuggle): New proc.
+	(main/qop): Handle command ‘snuggle’.
+	(main): Update years copyright notice in ‘--version’ output.
+
+	* doc/guile-baux.texi (Invocation):
+	Add @section "Command to copy non-Scheme files".
+	* doc/ref.texh (Reference): Add "other" to menu.
+	(other): New node/section.
+
 2013-06-20  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	New support module: pascal-pool

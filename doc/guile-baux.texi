@@ -338,6 +338,22 @@ When specified, @tool{} does not modify the file system,
 but instead displays what it @strong{would} do.
 @end table
 
+@section Command to copy non-Scheme files
+
+The command:
+
+@example
+snuggle ext dir
+@end example
+
+@noindent
+unconditionally copies some non-module (non-Scheme) files from the
+repo dir @file{other}, whose names end in @code{.@var{ext}}, to
+directory @var{dir}, creating it first if necessary (@pxref{other}).
+The name ``snuggle'' derives from the name of the original
+package@footnote{SNUGGLE: Neutralize Uncharacteristically
+Grotesque GUILE Library Entropy!} containing these files.
+
 @c ---------------------------------------------------------------------------
 @node    Integration
 @chapter Integration

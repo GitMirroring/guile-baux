@@ -23,6 +23,7 @@ by a scheme module named @samp{(guile-baux @var{foo})}.
 @menu
 * Program modules::             Commands callable from the shell.
 * Support modules::             Other Scheme functionality.
+* other::                       Non-module (non-Scheme) source code.
 @end menu
 
 @c ---------------------------------------------------------------------------
@@ -1497,6 +1498,166 @@ const BYTE keywords[] =
   /* Id */ 2,73,100,0
 @};
 @end group
+@end example
+
+@c ---------------------------------------------------------------------------
+@node    other
+@section other
+
+This section describes the non-module (non-Scheme) code available
+via @samp{guile-baux-tool snuggle} (@pxref{Invocation}).  As with
+the rest of Guile-BAUX, the overall intent is to abstract niggling
+Guile-version-specific details, specifically in the area of
+configuration (@file{configure.ac} futzing) and libguile interface.
+
+[Frankly speaking, ``describes'' is an overstatement, as
+the information is limited to a simple listing of available
+elements --- they are not even indexed!  Lame!  ---ttn]
+
+@menu
+Autoconf macro files
+* snuggle.m4::
+
+C header files
+* level.h::
+* mkhash.h::
+* modsup.h::
+* humdrum.h::
+* defsmob.h::
+* finangle.h::
+@end menu
+
+@c TODO: harvest w/ tools
+@macro provided {things}
+These \things\ are provided:
+@end macro
+@macro Cprovided
+@provided{C macros and @code{#define}s}
+@end macro
+
+@node       snuggle.m4
+@subsection snuggle.m4
+
+@provided{Autoconf macros}
+
+@example
+SNUGGLE_SET_SOFIXFLAGS
+SNUGGLE_PROGS
+SNUGGLE_FLAGS
+SNUGGLE_GUILE_LIBSITE_DIR
+SNUGGLE_GUILE_TOOLS_EXISTSP
+SNUGGLE_CHECK
+SNUGGLE_MODULE_CHECK
+SNUGGLE_MODULE_AVAILABLE
+SNUGGLE_CHECK_ICE9_OPTARGS
+SNUGGLE_CHECK_META_SWITCH_MINUS_E_STRING
+SNUGGLE_GUILE_USER_PROVIDES
+@end example
+
+@node       level.h
+@subsection level.h
+
+@Cprovided{}
+
+@example
+GI_LEVEL_H
+@end example
+
+@node       mkhash.h
+@subsection mkhash.h
+
+@Cprovided{}
+
+@example
+MAKE_HASH_TABLE
+@end example
+
+@node       modsup.h
+@subsection modsup.h
+
+@Cprovided{}
+
+@example
+GH_DEFPROC
+GH_MODULE_LINK_FUNC
+@end example
+
+@node       humdrum.h
+@subsection humdrum.h
+
+@Cprovided{}
+
+@example
+NULLP
+PAIRP
+SYMBOLP
+STRINGP
+NUMBERP
+INTEGERP
+VECTORP
+PROCEDUREP
+BOOLEAN
+NUM_INT
+NUM_LONG
+NUM_ULONG
+SYMBOL
+SYMBOLN
+STRING
+BSTRING
+C_BOOL
+C_INT
+C_CHAR
+C_LONG
+C_ULONG
+C_DOUBLE
+VECTOR_LEN
+VECREF
+EQ
+CONS
+CAR
+CDR
+APPLY
+LISTIFY
+CALL0
+CALL1
+CALL2
+CALL3
+LIST1
+LIST2
+LIST3
+LIST4
+LIST5
+GC_PROTECT
+GC_UNPROTECT
+DEFINE_PUBLIC
+MODULE_LOOKUP
+@end example
+
+@node       defsmob.h
+@subsection defsmob.h
+
+@Cprovided{}
+
+@example
+DEFSMOB
+GCMALLOC
+GCFREE
+GCRV
+@end example
+
+@node       finangle.h
+@subsection finangle.h
+
+@Cprovided{}
+
+@example
+range_t (struct typedef)
+RS
+RLEN
+FINANGLABLE_SCHEME_STRING_FROM_SYMBOL
+UNFINANGLE
+FINANGLE_RAW
+FINANGLE
 @end example
 
 @c ref.texh ends here
