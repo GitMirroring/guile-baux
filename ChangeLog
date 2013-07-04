@@ -1,3 +1,11 @@
+2013-07-04  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	Add "other" header for fast integers.
+
+	* other/fastint.h: New file.
+	* doc/ref.texh (other): Add "fastint.h" to menu.
+	(fastint.h): New node/subsection.
+
 2013-06-22  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Fix bug: Replace humdrum discrepent ‘VECREF’ w/ ‘VECTOR_REF’.

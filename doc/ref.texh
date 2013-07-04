@@ -1523,6 +1523,7 @@ C header files
 * mkhash.h::
 * modsup.h::
 * humdrum.h::
+* fastint.h::
 * defsmob.h::
 * finangle.h::
 @end menu
@@ -1631,6 +1632,16 @@ GC_PROTECT
 GC_UNPROTECT
 DEFINE_PUBLIC
 MODULE_LOOKUP
+@end example
+
+@node       fastint.h
+@subsection fastint.h
+
+@Cprovided{}
+
+@example
+NUM_FASTINT
+C_FASTINT
 @end example
 
 @node       defsmob.h
