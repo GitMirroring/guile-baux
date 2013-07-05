@@ -1,5 +1,5 @@
 /* fastint.h --- immediate numbers (aka fixnums)
-   serial 1
+   serial 2
 
    Copyright (C) 2013 Thien-Thi Nguyen
 
@@ -19,10 +19,8 @@
    Boston, MA  02110-1301  USA.
 */
 
-#ifdef                        SCM_MAKINUM
-#define NUM_FASTINT           SCM_MAKINUM
-#define C_FASTINT             SCM_INUM
-#else
+#if GI_LEVEL_1_8
+
 #ifdef                        SCM_I_MAKINUM
 #define NUM_FASTINT           SCM_I_MAKINUM
 #define C_FASTINT             SCM_I_INUM
@@ -30,6 +28,12 @@
 #define NUM_FASTINT           NUM_INT
 #define C_FASTINT             C_INT
 #endif
-#endif
+
+#else  /* !GI_LEVEL_1_8 */
+
+#define NUM_FASTINT           SCM_MAKINUM
+#define C_FASTINT             SCM_INUM
+
+#endif  /* !GI_LEVEL_1_8 */
 
 /* fastint.h ends here */
