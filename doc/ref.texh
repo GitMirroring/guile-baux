@@ -1581,6 +1581,7 @@ MAKE_HASH_TABLE
 @example
 GH_DEFPROC
 GH_MODULE_LINK_FUNC
+MOD_INIT_LINK_THUNK
 @end example
 
 @node       humdrum.h

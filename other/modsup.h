@@ -1,5 +1,5 @@
 /* modsup.h --- provide ‘GH_DEFPROC’ and ‘GH_MODULE_LINK_FUNC’
-   serial 1
+   serial 2
 
    Copyright (C) 2012 Thien-Thi Nguyen
 
@@ -20,7 +20,11 @@
 */
 
 #ifdef HAVE_GUILE_MODSUP_H
+
 #include <guile/modsup.h>
+
+#define MOD_INIT_LINK_THUNK  GH_MODULE_LINK_FUNC
+
 #else  /* !defined HAVE_GUILE_MODSUP_H */
 
 #define GH_DEFPROC(fname, primname, req, opt, var, arglist, docstring) \
@@ -37,6 +41,10 @@ scm_init_ ## fname_frag ## _module (void)                               \
   static const char modname[] = "\n" module_name;                       \
   scm_register_module_xxx (1 + modname, module_init_func);              \
 }
+
+#define MOD_INIT_LINK_THUNK(pretty, frag, func)         \
+void scm_init_ ## frag ## _module (void);               \
+void scm_init_ ## frag ## _module (void) { func (); }
 
 #endif  /* !defined HAVE_GUILE_MODSUP_H */
 

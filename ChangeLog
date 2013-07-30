@@ -1,3 +1,12 @@
+2013-07-30  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	Add C macro: MOD_INIT_LINK_THUNK
+
+	* other/modsup.h: Bump serial to 2.
+	(MOD_INIT_LINK_THUNK) [HAVE_GUILE_MODSUP_H]: New #define.
+	(MOD_INIT_LINK_THUNK) [!HAVE_GUILE_MODSUP_H]: New macro.
+	* doc/ref.texh (modsup.h): Mention ‘MOD_INIT_LINK_THUNK’.
+
 2013-07-05  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Fix bug: Avoid deprecation warnings in fastint.h.
