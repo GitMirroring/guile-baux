@@ -1,3 +1,11 @@
+2013-07-31  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	Add m4 macro: SNUGGLE_CHECK_CLASSIC_HEADERS
+
+	* other/snuggle.m4: Bump serial to 8.
+	(SNUGGLE_CHECK_CLASSIC_HEADERS): New AC_DEFUN.
+	* doc/ref.texh (snuggle.m4): Mention ‘SNUGGLE_CHECK_CLASSIC_HEADERS’.
+
 2013-07-30  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Add C macro: MOD_INIT_LINK_THUNK

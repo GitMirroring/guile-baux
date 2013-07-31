@@ -1,5 +1,5 @@
 ## snuggle.m4 --- like guile.m4, but more portable
-## serial 7
+## serial 8
 ##
 ## Copyright (C) 2011, 2012, 2013 Thien-Thi Nguyen
 ##
@@ -243,5 +243,17 @@ AS_IF([./conftest-dwms 1>conftest-dwms.out 2>conftest-dwms.err],
 #
 AC_DEFUN([SNUGGLE_GUILE_USER_PROVIDES],
 [SNUGGLE_MODULE_CHECK([$1],[guile-user],[$2],[provides ‘$2’])])
+
+# SNUGGLE_CHECK_CLASSIC_HEADERS
+#
+# Check for <guile/gh.h> and <guile/modsup.h> via
+# @code{AC_CHECK_HEADERS}, thus @code{#define}ing the
+# C preprocessor symbols @code{HAVE_GUILE_GH_H} and
+# @code{HAVE_GUILE_MODSUP_H}, respectively.
+#
+AC_DEFUN([SNUGGLE_CHECK_CLASSIC_HEADERS],
+[AC_CHECK_HEADERS([guile/gh.h guile/modsup.h],,,[[
+#include <libguile.h>
+]])])
 
 ## snuggle.m4 ends here
