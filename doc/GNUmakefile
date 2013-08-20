@@ -29,7 +29,9 @@ info: $(info)
 pdf: $(pdf)
 html: $(html)
 
-sup-texi = $(addsuffix .texi, version ref support-deps)
+other := $(wildcard o/*.list)
+sup-texi = $(addsuffix .texi, version ref support-deps) \
+           $(patsubst %.list, %.texi, $(other))
 
 $(info) : %.info : %.texi $(sup-texi)
 	makeinfo -o $@ $<
@@ -93,6 +95,9 @@ support-deps.texi: ../guile-baux-tool
 	sed '/define support-deps/!d' $< > TMP
 	guile -l TMP -c '$(format-support-deps)' > $@
 	rm -f TMP
+
+o/%.texi : o/%.list
+	./mko -o $@ $<
 
 clean:
 	rm -f $(snippets) $(addprefix $(top)., $(pdf-grunge) html info)

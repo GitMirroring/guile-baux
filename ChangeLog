@@ -1,3 +1,25 @@
+2013-08-20  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[doc] Generate "other" doc nodes; index the elements.
+
+	* doc/o/: New directory.
+	* doc/o/defsmob.h.list: New file.
+	* doc/o/fastint.h.list: New file.
+	* doc/o/finangle.h.list: New file.
+	* doc/o/humdrum.h.list: New file.
+	* doc/o/level.h.list: New file.
+	* doc/o/mkhash.h.list: New file.
+	* doc/o/modsup.h.list: New file.
+	* doc/o/snuggle.m4.list: New file.
+	* doc/mko: New file.
+	* doc/GNUmakefile (other): New var.
+	(sup-texi): Add $(other), transformed by s/.list/.texi/.
+	(o/%.texi : o/%.list): New pattern rule.
+	* ref.texh (provided, Cprovided): Delete macros.
+	(snuggle.m4, level.h, mkhash.h, modsup.h, humdrum.h, fastint.h)
+	(defsmob.h, finangle.h): Delete nodes; replace them with
+	@include directives for the respective generated o/*.texi file.
+
 2013-07-31  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Add m4 macro: SNUGGLE_CHECK_CLASSIC_HEADERS

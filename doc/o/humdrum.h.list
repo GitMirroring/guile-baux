@@ -1,0 +1,54 @@
+;;; humdrum.h.list                             -*- scheme -*-
+
+;; Permission is granted to copy, distribute and/or modify this document
+;; under the terms of the GNU Free Documentation License, Version 1.3 or
+;; any later version published by the Free Software Foundation; with no
+;; Invariant Sections, with no Front-Cover Texts, and with no Back-Cover
+;; Texts.  A copy of the license is included in the appendix entitled
+;; ``GNU FDL''.
+
+NULLP
+PAIRP
+SYMBOLP
+STRINGP
+NUMBERP
+INTEGERP
+VECTORP
+PROCEDUREP
+BOOLEAN
+NUM_INT
+NUM_LONG
+NUM_ULONG
+SYMBOL
+SYMBOLN
+STRING
+BSTRING
+C_BOOL
+C_INT
+C_CHAR
+C_LONG
+C_ULONG
+C_DOUBLE
+VECTOR_LEN
+VECTOR_REF
+EQ
+CONS
+CAR
+CDR
+APPLY
+LISTIFY
+CALL0
+CALL1
+CALL2
+CALL3
+LIST1
+LIST2
+LIST3
+LIST4
+LIST5
+GC_PROTECT
+GC_UNPROTECT
+DEFINE_PUBLIC
+MODULE_LOOKUP
+
+;;; humdrum.h.list ends here

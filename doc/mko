@@ -1,0 +1,80 @@
+#!/bin/sh
+exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
+!#
+;;; mko --- create nodes for "other" bits
+
+;; Copyright (C) 2013 Thien-Thi Nguyen
+;;
+;; This program is free software; you can redistribute it and/or
+;; modify it under the terms of the GNU General Public License as
+;; published by the Free Software Foundation; either version 3, or
+;; (at your option) any later version.
+;;
+;; This program is distributed in the hope that it will be useful,
+;; but WITHOUT ANY WARRANTY; without even the implied warranty of
+;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+;; General Public License for more details.
+;;
+;; You should have received a copy of the GNU General Public License
+;; along with this software; see the file COPYING.  If not, write to
+;; the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+;; Boston, MA 02110-1301, USA.
+
+;;; Commentary:
+
+;; Usage: ./mko [-o OUTFILE] INFILE
+
+;;; Code:
+
+(use-modules
+ ((ice-9 rdelim) #:select (read-line))
+ ((srfi srfi-13) #:select (string-take
+                           string-contains)))
+
+(define CL (command-line))
+(define CL-COUNT (length CL))
+
+(define (lose!)
+  (error "bad or missing args -- see source!"))
+
+(or (memq CL-COUNT '(2 4))
+    (lose!))
+
+(cond ((= 4 CL-COUNT)
+       (or (string=? "-o" (cadr CL))
+           (lose!))
+       (set-current-output-port (open-output-file (caddr CL)))
+       (set-cdr! CL (cdddr CL))))
+
+(define (fso s . args)
+  (apply simple-format #t s args))
+
+(define (process port)
+  (let ((name (basename (port-filename port)
+                        ".list")))
+    (fso "@node       ~A~%" name)
+    (fso "@subsection ~A~%" name)
+    (fso "These ~A are provided:~%~%"
+         (if (string-contains name ".m4")
+             "Autoconf macros"
+             "C macros and @code{#define}s")))
+  (fso "@example~%")
+  (let loop ()
+    (let ((line (read-line port)))
+      (or (eof-object? line)
+          (let ((extra (string-index line #\space)))
+            (or (string-null? line)
+                (char=? #\; (string-ref line 0))
+                (fso "@vindex ~A~%~A~%"
+                     (if extra
+                         (string-take line extra)
+                         line)
+                     line))
+            (loop)))))
+  (fso "@end example~%")
+  (newline))
+
+(call-with-input-file (cadr CL) process)
+(exit #t)
+
+;;; mko ends here
