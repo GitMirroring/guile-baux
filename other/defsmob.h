@@ -21,6 +21,8 @@
 
 #if GI_LEVEL_1_8
 
+typedef scm_t_bits smob_tag_t;
+
 #define DEFSMOB(tagvar,name,m,f,p)  do          \
     {                                           \
       tagvar = scm_make_smob_type (name, 0);    \
@@ -38,6 +40,8 @@
 #define GCRV(ptr)            0
 
 #else  /* !GI_LEVEL_1_8 */
+
+typedef long smob_tag_t;
 
 #define DEFSMOB(tagvar,name,m,f,p)                              \
   tagvar = scm_make_smob_type_mfpe (name, 0, m, f, p, NULL)

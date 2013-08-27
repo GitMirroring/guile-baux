@@ -1,3 +1,10 @@
+2013-08-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	Add C typedef: smob_tag_t
+
+	* other/defsmob.h (smob_tag_t): New typedef.
+	* doc/o/defsmob.h.list (smob_tag_t): New.
+
 2013-08-20  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[doc] Generate "other" doc nodes; index the elements.
