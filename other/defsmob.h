@@ -23,17 +23,22 @@
 
 typedef scm_t_bits smob_tag_t;
 
-#define DEFSMOB(tagvar,name,m,f,p)  do          \
-    {                                           \
-      tagvar = scm_make_smob_type (name, 0);    \
-      if (m != NULL)                            \
-        scm_set_smob_mark (tagvar, m);          \
-      if (f != NULL)                            \
-        scm_set_smob_free (tagvar, f);          \
-      if (p != NULL)                            \
-        scm_set_smob_print (tagvar, p);         \
-    }                                           \
-  while (0)
+static inline smob_tag_t
+__guile_baux_other__defsmob (const char *name,
+           SCM (*m) (SCM),
+           size_t (*f) (SCM),
+           int (*p) (SCM, SCM, scm_print_state*))
+{
+  smob_tag_t tag = scm_make_smob_type (name, 0);
+
+  if (m) scm_set_smob_mark  (tag, m);
+  if (f) scm_set_smob_free  (tag, f);
+  if (p) scm_set_smob_print (tag, p);
+  return tag;
+}
+
+#define DEFSMOB(tagvar,name,m,f,p)                      \
+  tagvar = __guile_baux_other__defsmob (name, m, f, p)
 
 #define GCMALLOC(sz,what)    scm_gc_malloc (sz, what)
 #define GCFREE(ptr,what)     scm_gc_free (ptr, sizeof (*ptr), what)

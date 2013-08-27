@@ -1,5 +1,13 @@
 2013-08-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[other int] Use helper func for C macro ‘DEFSMOB’.
+
+	* other/defsmob.h (__guile_baux_other__defsmob) [GI_LEVEL_1_8]:
+	New static inline func.
+	(DEFSMOB) [GI_LEVEL_1_8]: Use ‘__guile_baux_other__defsmob’.
+
+2013-08-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	Add C typedef: smob_tag_t
 
 	* other/defsmob.h (smob_tag_t): New typedef.
