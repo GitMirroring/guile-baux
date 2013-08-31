@@ -1512,7 +1512,7 @@ configuration (@file{configure.ac} futzing) and libguile interface.
 
 [Frankly speaking, ``describes'' is an overstatement, as
 the information is limited to a simple listing of available
-elements --- they are not even indexed!  Lame!  ---ttn]
+elements!  Lame!  ---ttn]
 
 @menu
 Autoconf macro files
