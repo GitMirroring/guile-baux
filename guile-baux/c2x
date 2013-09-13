@@ -288,14 +288,14 @@ exec ${GUILE-guile} -e '(guile-baux c2x)' -s $0 "$@" # -*- scheme -*-
              (if all-v-zero? "char" "short")
              count)
          (map (lambda (rov i)
-                (apply-to-args
-                 rov (lambda (r o v)
-                       (fs "  /* ~A */ 0x~A~A~A~A"
-                           rov
-                           (if all-v-zero? "" (number->string v 16))
-                           (number->string o 16)
-                           (number->string r 16)
-                           (if (= i (1- count)) "" ",")))))
+                (apply (lambda (r o v)
+                         (fs "  /* ~A */ 0x~A~A~A~A"
+                             rov
+                             (if all-v-zero? "" (number->string v 16))
+                             (number->string o 16)
+                             (number->string r 16)
+                             (if (= i (1- count)) "" ",")))
+                       rov))
               rovs (iota count))
          (fs "};")
          (fs "for (d = def, r = rov; r < rov + ~A; d++, r++)" count)

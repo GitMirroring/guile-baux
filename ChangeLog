@@ -1,3 +1,11 @@
+2013-09-13  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[slog] Do ‘s/(apply-to-args LS PROC)/(apply PROC LS)/g’.
+
+	* guile-baux/c-tsar (scan elaborate canonical-sig): ...here.
+	* guile-baux/c2x (condense): Likewise.
+	* guile-baux/tsar (canonicalize-args): Likewise.
+
 2013-08-31  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[doc] Don't slam lack of "other" indexing.

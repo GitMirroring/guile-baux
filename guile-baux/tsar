@@ -455,15 +455,14 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
                             (bad-override!))))
           (or (vector? was)
               (bad-override!))
-          (apply-to-args
-           (vector->list was)
-           (lambda (r o v . was-names)
-             ;; TODO: Sanity check ‘o’, ‘v’.
-             (set-car! rov r)
-             (set! names (append (take was-names r)
-                                 (if (null? names)
-                                     (drop was-names r)
-                                     names))))))
+          (apply (lambda (r o v . was-names)
+                   ;; TODO: Sanity check ‘o’, ‘v’.
+                   (set-car! rov r)
+                   (set! names (append (take was-names r)
+                                       (if (null? names)
+                                           (drop was-names r)
+                                           names))))
+                 (vector->list was)))
         ;; Add more names if necessary.
         (and-let* ((tot (apply + rov))
                    (got (length names))

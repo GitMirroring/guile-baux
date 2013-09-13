@@ -463,26 +463,25 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
            (cond ((not jam)
                   (cons* r o v (normal-arglist)))
                  ((eq? '- (car jam))
-                  (apply-to-args
-                   (cdr jam)
-                   (lambda (o v . names)
-                     (check-names! names)
-                     ;; TODO: Add more checks.
-                     (cons* r o v (append! (take (normal-arglist) r)
-                                           names)))))
+                  (apply (lambda (o v . names)
+                           (check-names! names)
+                           ;; TODO: Add more checks.
+                           (cons* r o v (append! (take (normal-arglist) r)
+                                                 names)))
+                         (cdr jam)))
                  ((integer? (car jam))
-                  (apply-to-args
-                   jam (lambda (r o v . rest)
-                         (let ((count (length rest))
-                               (ro (+ r o)))
-                           (or (<= ro count)
-                               (bad-name-count (if (null? rest)
-                                                   "missing"
-                                                   "too few")))
-                           (and (zero? v)
-                                (< ro count)
-                                (bad-name-count "too many")))
-                         (check-names! rest)))
+                  (apply (lambda (r o v . rest)
+                           (let ((count (length rest))
+                                 (ro (+ r o)))
+                             (or (<= ro count)
+                                 (bad-name-count (if (null? rest)
+                                                     "missing"
+                                                     "too few")))
+                             (and (zero? v)
+                                  (< ro count)
+                                  (bad-name-count "too many")))
+                           (check-names! rest))
+                         jam)
                   ;; TODO: Add more checks.
                   jam)
                  (else
