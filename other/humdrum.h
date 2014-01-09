@@ -1,7 +1,7 @@
 /* humdrum.h --- old gh (et al) stuff
-   serial 4
+   serial 5
 
-   Copyright (C) 2012, 2013 Thien-Thi Nguyen
+   Copyright (C) 2012, 2013, 2014 Thien-Thi Nguyen
 
    This is free software; you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -21,6 +21,7 @@
 
 #if GI_LEVEL_1_8
 
+#define BOOLEANP          scm_is_bool
 #define NULLP             scm_is_null
 #define PAIRP             scm_is_pair
 #define SYMBOLP           scm_is_symbol
@@ -74,6 +75,7 @@
 #else  /* !GI_LEVEL_1_8 */
 
 #include <guile/gh.h>
+#define BOOLEANP          gh_boolean_p
 #define NULLP             gh_null_p
 #define PAIRP             gh_pair_p
 #define SYMBOLP           gh_symbol_p

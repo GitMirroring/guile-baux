@@ -1,5 +1,13 @@
 2014-01-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[other humdrum] Add ‘BOOLEANP’.
+
+	* other/humdrum.h: Bump serial to 5.
+	(BOOLEANP): New #define.
+	* doc/o/humdrum.h.list (BOOLEANP): New.
+
+2014-01-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[doc] Fix bug: Specify @documentencoding after @setfilename.
 
 	* doc/guile-baux.texi: ...here, and also use "UTF-8" as value.
