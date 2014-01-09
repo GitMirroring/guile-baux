@@ -1,3 +1,11 @@
+2014-01-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[other m4] Fix bug: Make SNUGGLE_CHECK_CLASSIC_HEADERS work incrementally.
+
+	* other/snuggle.m4: Bump serial to 9.
+	(SNUGGLE_CHECK_CLASSIC_HEADERS): Use two ‘AC_CHECK_HEADERS’ calls,
+	the latter for modsup.h w/ conditional ‘#include <guile/gh.h>’
+
 2013-09-13  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[slog] Do ‘s/(apply-to-args LS PROC)/(apply PROC LS)/g’.

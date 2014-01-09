@@ -1,7 +1,7 @@
 ## snuggle.m4 --- like guile.m4, but more portable
-## serial 8
+## serial 9
 ##
-## Copyright (C) 2011, 2012, 2013 Thien-Thi Nguyen
+## Copyright (C) 2011, 2012, 2013, 2014 Thien-Thi Nguyen
 ##
 ## This program is free software; you can redistribute it and/or
 ## modify it under the terms of the GNU General Public License as
@@ -251,9 +251,16 @@ AC_DEFUN([SNUGGLE_GUILE_USER_PROVIDES],
 # C preprocessor symbols @code{HAVE_GUILE_GH_H} and
 # @code{HAVE_GUILE_MODSUP_H}, respectively.
 #
-AC_DEFUN([SNUGGLE_CHECK_CLASSIC_HEADERS],
-[AC_CHECK_HEADERS([guile/gh.h guile/modsup.h],,,[[
+AC_DEFUN([SNUGGLE_CHECK_CLASSIC_HEADERS],[
+AC_CHECK_HEADERS([guile/gh.h],,,[[
 #include <libguile.h>
-]])])
+]])
+AC_CHECK_HEADERS([guile/gh.h],,,[[
+#include <libguile.h>
+#if HAVE_GUILE_GH_H
+#include <guile/gh.h>
+#endif
+]])
+])
 
 ## snuggle.m4 ends here
