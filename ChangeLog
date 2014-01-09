@@ -1,5 +1,11 @@
 2014-01-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[doc] Fix bug: Specify @documentencoding after @setfilename.
+
+	* doc/guile-baux.texi: ...here, and also use "UTF-8" as value.
+
+2014-01-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[other m4] Fix bug: Make SNUGGLE_CHECK_CLASSIC_HEADERS work incrementally.
 
 	* other/snuggle.m4: Bump serial to 9.
@@ -696,7 +702,7 @@
 	* guile-baux/write-string.scm: New file.
 
 
-Copyright (C) 2010, 2011, 2012, 2013 Thien-Thi Nguyen
+Copyright (C) 2010, 2011, 2012, 2013, 2014 Thien-Thi Nguyen
 
 Copying and distribution of this file, with or without modification,
 are permitted provided the copyright notice and this notice are preserved.
