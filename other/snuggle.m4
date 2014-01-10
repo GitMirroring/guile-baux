@@ -1,5 +1,5 @@
 ## snuggle.m4 --- like guile.m4, but more portable
-## serial 9
+## serial 10
 ##
 ## Copyright (C) 2011, 2012, 2013, 2014 Thien-Thi Nguyen
 ##
@@ -255,7 +255,7 @@ AC_DEFUN([SNUGGLE_CHECK_CLASSIC_HEADERS],[
 AC_CHECK_HEADERS([guile/gh.h],,,[[
 #include <libguile.h>
 ]])
-AC_CHECK_HEADERS([guile/gh.h],,,[[
+AC_CHECK_HEADERS([guile/modsup.h],,,[[
 #include <libguile.h>
 #if HAVE_GUILE_GH_H
 #include <guile/gh.h>
