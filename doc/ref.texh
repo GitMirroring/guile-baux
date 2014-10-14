@@ -1145,6 +1145,7 @@ mod.scm: mod.la mod.exports
 * bv::                          Alias for @code{make-bitvector} et al.
 * text-db-table::               Schema plus textual records on disk.
 * pascal-pool::                 Avoiding the ignorance of @code{strlen}.
+* minus-i-dirs::                Extracting @code{-I} dirs from a string.
 @end menu
 
 @c ---------------------------------------------------------------------------
@@ -1499,6 +1500,22 @@ const BYTE keywords[] =
 @};
 @end group
 @end example
+
+@c ---------------------------------------------------------------------------
+@node       minus-i-dirs
+@subsection minus-i-dirs
+
+@tsin m (guile-baux minus-i-dirs)
+
+Programs that invoke a compiler sometimes need to snoop particular
+headers (e.g., C language @file{.h} files), and not just pass them
+through opaquely.
+But where to find them?
+Typically, their possible locations are specified as a series of
+command-line args of the form @code{-I @var{dir}}, perhaps
+interspersed with other unrelated args.
+
+@tsin i minus-i-dirs
 
 @c ---------------------------------------------------------------------------
 @node    other

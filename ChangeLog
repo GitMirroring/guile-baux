@@ -1,3 +1,11 @@
+2014-10-14  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	New support module: minus-i-dirs
+
+	* guile-baux/minus-i-dirs.scm: New file.
+	* doc/ref.texh (Support modules): Add "minus-i-dirs" to menu.
+	(minus-i-dirs): New node/subsection.
+
 2014-01-10  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[other m4] Fix bug: Check also <guile/modsup.h>!
