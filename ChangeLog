@@ -1,5 +1,13 @@
 2014-12-30  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[other level] Add ‘GI_LEVEL_PRECISELY_1_8’.
+
+	* other/level.h: Bump serial to "2".
+	(GI_LEVEL_PRECISELY_1_8): New.
+	* doc/o/level.h.list (GI_LEVEL_PRECISELY_1_8): New.
+
+2014-12-30  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[doc] Fix bug: Mention ‘GI_LEVEL_1_8’.
 
 	Omission from 2013-06-22, "Incorporate SNUGGLE".

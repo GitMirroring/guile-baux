@@ -1,7 +1,7 @@
 /* level.h --- define ‘GI_LEVEL’ and ‘GI_LEVEL_1_8’
-   serial 1
+   serial 2
 
-   Copyright (C) 2012 Thien-Thi Nguyen
+   Copyright (C) 2012, 2014 Thien-Thi Nguyen
 
    This is free software; you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -34,5 +34,7 @@
        + SCM_MINOR_VERSION))
 
 #define GI_LEVEL_1_8  GI_LEVEL (1, 8)
+
+#define GI_LEVEL_PRECISELY_1_8  (GI_LEVEL_1_8 && ! GI_LEVEL (1, 9))
 
 /* level.h ends here */
