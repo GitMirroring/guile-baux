@@ -10,5 +10,6 @@
 ;; ``GNU FDL''.
 
 GI_LEVEL_H
+GI_LEVEL_1_8
 
 ;;; level.h.list ends here

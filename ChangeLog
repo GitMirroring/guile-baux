@@ -1,3 +1,11 @@
+2014-12-30  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[doc] Fix bug: Mention ‘GI_LEVEL_1_8’.
+
+	Omission from 2013-06-22, "Incorporate SNUGGLE".
+
+	* doc/o/level.h.list (GI_LEVEL_1_8): New.
+
 2014-10-14  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	New support module: minus-i-dirs
