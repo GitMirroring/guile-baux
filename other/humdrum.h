@@ -1,7 +1,7 @@
 /* humdrum.h --- old gh (et al) stuff
-   serial 5
+   serial 6
 
-   Copyright (C) 2012, 2013, 2014 Thien-Thi Nguyen
+   Copyright (C) 2012, 2013, 2014, 2015 Thien-Thi Nguyen
 
    This is free software; you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by
@@ -36,6 +36,7 @@
 #define NUM_ULONG         scm_from_ulong
 #define SYMBOL            scm_from_locale_symbol
 #define SYMBOLN           scm_from_locale_symboln
+#define KEYWORD           scm_from_locale_keyword
 #define STRING            scm_from_locale_string
 #define BSTRING           scm_from_locale_stringn
 #define C_BOOL            scm_to_bool
@@ -90,6 +91,7 @@
 #define NUM_ULONG         gh_ulong2scm
 #define SYMBOL            gh_symbol2scm
 #define SYMBOLN(p,len)    CAR (scm_intern (p, len))
+#define KEYWORD           scm_c_make_keyword
 #define STRING            gh_str02scm
 #define BSTRING           gh_str2scm
 #define C_BOOL            gh_scm2bool
