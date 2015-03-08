@@ -1,7 +1,7 @@
 ## snuggle.m4 --- like guile.m4, but more portable
-## serial 10
+## serial 11
 ##
-## Copyright (C) 2011, 2012, 2013, 2014 Thien-Thi Nguyen
+## Copyright (C) 2011, 2012, 2013, 2014, 2015 Thien-Thi Nguyen
 ##
 ## This program is free software; you can redistribute it and/or
 ## modify it under the terms of the GNU General Public License as
@@ -261,6 +261,22 @@ AC_CHECK_HEADERS([guile/modsup.h],,,[[
 #include <guile/gh.h>
 #endif
 ]])
+])
+
+# SNUGGLE_MAINT_MODE
+#
+# Add support for @file{configure} script option
+# @code{--enable-maint-mode}, which enables @code{MAINT_MODE},
+# (an @code{AM_CONDITIONAL}).  Note that this is similar to
+# the latter part of @code{AM_MAINTAINER_MODE}; the former part,
+# which controls @file{Makefile}-rebuilding rules, is not included.
+#
+AC_DEFUN([SNUGGLE_MAINT_MODE],[
+AC_ARG_ENABLE([maint-mode],
+ [AS_HELP_STRING([--enable-maint-mode],[enable makefile rules to
+   to build maintainer-specific bits unlikely to be interesting to
+   casual users])],,[enable_maint_mode=no])
+AM_CONDITIONAL([MAINT_MODE],[test x"$enable_maint_mode" = xyes])
 ])
 
 ## snuggle.m4 ends here
