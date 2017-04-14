@@ -1,7 +1,7 @@
 /* humdrum.h --- old gh (et al) stuff
    serial 6
 
-   Copyright (C) 2012, 2013, 2014, 2015 Thien-Thi Nguyen
+   Copyright (C) 2012, 2013, 2014, 2015, 2017 Thien-Thi Nguyen
 
    This is free software; you can redistribute it and/or modify
    it under the terms of the GNU General Public License as published by

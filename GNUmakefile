@@ -1,6 +1,6 @@
 # GNUmakefile for Guile-BAUX
 
-# Copyright (C) 2010, 2011 Thien-Thi Nguyen
+# Copyright (C) 2010, 2011, 2017 Thien-Thi Nguyen
 #
 # This program is free software; you can redistribute it and/or
 # modify it under the terms of the GNU General Public License as

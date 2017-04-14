@@ -3,7 +3,7 @@ exec ${GUILE-guile} -e '(guile-baux inner-upstream)' -s $0 "$@" # -*- scheme -*-
 !#
 ;;; inner-upstream --- ‘frisk -iu’ output conveniently formatted
 
-;; Copyright (C) 2010 Thien-Thi Nguyen
+;; Copyright (C) 2010, 2017 Thien-Thi Nguyen
 ;;
 ;; This program is free software; you can redistribute it and/or
 ;; modify it under the terms of the GNU General Public License as

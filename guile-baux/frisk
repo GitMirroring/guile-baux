@@ -3,7 +3,7 @@ exec ${GUILE-guile} -e '(guile-baux frisk)' -s $0 "$@" # -*- scheme -*-
 !#
 ;;; frisk --- Grok the module interfaces of a body of files
 
-;; Copyright (C) 2010, 2012 Thien-Thi Nguyen
+;; Copyright (C) 2010, 2012, 2017 Thien-Thi Nguyen
 ;;
 ;; This program is free software; you can redistribute it and/or
 ;; modify it under the terms of the GNU General Public License as

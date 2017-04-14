@@ -3,7 +3,7 @@ exec ${GUILE-guile} -e '(guile-baux c2x)' -s $0 "$@" # -*- scheme -*-
 !#
 ;;; c2x --- Extract initialization code from .c files
 
-;; Copyright (C) 2011 Thien-Thi Nguyen
+;; Copyright (C) 2011, 2017 Thien-Thi Nguyen
 ;;
 ;; This program is free software; you can redistribute it and/or
 ;; modify it under the terms of the GNU General Public License as
