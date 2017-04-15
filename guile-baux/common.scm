@@ -51,14 +51,15 @@
   (exit exit-value))
 
 ;; Check @var{args} (list of strings) for second element being
-;; @samp{--help} or @samp{--version}.  If found, display the respective
+;; @shellcommand{--help} or @shellcommand{--version}.
+;; If found, display the respective
 ;; information, using @var{config}, to stdout and then @code{exit}
 ;; successfully.  If not found, return @code{#f}.  The recognized
 ;; @var{config} keys are:
 ;;
 ;; @table @code
 ;; @item package
-;; A string describing program affiliation (for @samp{--version}).
+;; A string describing program affiliation (for @shellcommand{--version}).
 ;;
 ;; @item version
 ;; A string, or a thunk that yields a string when called,
@@ -86,8 +87,8 @@
 ;; @itemize
 ;; @item @code{no-exit} means don't @code{exit}; instead, after
 ;; doing output return @code{#t}.
-;; @item @code{v-before} means for @samp{--help}, first do the output
-;; for @samp{--version}.
+;; @item @code{v-before} means for @shellcommand{--help},
+;; first do the output for @shellcommand{--version}.
 ;; @end itemize
 ;;
 (define (check-hv args config . flags)
@@ -146,7 +147,7 @@
 ;; As a special case, if @var{key} is the empty list, then
 ;; return the (possibly empty) list of strings comprising the
 ;; non-option @var{args}.  Note that @code{getopt-long} stops
-;; processing @var{args} if it sees @samp{--} (hyphen, hyphen);
+;; processing @var{args} if it sees @shellcommand{--} (hyphen, hyphen);
 ;; all elements following it are considered non-option.
 ;;
 ;; @item (@var{qop} @var{key} @var{proc})

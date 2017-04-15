@@ -23,7 +23,7 @@
   #:use-module ((srfi srfi-11) #:select (let-values)))
 
 ;; Return two values made by splitting @var{args}, a list of strings,
-;; on @samp{--} (dash-dash), omitting it from the right-hand side.
+;; on @shellcommand{--} (dash-dash), omitting it from the right-hand side.
 ;;
 ;; @example
 ;; (a-dash-dash-b '("prog" "arg" "--" "extra"))

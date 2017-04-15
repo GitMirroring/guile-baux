@@ -92,7 +92,7 @@
 ;; (non-negative byte offsets) that delimit the documented form
 ;;
 ;; @item options
-;; alist of options scanned by @samp{tsar}
+;; alist of options scanned by @shellcommand{tsar}
 ;; @end table
 ;;
 ;; There is one constructor, an accessor for each field, and no modifier

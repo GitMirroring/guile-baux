@@ -1,5 +1,24 @@
 2017-04-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[doc int] Add abstraction: @shellcommand
+
+	* doc/guile-baux.texi (@shellcommand): New alias.
+	(tool, toolcall): Use @shellcommand in these macros.
+	(Overview, Upstream, Invocation, Integration, Bootstrapping)
+	(Using, Extending, Personal Use): Don't use @samp for shell
+	commands and command-line options; instead, use @shellcommand.
+	* doc/ref.texh (Program modules, re-prefixed-site-dirs)
+	(frisk, punify, tsar, tsin, c-tsar, c2x, gen-scheme-wrapper)
+	(Support modules): Don't use @samp for shell commands and
+	command-line options; instead, use @shellcommand.
+	(other): Use @toolcall.
+	* guile-baux/a-dash-dash-b.scm (a-dash-dash-b):
+	Use @shellcommand in pre-form doc-comment.
+	* guile-baux/common.scm (check-hv, qop<-args): Likewise.
+	* guile-baux/ts-base.scm <texinfo snippet>: Likewise.
+
+2017-04-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[other m4] Revamp doc-comments.
 
 	* other/snuggle.m4: Bump serial to 12.

@@ -36,11 +36,11 @@ Note that a program that exports items functions as a support module, as well.
 * re-prefixed-site-dirs::       Display var assignments for configure.
 * as-C-byte-array::             Format file contents as C code.
 * frisk::                       Display frisker results.
-* inner-upstream::              Display @samp{frisk -iu} output nicely.
+* inner-upstream::              Display @shellcommand{frisk -iu} output nicely.
 * punify::                      Write sexps with minimal whitespace.
 * tsar::                        Extract/aggregate texinfo snippets.
 * tsin::                        Interpolate texinfo snippets.
-* c-tsar::                      Like @samp{tsar}, for C source code.
+* c-tsar::                      Like @shellcommand{tsar}, for C source code.
 * c2x::                         Extract/condense init code from C.
 * gen-scheme-wrapper::          Create two Scheme forms to wrap foo.so.
 @end menu
@@ -67,9 +67,9 @@ making it easy to cache.
 
 All values are @dfn{re-prefixed}, which means the initial portion is
 replaced with either @code{$@{prefix@}} or @code{$@{exec_prefix@}}.
-This is useful when @samp{make check} does an in-tree install and
-needs to embed (before @samp{make install}) or otherwise fix up
-(after @samp{make install}) temporary paths.
+This is useful when @shellcommand{make check} does an in-tree install and
+needs to embed (before @shellcommand{make install}) or otherwise fix up
+(after @shellcommand{make install}) temporary paths.
 
 Typically, you would use this program by calling it from the
 @file{configure} script, capturing and caching its output for further
@@ -90,8 +90,8 @@ AC_SUBST([GUILE_LIBSITE])
 
 @noindent
 In this example we use @code{GUILE_PROGS} to determine the absolute
-filenames for programs @samp{guile} and @samp{guile-config}, and
-@samp{gbaux-do} for dispatch (@pxref{Using}).
+filenames for programs @shellcommand{guile} and @shellcommand{guile-config},
+and @shellcommand{gbaux-do} for dispatch (@pxref{Using}).
 
 The result is normally @code{$@{exec_prefix@}/lib/guile/site} for
 Guile 1.4.x, and @code{$@{prefix@}/share/guile/site} for other
@@ -161,7 +161,7 @@ are several options that modify this output.
 @end multitable
 
 @noindent
-If given both upstream and downstream options (@samp{frisk -ud}), the
+If given both upstream and downstream options (@shellcommand{frisk -ud}), the
 output is formatted:
 
 @example
@@ -185,9 +185,11 @@ Top-level @code{use-modules} (or @code{load} or @code{primitive-load})
 forms in a file that do not follow a @code{define-module} result in an
 edge where the downstream is the @dfn{default module}, normally
 @code{(guile-user)}.  This can be set to another value by using
-the option @samp{--default-module MOD} (short form @samp{-m}).
+the option @shellcommand{--default-module MOD}
+(short form @shellcommand{-m}).
 
-Another option is @samp{--filez} (short form @samp{-z}), which reads
+Another option is @shellcommand{--filez}
+(short form @shellcommand{-z}), which reads
 NUL-terminated filenames from the standard input, in addition to those
 specified on the command-line.
 
@@ -237,9 +239,11 @@ to space-limited media.  An exception is made for certain whitespace
 characters appearing in a string.  They are expanded to their
 two-character ``escaped'' form (see @code{write-punily}, below).
 
-Option @samp{--newline-after-top-level-form} (or @samp{-n} for short)
+Option @shellcommand{--newline-after-top-level-form}
+(or @shellcommand{-n} for short)
 means to output a newline after each top-level form.
-Option @samp{--inplace} (or @samp{-i} for short) means to modify the
+Option @shellcommand{--inplace}
+(or @shellcommand{-i} for short) means to modify the
 file in place, displaying to standard output an informational message
 for each file processed.
 
@@ -305,8 +309,9 @@ Options (defaults in square braces):
 @end multitable
 
 @noindent
-Commands @samp{update} and @samp{rescan} require @samp{-f}.  If both
-@samp{-z} and @filedots{} are specified, @samp{-z} filenames are
+Commands @shellcommand{update} and @shellcommand{rescan}
+require @shellcommand{-f}.  If both
+@shellcommand{-z} and @filedots{} are specified, @shellcommand{-z} filenames are
 processed first.
 
 @subsubsection extraction
@@ -370,16 +375,16 @@ category @code{#f}, and options are not recognized.
 
 These categories are a good fit for documenting pure-Scheme programs and
 libraries.  In the case where Scheme code is mixed with other (typically,
-C language) code, you can use the command-line option @samp{--language}
+C language) code, you can use the command-line option @shellcommand{--language}
 to prefix the category with a name useful for disambiguating the mixed
-interfaces.  For example, specifying @samp{-l scheme} results in
+interfaces.  For example, specifying @shellcommand{-l scheme} results in
 @code{scheme syntax}, @code{scheme procedure}, and so on.
 
 @subsubsection aggregation
 
 A @dfn{texinfo snippet archive} file is an aggregation of texinfo
 snippets in which a @code{name}, @code{module} pair is unique.  On
-collision between old and new snippets, @samp{tsar} saves the new,
+collision between old and new snippets, @shellcommand{tsar} saves the new,
 discarding the old.
 
 @c ---------------------------------------------------------------------------
@@ -422,9 +427,9 @@ Options (defaults in square braces):
 @end multitable
 
 @noindent
-The option @samp{-f} is obligatory.
+The option @shellcommand{-f} is obligatory.
 Presuming @var{file} lives in the source tree (as opposed to the build
-tree), you can use option @samp{-s} to better conform to the GNU Coding
+tree), you can use option @shellcommand{-s} to better conform to the GNU Coding
 Standards, which says:
 
 @quotation
@@ -441,7 +446,7 @@ updated files in the source directory.
 
 @subsubsection directives
 
-@cindex directives for @samp{tsin}
+@cindex directives for @shellcommand{tsin}
 Most lines (bytes delimited by newline or end-of-file) are passed to the
 output.  The exception are @dfn{directive lines}, of the form:
 
@@ -469,17 +474,17 @@ to communicate progress.  They display the proper (i.e.,
 
 @noindent
 The difference between them is that @code{c} only writes when given the
-command-line option @samp{--verbose}, whereas @code{C} writes
+command-line option @shellcommand{--verbose}, whereas @code{C} writes
 unconditionally.
 @end deffn
 
 @deffn @tsindirective{} m module
-Aside from the current position of the input file, @samp{tsin} maintains
+Aside from the current position of the input file, @shellcommand{tsin} maintains
 one other piece of state: the order of the list of referenced modules
 read in from the archive, used for the @code{i} directive (described
 below).  The @code{m} directive moves @var{module} (a list of symbols,
 aka module name) to the head of this list.  Additionally, as a
-convenience, @samp{tsin} emits the line:
+convenience, @shellcommand{tsin} emits the line:
 
 @example
 @@set TSINCURMOD @var{module}
@@ -490,24 +495,24 @@ You can use @code{@@value@{TSINCURMOD@}} henceforth (until the next
 @end deffn
 
 @deffn @tsindirective{} i name [module [flags...]]
-This is the @dfn{interpolation} directive.  @samp{tsin} looks up the
+This is the @dfn{interpolation} directive.  @shellcommand{tsin} looks up the
 texinfo snippet with @var{name} and @var{module} and formats it to the
-output.  If @var{module} is omitted or @samp{-} (hyphen), @samp{tsin}
+output.  If @var{module} is omitted or @samp{-} (hyphen), @shellcommand{tsin}
 searches the list of referenced modules.  If the found module
 @var{actual} is not the first, perform an implicit @code{m @var{actual}}
 (emitting @code{@@set TSINCURMOD @var{actual}}) prior to writing the
 rest of the output.
 
-If a reference cannot be resolved, @samp{tsin} writes a message to
+If a reference cannot be resolved, @shellcommand{tsin} writes a message to
 standard error.  Then, if given command-line option
-@samp{--error-if-missing}, @samp{tsin} exits failurefully.
+@shellcommand{--error-if-missing}, @shellcommand{tsin} exits failurefully.
 
 The @var{flags} are symbols that affect formatting (see below).
 @end deffn
 
 @subsubsection formatting
 
-On output, @samp{tsin} formats each texinfo snippet @var{ts} according
+On output, @shellcommand{tsin} formats each texinfo snippet @var{ts} according
 to its category and other attributes (@pxref{ts-base}).
 
 @cindex output formatting, texinfo snippet
@@ -690,40 +695,40 @@ Options (defaults in square braces):
 @end multitable
 
 @noindent
-Commands @samp{update} and @samp{rescan} require @samp{-f}.
+Commands @shellcommand{update} and @shellcommand{rescan} require @shellcommand{-f}.
 The default C preprocessor is taken as either the value of
-env var @code{CPP}, or @samp{cpp}.  You can specify a program
-with args for @var{program} (e.g., @samp{gcc -E}).
+env var @code{CPP}, or @shellcommand{cpp}.  You can specify a program
+with args for @var{program} (e.g., @shellcommand{gcc -E}).
 
 @subsubsection C preprocessor
 
 Document extraction is done by applying the C pre-processor to each file
-along with @var{cpp-options}@footnote{Note the @samp{--} (dash-dash)
+along with @var{cpp-options}@footnote{Note the @shellcommand{--} (dash-dash)
 used to separate the program arguments from the @var{cpp-options}.}, and
 processing the ``magically snarfed'' output.  In addition to the usual
-magic, @samp{c-tsar} uses extra magic powers to determine and abstract
+magic, @shellcommand{c-tsar} uses extra magic powers to determine and abstract
 over @dfn{revised} vs @dfn{classic} magic (tried in the that order).
 
 The revised magic involves defining @code{SCM_MAGIC_SNARF_DOCS} and
 looking for entries framed by @verb{|"^^ {"|} and @verb{|"^^ }"|}.
-At the moment @samp{c-tsar} supports @code{procedure} snarfing (as
+At the moment @shellcommand{c-tsar} supports @code{procedure} snarfing (as
 generated by @code{SCM_DEFINE}) only.
 
 The classic magic involves defining @code{SCM_MAGIC_SNARFER} and
 looking for entries framed by @verb{|"SCM__I"|} and @verb{|"SCM__E"|}.
-@samp{c-tsar} supports @code{DP}, @code{DR} and @code{D1} snarfing
+@shellcommand{c-tsar} supports @code{DP}, @code{DR} and @code{D1} snarfing
 (as generated by @code{SCM_DEFINE}, @code{SCM_REGISTER_PROC} and
 @code{SCM_DEFINE1}, respectively).
 
-The @samp{c-tsar} magic is not extensible (although it might be in the
+The @shellcommand{c-tsar} magic is not extensible (although it might be in the
 future); please see the source and the header @file{libguile/snarf.h}
 for more information.
 In any case, only if this phase completes successfully for all
-(relevant) files does @samp{c-tsar} update the archive.
+(relevant) files does @shellcommand{c-tsar} update the archive.
 
 @subsubsection anatomy of a docstring
 
-Let's look at the different forms of docstring @samp{c-tsar} recognizes.
+Let's look at the different forms of docstring @shellcommand{c-tsar} recognizes.
 First is the ``series of C strings'' form, in which every line of the
 docstring is represented by a C string most-commonly ending with newline
 character.
@@ -743,7 +748,7 @@ SCM_DEFINE
 Note that each internal @samp{"} (double-quote) must be escaped in this
 form.  An empty line (to separate paragraphs) can manifest on a physical
 line of its own or as an extra newline, as in ``Line 2@dots{}'' above.
-Because this form is somewhat tedious to maintain, @samp{c-tsar}
+Because this form is somewhat tedious to maintain, @shellcommand{c-tsar}
 supports an alternative syntax, used by Emacs' source code (the parts
 written in C).  Here is the above example, reformulated using the
 ``Emacs'' form:
@@ -779,7 +784,7 @@ use the series of C strings form.)
 
 @subsubsection schemey arg names
 
-When a procedure (or macro) takes arguments, @samp{c-tsar}
+When a procedure (or macro) takes arguments, @shellcommand{c-tsar}
 unconditionally@footnote{This just looks better; don't fight it.}
 changes @samp{_} (underscore) to @samp{-} (hyphen) in those argument
 names, so you need to use hyphens in the docstring, as well.  For
@@ -805,7 +810,7 @@ Is that clear?  */)
 @subsubsection options
 
 A docstring (in any of the recognized forms described above) can include
-@dfn{options} (@pxref{tsar}), most of which @samp{c-tsar} saves
+@dfn{options} (@pxref{tsar}), most of which @shellcommand{c-tsar} saves
 transparently into the archive.  The unique exception is the option
 @code{args}, which can be used to modify or even completely replace the
 ``req/opt/var counts'' and argument names as scanned from the C file.
@@ -881,8 +886,8 @@ values.
 
 @subsubsection aggregation
 
-@xref{tsar}, for a description of this phase.  (However, @samp{c-tsar},
-unlike @samp{tsar}, does not provide the @samp{concat} command.)
+@xref{tsar}, for a description of this phase.  (However, @shellcommand{c-tsar},
+unlike @shellcommand{tsar}, does not provide the @shellcommand{concat} command.)
 
 @c ---------------------------------------------------------------------------
 @node       c2x
@@ -918,24 +923,24 @@ Options (defaults in square braces):
 
 @noindent
 The default C preprocessor is taken as either the value of
-env var @code{CPP}, or @samp{cpp}.  You can specify a program
-with args for @var{program} (e.g., @samp{gcc -E}).
+env var @code{CPP}, or @shellcommand{cpp}.  You can specify a program
+with args for @var{program} (e.g., @shellcommand{gcc -E}).
 
 @subsubsection C preprocessor
 
 Extraction is done by applying the C pre-processor to @var{infile} along
-with @var{cpp-options}@footnote{Note the @samp{--} (dash-dash) used to
+with @var{cpp-options}@footnote{Note the @shellcommand{--} (dash-dash) used to
 separate the program arguments from the @var{cpp-options}.}, and
 processing the ``magically snarfed'' output.
 
 Immediately prior to invoking the C pre-processor, if @var{outfile} is
-specified, @samp{c2x} writes a C comment into @var{outfile}.  This is
+specified, @shellcommand{c2x} writes a C comment into @var{outfile}.  This is
 because normally @var{infile} @samp{#include}s @var{outfile} and often
 that directive is not guarded.  It is not sufficient to simply touch
 @var{outfile}, as some older C pre-processors have trouble with empty
 input.
 
-In addition to the usual magic, @samp{c2x} uses extra magic powers to
+In addition to the usual magic, @shellcommand{c2x} uses extra magic powers to
 determine and abstract over @dfn{revised} vs @dfn{classic} magic (tried in
 the that order).
 
@@ -945,13 +950,13 @@ looking for entries framed by @verb{|"^^"|} and @verb{|"^:^"|}.
 The classic magic involves defining @code{SCM_MAGIC_SNARFER} and
 looking for entries framed by @verb{|"SCM__I"|} and @verb{|"SCM__D"|}.
 
-The @samp{c2x} magic is not extensible (although it might be in the
+The @shellcommand{c2x} magic is not extensible (although it might be in the
 future); please see the source and the header @file{libguile/snarf.h}
 for more information.
 
 @subsubsection condensation
 
-@samp{c2x} knows how to condense some kinds of entries, converting
+@shellcommand{c2x} knows how to condense some kinds of entries, converting
 repeated calls to some init function (with varying args) to one or more
 space-efficient data tables specifying the args and a loop on that init
 function.  This reduces the code footprint which may yield some
@@ -989,15 +994,15 @@ performance gain.
 @end verbatim
 
 In this example, all the procedures have a @dfn{var count} (from the
-triple @code{(REQ OPT VAR)}) of zero, so @samp{c2x} packs each triple
+triple @code{(REQ OPT VAR)}) of zero, so @shellcommand{c2x} packs each triple
 into a single byte.  Presence of a procedure with non-zero var count
 forces use of @code{unsigned short}, instead.
 
-The current @samp{c2x} can condense these classic@footnote{Support for
+The current @shellcommand{c2x} can condense these classic@footnote{Support for
 revised snarfing is currently (2011 Q2) work-in-progress.  Stay tuned!}
 constructs: @code{SCM_DEFINE}, @code{SCM_KEYWORD}, @code{SCM_SYMBOL}.
 To disable condensation completely,
-specify @samp{--dumb} on the command line.
+specify @shellcommand{--dumb} on the command line.
 
 @c ---------------------------------------------------------------------------
 @node       gen-scheme-wrapper
@@ -1047,18 +1052,18 @@ Options (defaults in square braces):
 @end multitable
 
 @noindent
-If @samp{--module NAME} is specified, that is the module name to use.
+If @shellcommand{--module NAME} is specified, that is the module name to use.
 Otherwise, the @var{group} (either a single symbol or a list of symbols)
 is appropriately prefixed onto @var{stem} to form the module name.
-Both @samp{--thunk} and @samp{--instdir} are required.  If @var{func}
-contains the two-character sequence @samp{~A}, then that portion is
+Both @shellcommand{--thunk} and @shellcommand{--instdir} are required.  If @var{func}
+contains the two-character sequence @shellcommand{~A}, then that portion is
 replaced by the module name, without parentheses, and with characters
 not in @code{char-set:letter+digit} replaced by underscore.
 
 @subsubsection module name construction
 
 Here are some examples that show the resulting module name given various
-command-line options.  Note that @samp{--module} overrides everything.
+command-line options.  Note that @shellcommand{--module} overrides everything.
 
 @example
 foo.la @result{} (foo)
@@ -1071,8 +1076,8 @@ foo.la @result{} (foo)
 
 Normally, the filename specifying the shared-object library is a
 straightforward concatenation (more precisely, using @code{in-vicinity})
-of @var{dir}, from @samp{--instdir}, and @var{stem}.  Optional arg
-@samp{--dlname} means to mine the @var{filename} from the line in
+of @var{dir}, from @shellcommand{--instdir}, and @var{stem}.  Optional arg
+@shellcommand{--dlname} means to mine the @var{filename} from the line in
 @var{la-file} that has the form:
 
 @example
@@ -1083,7 +1088,7 @@ dlname='@var{filename}'
 and use that in place of @var{stem}.  Most of the time, this will in
 fact include @var{stem} plus one or more system-specific extensions
 (e.g., @file{foo.so.0}).  Unfortunately, whether or not one should use
-@samp{--dlname} is highly dependent on the collective mood of Libtool's
+@shellcommand{--dlname} is highly dependent on the collective mood of Libtool's
 libltdl, Guile's module system support for dlopening and, of course, the
 phase of the moon.  Thus, we have not yet characterized (for automatic
 configuration) the process.  This means you might have to expose this
@@ -1093,7 +1098,7 @@ handle things better in the future.
 @subsubsection thunk name ~A interpolation
 
 Here are some examples that show the resulting thunk name given various
-module names and the constant @samp{-t bef_~A_aft} command-line option.
+module names and the constant @shellcommand{-t bef_~A_aft} command-line option.
 
 @example
 (foo) @result{} bef_foo_aft
@@ -1137,7 +1142,7 @@ mod.scm: mod.la mod.exports
 * read-string::                 Inverse of @code{object->string}.
 * scheme-scanner::              More than just @code{read}.
 * stemname::                    Like @code{basename}, with arbitrary extension.
-* ts-base::                     What other @samp{ts*} offerings build upon.
+* ts-base::                     What other @shellcommand{ts*} offerings build upon.
 * ts-output::                   Serialization support.
 * write-string::                Like @code{write}, with some escaping.
 * temporary-file::              I/O port to auto-managed filesystem space.
@@ -1522,7 +1527,7 @@ interspersed with other unrelated args.
 @section other
 
 This section describes the non-module (non-Scheme) code available
-via @samp{guile-baux-tool snuggle} (@pxref{Invocation}).  As with
+via @toolcall{snuggle} (@pxref{Invocation}).  As with
 the rest of Guile-BAUX, the overall intent is to abstract niggling
 Guile-version-specific details, specifically in the area of
 configuration (@file{configure.ac} futzing) and libguile interface.
