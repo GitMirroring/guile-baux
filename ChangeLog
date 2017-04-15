@@ -1,5 +1,13 @@
 2017-04-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[other m4] Revamp doc-comments.
+
+	* other/snuggle.m4: Bump serial to 12.
+	Throughout, expand and regularize macro descriptions as
+	expressed in the comment block preceding each ‘AC_DEFUN’.
+
+2017-04-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[doc int] Reorganize program "mko".
 
 	* doc/mko: Don't import SRFI 13 ‘string-contains’;
