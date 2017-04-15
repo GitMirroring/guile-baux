@@ -27,7 +27,7 @@ exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
 (use-modules
  ((ice-9 rdelim) #:select (read-line))
  ((srfi srfi-13) #:select (string-take
-                           string-contains)))
+                           string-suffix?)))
 
 (define CL (command-line))
 (define CL-COUNT (length CL))
@@ -47,18 +47,24 @@ exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
 (define (fso s . args)
   (apply simple-format #t s args))
 
-(define (process port)
-  (let ((name (basename (port-filename port)
-                        ".list")))
-    (fso "@node       ~A~%" name)
-    (fso "@subsection ~A~%" name)
-    (fso "These ~A are provided:~%~%"
-         (if (string-contains name ".m4")
-             "Autoconf macros"
-             "C macros and @code{#define}s")))
+(define (symbol<- string)
+  ;; Do it this way to guarantee results of same STRING to be ‘eq?’.
+  (read (open-input-string string)))
+
+(define (another-line-thunk . args)
+  (lambda ()
+    (apply read-line args)))
+
+(define (process/list src another-line)
+  (fso "@node       ~A~%" src)
+  (fso "@subsection ~A~%" src)
+  (fso "These ~A are provided:~%~%"
+       (if (string-suffix? ".m4" src)
+           "Autoconf macros"
+           "C macros and @code{#define}s"))
   (fso "@example~%")
   (let loop ()
-    (let ((line (read-line port)))
+    (let ((line (another-line)))
       (or (eof-object? line)
           (let ((extra (string-index line #\space)))
             (or (string-null? line)
@@ -71,6 +77,15 @@ exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
             (loop)))))
   (fso "@end example~%")
   (newline))
+
+(define (process port)
+  (let* ((filename (port-filename port))
+         (dir (dirname filename))
+         (dot (string-index-right filename #\.))
+         (ext (substring filename dot))
+         (src (basename filename ext)))
+    (case (symbol<- (substring ext 1))
+      ((list) (process/list src (another-line-thunk port))))))
 
 (call-with-input-file (cadr CL) process)
 (exit #t)

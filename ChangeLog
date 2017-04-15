@@ -1,5 +1,14 @@
 2017-04-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[doc int] Reorganize program "mko".
+
+	* doc/mko: Don't import SRFI 13 ‘string-contains’;
+	instead, import SRFI 13 ‘string-suffix?’.
+	(symbol<-, another-line-thunk, process/list): New procs.
+	(process): Rewrite.
+
+2017-04-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[build] Respect var ‘GUILE’ in makefiles.
 
 	* GNUmakefile (GUILE): New var.
