@@ -1,0 +1,77 @@
+@c snuggle.m4.texg
+@c
+@c Copyright (C) 2017 Thien-Thi Nguyen
+@c
+@c Permission is granted to copy, distribute and/or modify this document
+@c under the terms of the GNU Free Documentation License, Version 1.3 or
+@c any later version published by the Free Software Foundation; with no
+@c Invariant Sections, with no Front-Cover Texts, and with no Back-Cover
+@c Texts.  A copy of the license is included in the appendix entitled
+@c ``GNU FDL''.
+
+@node       snuggle.m4
+@subsection snuggle.m4
+
+The command @toolcall{snuggle m4 @var{dir}} installs @file{snuggle.m4}
+in directory @var{dir}.  Normally, you choose @var{dir} to be the one
+specified in @code{AC_CONFIG_MACRO_DIR} in @file{configure.ac}.
+For example:
+
+@example
+dnl configure.ac excerpt:
+AC_CONFIG_MACRO_DIR([build-aux])
+
+# autogen.sh (or bootstrap.sh) excerpt:
+guile-baux-tool snuggle m4 build-aux
+@end example
+
+All the macros in @file{snuggle.m4} have names that begin with
+@code{SNUGGLE_}.
+They are several groups of related macros.
+
+@subsubsection fundamental
+
+These macros are usually the first to be called.
+They look for programs and installation directories,
+set compilation and linking flags, and so forth.
+
+ SNUGGLE_PROGS
+
+ SNUGGLE_FLAGS
+
+ SNUGGLE_GUILE_LIBSITE_DIR
+
+ SNUGGLE_GUILE_TOOLS_EXISTSP
+
+@subsubsection general module/feature checks
+
+These macros provide a way to invoke the installed Guile
+to check modules and features.
+The general macro @code{SNUGGLE_CHECK} is used by the other ones.
+
+ SNUGGLE_CHECK
+
+ SNUGGLE_MODULE_CHECK
+
+ SNUGGLE_MODULE_AVAILABLE
+
+ SNUGGLE_GUILE_USER_PROVIDES
+
+@subsubsection miscellaneous
+
+These macros do specific checks and other miscellany.
+
+ SNUGGLE_SET_SOFIXFLAGS
+
+ SNUGGLE_CHECK_ICE9_OPTARGS
+
+ SNUGGLE_CHECK_META_SWITCH_MINUS_E_STRING
+
+ SNUGGLE_CHECK_CLASSIC_HEADERS
+
+ SNUGGLE_MAINT_MODE
+
+@c Local Variables:
+@c mode: texinfo
+@c End:
+@c snuggle.m4.texg ends here

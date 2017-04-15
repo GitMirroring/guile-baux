@@ -1,5 +1,14 @@
 2017-04-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[doc] Expand snuggle.m4 documentation.
+
+	* doc/ref.texh (other): Update "Lame!" aside; in menu,
+	don't say "Autoconf macro"; instead, say "m4 macro".
+	* doc/o/snuggle.m4.texg: New file.
+	* doc/o/snuggle.m4.list: Delete file.
+
+2017-04-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[doc int] Add .texg handling.
 
 	* doc/mko: Import ‘(ice-9 regex) match:end’; import SRFI 1
