@@ -26,8 +26,18 @@ exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
 
 (use-modules
  ((ice-9 rdelim) #:select (read-line))
+ ((ice-9 regex) #:select (match:end))
+ ((srfi srfi-1) #:select (find-tail
+                          find
+                          car+cdr))
+ ((srfi srfi-11) #:select (let-values))
  ((srfi srfi-13) #:select (string-take
-                           string-suffix?)))
+                           string-concatenate
+                           string-tokenize
+                           string-join
+                           string-suffix?))
+ ((srfi srfi-14) #:select (char-set-complement
+                           string->char-set)))
 
 (define CL (command-line))
 (define CL-COUNT (length CL))
@@ -54,6 +64,91 @@ exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
 (define (another-line-thunk . args)
   (lambda ()
     (apply read-line args)))
+
+(define (scan-source port)              ; => (RECORD ...)
+
+  ;; NB: .m4-specific scanning
+  (define trigger (make-regexp "^##: "))
+  (define inside (make-regexp "^## ?"))
+
+  (define another-line (another-line-thunk port 'concat))
+
+  (define decruft
+    (let ((cs (char-set-complement (string->char-set "()\n ,"))))
+      ;; decruft
+      (lambda (s)
+        (delete "" (string-tokenize s cs)))))
+
+  (let loop ((recs (list))
+             (cur #f))
+    (let ((line (another-line)))
+      (cond
+       ;; done?
+       ((eof-object? line)
+        (reverse! recs))                ; rv
+       ;; region in progress?
+       (cur
+        (cond
+         ;; more?
+         ((regexp-exec inside line)
+          => (lambda (m)
+               (loop recs
+                     (cons (substring line (match:end m))
+                           cur))))
+         ;; no more
+         (else
+          (loop (let ((cur (reverse! (find-tail (lambda (s)
+                                                  ;; 1 => "\n" (blank line)
+                                                  (< 1 (string-length s)))
+                                                cur))))
+                  (acons (car cur)
+                         (string-concatenate (cdr cur))
+                         recs))
+                #f))))
+       ;; enter region?
+       ((regexp-exec trigger line)
+        => (lambda (m)
+             (let ((ls (decruft (substring line (match:end m)))))
+               ;; discard empty line
+               (another-line)
+               (loop recs (list (cons (symbol<- (car ls))
+                                      (cdr ls)))))))
+       ;; keep looking
+       (else
+        (loop recs #f))))))
+
+(define (process/texg recs another-line)
+
+  (define (find-record string)
+    (let ((name (symbol<- string)))
+      (find (lambda (rec)
+              (eq? name (caar rec)))
+            recs)))
+
+  (define (display-record rec)
+    (let-values (((head body) (car+cdr rec)))
+      ;; NB: .m4-specific rendering
+      (fso "@deffn {m4 Macro} ~A~A~%~A@end deffn~%"
+           (car head)
+           (string-join (cdr head) " " 'prefix)
+           body)))
+
+  (define gyre (make-regexp "^ "))
+
+  (let loop ()
+    (let ((line (another-line)))
+      (cond
+       ;; done?
+       ((eof-object? line))
+       ;; replace
+       ((regexp-exec gyre line)
+        => (lambda (m)                  ; in the wabe
+             (display-record (find-record (substring line (match:end m))))
+             (loop)))
+       ;; as-is
+       (else
+        (display line)
+        (loop))))))
 
 (define (process/list src another-line)
   (fso "@node       ~A~%" src)
@@ -85,6 +180,21 @@ exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
          (ext (substring filename dot))
          (src (basename filename ext)))
     (case (symbol<- (substring ext 1))
+      ((texg)
+       ;; At the moment, ‘texg’ scanning and rendering is .m4-specific.
+       ;; Make sure to fail loudly if we ever try it on .h files.
+       ;; TODO: Either (a) refactor to handle .h properly; or (b) write
+       ;; ‘m4-tsar’ and ‘h-tsar’, revert to simple (.list only) ‘mko’,
+       ;; convert .texg to .texh, and use ‘tsin’ to generate .texi files.
+       (or (string-suffix? ".m4" src)
+           (error (simple-format
+                   #f "Sorry, ‘texg’ for ~A not (yet?) implemented"
+                   src)))
+       (process/texg (call-with-input-file
+                         (in-vicinity (in-vicinity dir "../../other/")
+                                      src)
+                       scan-source)
+                     (another-line-thunk port 'concat)))
       ((list) (process/list src (another-line-thunk port))))))
 
 (call-with-input-file (cadr CL) process)

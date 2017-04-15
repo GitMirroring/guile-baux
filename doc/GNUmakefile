@@ -31,6 +31,7 @@ html: $(html)
 
 other := $(wildcard o/*.list)
 sup-texi = $(addsuffix .texi, version ref support-deps) \
+           $(patsubst %.texg, %.texi, $(wildcard o/*.texg)) \
            $(patsubst %.list, %.texi, $(other))
 
 $(info) : %.info : %.texi $(sup-texi)
@@ -97,6 +98,9 @@ support-deps.texi: ../guile-baux-tool
 	rm -f TMP
 
 o/%.texi : o/%.list
+	./mko -o $@ $<
+
+o/%.texi : o/%.texg ../other/%
 	./mko -o $@ $<
 
 clean:

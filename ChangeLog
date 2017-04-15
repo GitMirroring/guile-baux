@@ -1,5 +1,19 @@
 2017-04-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[doc int] Add .texg handling.
+
+	* doc/mko: Import ‘(ice-9 regex) match:end’; import SRFI 1
+	‘find-tail’, ‘find’, ‘car+cdr’; import SRFI 11 ‘let-values’
+	import SRFI 13 ‘string-concatenate’, ‘string-tokenize’;
+	import SRFI 14 ‘char-set-complement’, ‘string->char-set’.
+	(scan-source, process/texg): New procs.
+	(process): If input filename extension is ".texg", do some
+	sanity checks and dispatch to ‘scan-source’ and ‘process/texg’.
+	* doc/GNUmakefile (sup-texi): Add .texi files generated from .texg files.
+	(o/%.texi): New pattern rule.
+
+2017-04-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[doc int] Add abstraction: @shellcommand
 
 	* doc/guile-baux.texi (@shellcommand): New alias.
