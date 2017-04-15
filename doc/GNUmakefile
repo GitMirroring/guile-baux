@@ -15,6 +15,8 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+GUILE := guile
+
 top = guile-baux
 
 info = $(addsuffix .info, $(top))
@@ -91,7 +93,7 @@ endef
 
 support-deps.texi: ../guile-baux-tool
 	sed '/define support-deps/!d' $< > TMP
-	guile -l TMP -c '$(format-support-deps)' > $@
+	$(GUILE) -l TMP -c '$(format-support-deps)' > $@
 	rm -f TMP
 
 o/%.texi : o/%.list

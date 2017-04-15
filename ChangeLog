@@ -1,3 +1,11 @@
+2017-04-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[build] Respect var ‘GUILE’ in makefiles.
+
+	* GNUmakefile (GUILE): New var.
+	* doc/GNUmakefile (GUILE): New var.
+	(support-deps.texi): Use $(GUILE).
+
 2015-03-08  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Add m4 macro: SNUGGLE_MAINT_MODE
