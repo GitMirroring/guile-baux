@@ -1,5 +1,5 @@
 ## snuggle.m4 --- like guile.m4, but more portable
-## serial 12
+## serial 13
 ##
 ## Copyright (C) 2011, 2012, 2013, 2014, 2015, 2017 Thien-Thi Nguyen
 ##
@@ -269,19 +269,31 @@ AC_CHECK_HEADERS([guile/modsup.h],,,[[
 ]])
 ])
 
+##: SNUGGLE_MAINT_MODE_BASE(description)
+##
+## Add support for @file{configure} script option
+## @code{--enable-maint-mode} via @code{AC_ARG_ENABLE}.
+## This provides shell var @code{enable_maint_mode}
+## with default value @code{no},
+## and arranges to display @var{description} in the
+## @shellcommand{--help} output.
+##
+AC_DEFUN([SNUGGLE_MAINT_MODE_BASE],[
+AC_ARG_ENABLE([maint-mode],
+[AS_HELP_STRING([--enable-maint-mode],[$1])],,[enable_maint_mode=no])
+])
+
 ##: SNUGGLE_MAINT_MODE
 ##
 ## Add support for @file{configure} script option
-## @code{--enable-maint-mode}, which enables the Automake
+## @code{--enable-maint-mode}, and provide the Automake
 ## conditional var @code{MAINT_MODE}.  Note that this is similar
 ## to the latter part of @code{AM_MAINTAINER_MODE}; the former part,
 ## which controls @file{Makefile}-rebuilding rules, is not included.
 ##
 AC_DEFUN([SNUGGLE_MAINT_MODE],[
-AC_ARG_ENABLE([maint-mode],
- [AS_HELP_STRING([--enable-maint-mode],[enable makefile rules to
-   to build maintainer-specific bits unlikely to be interesting to
-   casual users])],,[enable_maint_mode=no])
+SNUGGLE_MAINT_MODE_BASE([enable makefile rules to build
+ maintainer-specific bits unlikely to be interesting to casual users])
 AM_CONDITIONAL([MAINT_MODE],[test x"$enable_maint_mode" = xyes])
 ])
 

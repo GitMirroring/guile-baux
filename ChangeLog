@@ -1,3 +1,14 @@
+2017-04-16  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	Add m4 macro: SNUGGLE_MAINT_MODE_BASE
+
+	* other/snuggle.m4: Bump serial to 13.
+	(SNUGGLE_MAINT_MODE_BASE): New AC_DEFUN.
+	(SNUGGLE_MAINT_MODE): Use ‘SNUGGLE_MAINT_MODE_BASE’.
+	* doc/o/snuggle.m4.texg (snuggle.m4): Fix typo.
+	(snuggle.m4 miscellaneous): Move ‘SNUGGLE_MAINT_MODE’ to...
+	(snuggle.m4 mongrel): ...new subsubsection.
+
 2017-04-15  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[doc] Expand snuggle.m4 documentation.
