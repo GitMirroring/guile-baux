@@ -1,5 +1,5 @@
 #!/bin/sh
-exec ${GUILE-guile} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
+exec ${GUILE-@GUILE@} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
 !#
 ;;; guile-baux-tool
 

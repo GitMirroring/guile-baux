@@ -1,5 +1,13 @@
 2017-05-05  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[tool] Respect make-time ‘GUILE’ as fallback.
+
+	* guile-baux-tool.in: For invocation, if env var ‘GUILE’
+	is not set, fall back to the make-time value of ‘GUILE’.
+	* GNUmakefile (guile-baux-tool): Also subst ‘@GUILE@’.
+
+2017-05-05  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[other m4] Make SNUGGLE_PROGS respect GUILE{,_{CONFIG,TOOLS}}.
 
 	* other/snuggle.m4: Bump serial to 14.

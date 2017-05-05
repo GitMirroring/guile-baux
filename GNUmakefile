@@ -48,6 +48,7 @@ guile-baux-tool: guile-baux-tool.in ChangeLog
 	  | sed 's/.*/s|VERSION|&|/' \
 	  > TMP
 	sed -f TMP -e '2s|@dir@|'"$$(pwd)"'|' \
+		   -e '2s|@GUILE@|$(GUILE)|' \
 		   -e '/;;; program deps/r program-deps' \
 		   -e '/;;; support deps/r support-deps' \
 	  $< > $@
