@@ -17,6 +17,12 @@
 
 GUILE := guile
 
+ifeq "guile" "$(GUILE)"
+setguile :=
+else
+setguile := GUILE='$(GUILE)' #
+endif
+
 all: guile-baux-tool docs
 
 check install installcheck:
@@ -25,7 +31,7 @@ check install installcheck:
 docs:
 	$(MAKE) -C doc info
 
-gbaux-do	:= $(realpath guile-baux/gbaux-do)
+gbaux-do	:= $(setguile)$(realpath guile-baux/gbaux-do)
 program 	:= -perm /+x
 support 	:= -name '*.scm'
 tmp-dep-files	:= $(addsuffix -deps, program support)

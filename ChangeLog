@@ -1,3 +1,18 @@
+2017-05-05  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[build] Make gbaux-do in makefiles respect env var ‘GUILE’.
+
+	This is the conceptual continuuation and logical conclusion of
+	2017-04-15, "Respect var ‘GUILE’ in makefiles".
+
+	* GNUmakefile (setguile): New var.
+	(gbaux-do): Use $(setguile).
+	* doc/GNUmakefile (setguile): New var.
+	(version.texi): Use $(setguile) in actions.
+	(gbaux-do): Use $(setguile).
+	(mko): New var.
+	(o/%.texi): Use $(mko).
+
 2017-04-16  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Add m4 macro: SNUGGLE_MAINT_MODE_BASE

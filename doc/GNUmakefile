@@ -17,6 +17,12 @@
 
 GUILE := guile
 
+ifeq "guile" "$(GUILE)"
+setguile :=
+else
+setguile := GUILE='$(GUILE)' #
+endif
+
 top = guile-baux
 
 info = $(addsuffix .info, $(top))
@@ -51,7 +57,7 @@ canonical-origin := http://www.gnuvola.org/software/guile-baux.git
 
 version.texi: ../ChangeLog
 	date -r $< +'@set UPDATED %F %T UTC' > $@
-	../guile-baux-tool --version | sed 's/.* /@set VERSION /;1q' >> $@
+	$(setguile)../guile-baux-tool --version | sed 's/.* /@set VERSION /;1q' >> $@
 	echo '@set CANONORIGIN $(canonical-origin)' >> $@
 	origin="$$($(get-origin))" ;					\
 	test x"$$origin" = x && origin='$(canonical-origin)' ;		\
@@ -62,9 +68,10 @@ version.texi: ../ChangeLog
 	    else echo '@*(Canonical: @url{$(canonical-origin)}.)' ;	\
 	  fi ; } >> $@
 
-gbaux-do	:= $(realpath ../guile-baux/gbaux-do)
+gbaux-do	:= $(setguile)$(realpath ../guile-baux/gbaux-do)
 tsar		:= $(gbaux-do) tsar $(strip $(tsar-opts) -c utf-8)
 tsin		:= $(gbaux-do) tsin $(strip $(tsin-opts) -c utf-8)
+mko		:= $(setguile)./mko
 
 snippets	:= snippets
 
@@ -98,10 +105,10 @@ support-deps.texi: ../guile-baux-tool
 	rm -f TMP
 
 o/%.texi : o/%.list
-	./mko -o $@ $<
+	$(mko) -o $@ $<
 
 o/%.texi : o/%.texg ../other/%
-	./mko -o $@ $<
+	$(mko) -o $@ $<
 
 clean:
 	rm -f $(snippets) $(addprefix $(top)., $(pdf-grunge) html info)
