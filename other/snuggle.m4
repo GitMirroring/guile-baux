@@ -1,5 +1,5 @@
 ## snuggle.m4 --- like guile.m4, but more portable
-## serial 13
+## serial 14
 ##
 ## Copyright (C) 2011, 2012, 2013, 2014, 2015, 2017 Thien-Thi Nguyen
 ##
@@ -37,18 +37,27 @@ AC_SUBST([SOFIXFLAGS])
 ## Look for programs @shellcommand{guile}, @shellcommand{guile-config}
 ## and @shellcommand{guile-tools}, and set variables @code{GUILE},
 ## @code{GUILE_CONFIG} and @code{GUILE_TOOLS}, to their paths, respectively.
+## However, if any of those vars are set on the command-line
+## or in the environment, they take precedence.
 ## If either of the first two is not found, signal error.
 ##
 ## Mark the variables for substitution, as by @code{AC_SUBST}.
 ##
 AC_DEFUN([SNUGGLE_PROGS],[
-AC_PATH_PROG([GUILE],[guile])
+dnl
+AC_ARG_VAR([GUILE],[the Guile interpreter program])dnl
+AS_IF([test x = x"$GUILE"],[AC_PATH_PROG([GUILE],[guile])])
 AS_IF([test x = x"$GUILE"],
       [AC_MSG_ERROR([guile required but not found])])
-AC_PATH_PROG([GUILE_CONFIG],[guile-config])
+dnl
+AC_ARG_VAR([GUILE_CONFIG],[the Guile configuration information script])dnl
+AS_IF([test x = x"$GUILE_CONFIG"],[AC_PATH_PROG([GUILE_CONFIG],[guile-config])])
 AS_IF([test x = x"$GUILE_CONFIG"],
       [AC_MSG_ERROR([guile-config required but not found])])
-AC_PATH_PROG([GUILE_TOOLS],[guile-tools])
+dnl
+AC_ARG_VAR([GUILE_TOOLS],[the Guile tools dispatcher program])dnl
+AS_IF([test x = x"$GUILE_TOOLS"],[AC_PATH_PROG([GUILE_TOOLS],[guile-tools])])
+dnl
 AC_SUBST([GUILE])
 AC_SUBST([GUILE_CONFIG])
 AC_SUBST([GUILE_TOOLS])

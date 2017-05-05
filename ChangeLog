@@ -1,5 +1,14 @@
 2017-05-05  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[other m4] Make SNUGGLE_PROGS respect GUILE{,_{CONFIG,TOOLS}}.
+
+	* other/snuggle.m4: Bump serial to 14.
+	(SNUGGLE_PROGS): Add ‘AC_ARG_VAR’ for ‘GUILE’, ‘GUILE_CONFIG’,
+	‘GUILE_TOOLS’; when such a var is already set, inhibit its
+	respective ‘AC_PATH_PROG’ call.
+
+2017-05-05  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[build] Make gbaux-do in makefiles respect env var ‘GUILE’.
 
 	This is the conceptual continuuation and logical conclusion of
