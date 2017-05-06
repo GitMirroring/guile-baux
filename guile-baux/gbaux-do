@@ -8,11 +8,9 @@ exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
 (define TOP (dirname IN))
 
 (let ((glp "GUILE_LOAD_PATH"))
-  (cond ((getenv glp)
-         => (lambda (dir)
-              (setenv glp (string-append TOP ":" dir))))
-        (else
-         (setenv glp TOP))))
+  (setenv glp (cond ((getenv glp) => (lambda (dir)
+                                       (string-append TOP ":" dir)))
+                    (else TOP))))
 
 (let ((program (let ((name (cadr CL)))
                  (if (string-index name #\/)

@@ -1,3 +1,9 @@
+2017-05-06  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[int] Factor ‘setenv’ expression.
+
+	* guile-baux/gbaux-do <top-level>: ...here, for env var ‘GUILE_LOAD_PATH’.
+
 2017-05-05  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[tool] Respect make-time ‘GUILE’ as fallback.
