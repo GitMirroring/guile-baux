@@ -1,5 +1,15 @@
 2017-05-06  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[build] Ensure "make" target failure deletes the target.
+
+	U (X) ≡ "If X fails, delete the target and exit failurefully".
+
+	* GNUmakefile (%-deps): U ($(gbaux-do) inner-upstream).
+	(version.texi): U (../guile-baux-tool --version).
+	* doc/GNUmakefile (support-deps.texi): U ($(GUILE) -l TMP -c ...).
+
+2017-05-06  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[int] Factor ‘setenv’ expression.
 
 	* guile-baux/gbaux-do <top-level>: ...here, for env var ‘GUILE_LOAD_PATH’.

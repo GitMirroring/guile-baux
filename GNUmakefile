@@ -39,7 +39,8 @@ tmp-dep-files	:= $(addsuffix -deps, program support)
 %-deps:
 	find guile-baux -type f $($*) -print0 \
 	  | $(gbaux-do) inner-upstream -z --common '(guile-baux)' \
-	      --leaf --format "(define $*-deps '~S)~%" > $@
+	      --leaf --format "(define $*-deps '~S)~%" > $@ \
+	|| { rm -f $@ ; exit 1 ; }
 
 guile-baux-tool: guile-baux-tool.in ChangeLog
 	$(MAKE) $(tmp-dep-files)

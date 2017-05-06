@@ -56,8 +56,10 @@ get-origin = git remote -v | sed '/^origin\t/!d;s///;s|/\.$$|/|'
 canonical-origin := http://www.gnuvola.org/software/guile-baux.git
 
 version.texi: ../ChangeLog
-	date -r $< +'@set UPDATED %F %T UTC' > $@
-	$(setguile)../guile-baux-tool --version | sed 's/.* /@set VERSION /;1q' >> $@
+	$(setguile)../guile-baux-tool --version > TMP \
+	|| { rm -f TMP ; exit 1 ; }
+	sed 's/.* /@set VERSION /;1q' TMP > $@ && rm -f TMP
+	date -r $< +'@set UPDATED %F %T UTC' >> $@
 	echo '@set CANONORIGIN $(canonical-origin)' >> $@
 	origin="$$($(get-origin))" ;					\
 	test x"$$origin" = x && origin='$(canonical-origin)' ;		\
@@ -101,7 +103,8 @@ endef
 
 support-deps.texi: ../guile-baux-tool
 	sed '/define support-deps/!d' $< > TMP
-	$(GUILE) -l TMP -c '$(format-support-deps)' > $@
+	$(GUILE) -l TMP -c '$(format-support-deps)' > $@ \
+	|| { rm -f $@ ; exit 1 ; }
 	rm -f TMP
 
 o/%.texi : o/%.list
