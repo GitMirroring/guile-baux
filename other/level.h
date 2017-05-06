@@ -1,5 +1,5 @@
-/* level.h --- define ‘GI_LEVEL’ and ‘GI_LEVEL_1_8’
-   serial 2
+/* level.h --- define ‘GI_LEVEL’, ‘GI_LEVEL_1_8’, ‘GI_LEVEL_2_0’
+   serial 3
 
    Copyright (C) 2012, 2014, 2017 Thien-Thi Nguyen
 
@@ -34,5 +34,7 @@
 #define GI_LEVEL_1_8  GI_LEVEL (1, 8)
 
 #define GI_LEVEL_PRECISELY_1_8  (GI_LEVEL_1_8 && ! GI_LEVEL (1, 9))
+
+#define GI_LEVEL_2_0  GI_LEVEL (2, 0)
 
 /* level.h ends here */

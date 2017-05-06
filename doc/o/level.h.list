@@ -12,5 +12,6 @@
 GI_LEVEL_H
 GI_LEVEL_1_8
 GI_LEVEL_PRECISELY_1_8
+GI_LEVEL_2_0
 
 ;;; level.h.list ends here

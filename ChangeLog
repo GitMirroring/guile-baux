@@ -1,5 +1,13 @@
 2017-05-06  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[other level] Add ‘GI_LEVEL_2_0’.
+
+	* other/level.h: Bump serial to "3".
+	(GI_LEVEL_2_0): New.
+	* doc/o/level.h.list (GI_LEVEL_2_0): New.
+
+2017-05-06  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[tool] Set env var ‘GUILE’ for child processes.
 
 	* guile-baux-tool.in <script header>: Set and export var ‘GUILE’.
