@@ -1,5 +1,12 @@
 2017-05-06  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[tool] Set env var ‘GUILE’ for child processes.
+
+	* guile-baux-tool.in <script header>: Set and export var ‘GUILE’.
+	* GNUmakefile (guile-baux-tool): Update line number of ‘@dir@’.
+
+2017-05-06  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[build] Ensure "make" target failure deletes the target.
 
 	U (X) ≡ "If X fails, delete the target and exit failurefully".

@@ -1,5 +1,6 @@
 #!/bin/sh
-exec ${GUILE-@GUILE@} -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
+guile=${GUILE-'@GUILE@'} ; GUILE="$guile" ; export GUILE
+exec $guile -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
 !#
 ;;; guile-baux-tool
 
