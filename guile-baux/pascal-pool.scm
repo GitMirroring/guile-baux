@@ -50,10 +50,13 @@
 ;; @table @code
 ;; @item global
 ;; Omit @samp{static}.
+;;
 ;; @item zero
 ;; Include a nul byte after each Pascal string.
+;;
 ;; @item numeric
 ;; Use integers only, never C char literals.
+;;
 ;; @item essential
 ;; Omit @var{count}.
 ;; @end table

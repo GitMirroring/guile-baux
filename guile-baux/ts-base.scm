@@ -117,13 +117,17 @@
 ;; @table @code
 ;; @item coding
 ;; symbol
+;;
 ;; @item dirs
 ;; list of directory names, each ending with @samp{/} (slash)
+;;
 ;; @item files
 ;; list of pairs whose @sc{car} is a directory
 ;; and whose @sc{cdr} is a basename
+;;
 ;; @item modules
 ;; list of module names (each a list of symbols)
+;;
 ;; @item items
 ;; list of texinfo snippets
 ;; @end table

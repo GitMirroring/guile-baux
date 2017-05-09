@@ -84,9 +84,11 @@
 ;;
 ;; Lastly, @var{flags} are zero or more symbols that further change
 ;; the default behavior:
+;;
 ;; @itemize
 ;; @item @code{no-exit} means don't @code{exit}; instead, after
 ;; doing output return @code{#t}.
+;;
 ;; @item @code{v-before} means for @shellcommand{--help},
 ;; first do the output for @shellcommand{--version}.
 ;; @end itemize

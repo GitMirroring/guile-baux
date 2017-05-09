@@ -719,9 +719,11 @@ re-prefixed is more hairy; you need to:
 
 @itemize
 @item copy the module's implementation to another place;
+
 @item edit its @code{define-module} form to change the first part of
 the module name from @code{guile-baux} to something appropriate to the
 new location;
+
 @item recurse likewise for all @code{#:use-modules} clauses
 that use a Guile-BAUX module;
 @end itemize

@@ -1,5 +1,15 @@
 2017-05-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[doc] Add blank lines.
+
+	* guile-baux/common.scm (check-hv): ...in pre-form doc-comment.
+	* guile-baux/pascal-pool.scm (pascal-pool): Likewise.
+	* guile-baux/ts-base.scm (archive): ...in doc-comment.
+	* doc/guile-baux.texi (Personal Use): ...between
+	@item blocks in list of re-prefixed usage requirements.
+
+2017-05-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[other m4 int] Use consistent prefix for internal var names.
 
 	* other/snuggle.m4: Bump serial to "16".
