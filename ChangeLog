@@ -1,5 +1,13 @@
 2017-05-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[other m4 int] Use consistent prefix for internal var names.
+
+	* other/snuggle.m4: Bump serial to "16".
+	(SNUGGLE_GUILE_LIBSITE_DIR): Rename internal var from
+	‘saved_GUILE_LOAD_PATH’ to ‘__snuggle_saved_GUILE_LOAD_PATH’.
+
+2017-05-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[other m4] Make SNUGGLE_CHECK_CLASSIC_HEADERS respect GUILE_CFLAGS.
 
 	* other/snuggle.m4: Bump serial to "15".

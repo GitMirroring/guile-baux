@@ -1,5 +1,5 @@
 ## snuggle.m4 --- like guile.m4, but more portable
-## serial 15
+## serial 16
 ##
 ## Copyright (C) 2011, 2012, 2013, 2014, 2015, 2017 Thien-Thi Nguyen
 ##
@@ -107,13 +107,13 @@ AC_SUBST([GUILE_LDFLAGS])
 AC_DEFUN([SNUGGLE_GUILE_LIBSITE_DIR],[
 AC_REQUIRE([SNUGGLE_PROGS])
 AC_CACHE_CHECK([module installation root dir],[$1_cv_minstroot],[
-saved_GUILE_LOAD_PATH="$GUILE_LOAD_PATH"
+__snuggle_saved_GUILE_LOAD_PATH="$GUILE_LOAD_PATH"
 GUILE_LOAD_PATH=
 eval `GUILE="$GUILE" \
       $ac_aux_dir/guile-baux/gbaux-do \
       re-prefixed-site-dirs "$GUILE_CONFIG" $1`
-GUILE_LOAD_PATH="$saved_GUILE_LOAD_PATH"
-AS_UNSET([saved_GUILE_LOAD_PATH])
+GUILE_LOAD_PATH="$__snuggle_saved_GUILE_LOAD_PATH"
+AS_UNSET([__snuggle_saved_GUILE_LOAD_PATH])
 ])
 GUILE_LIBSITE="$][$1_cv_minstroot"
 AC_SUBST([GUILE_LIBSITE])
