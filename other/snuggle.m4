@@ -1,5 +1,5 @@
 ## snuggle.m4 --- like guile.m4, but more portable
-## serial 14
+## serial 15
 ##
 ## Copyright (C) 2011, 2012, 2013, 2014, 2015, 2017 Thien-Thi Nguyen
 ##
@@ -266,7 +266,12 @@ AC_DEFUN([SNUGGLE_GUILE_USER_PROVIDES],
 ## C preprocessor symbols @code{HAVE_GUILE_GH_H} and
 ## @code{HAVE_GUILE_MODSUP_H}, respectively.
 ##
+## The checks respect var @code{GUILE_CFLAGS}
+## (from macro @code{SNUGGLE_FLAGS}).
+##
 AC_DEFUN([SNUGGLE_CHECK_CLASSIC_HEADERS],[
+__snuggle_saved_CFLAGS="$CFLAGS"
+CFLAGS="$GUILE_CFLAGS $CFLAGS"
 AC_CHECK_HEADERS([guile/gh.h],,,[[
 #include <libguile.h>
 ]])
@@ -276,6 +281,8 @@ AC_CHECK_HEADERS([guile/modsup.h],,,[[
 #include <guile/gh.h>
 #endif
 ]])
+CFLAGS="$__snuggle_saved_CFLAGS"
+AS_UNSET([__snuggle_saved_CFLAGS])
 ])
 
 ##: SNUGGLE_MAINT_MODE_BASE(description)

@@ -1,3 +1,12 @@
+2017-05-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[other m4] Make SNUGGLE_CHECK_CLASSIC_HEADERS respect GUILE_CFLAGS.
+
+	* other/snuggle.m4: Bump serial to "15".
+	(SNUGGLE_CHECK_CLASSIC_HEADERS): Before the ‘AC_CHECK_HEADERS’
+	calls, save var ‘CFLAGS’ and prepend to it ‘$GUILE_CFLAGS’;
+	after the calls, restore the value of ‘CFLAGS’.
+
 2017-05-06  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[other level] Add ‘GI_LEVEL_2_0’.
