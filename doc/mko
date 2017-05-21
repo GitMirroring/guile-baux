@@ -67,6 +67,29 @@ exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
 
 (define (scan-source port)              ; => (RECORD ...)
 
+  ;; Source (text) has the form:
+  ;;
+  ;;   ##: NAME[ARGLIST]
+  ;;   ##
+  ;;   ## BODY
+  ;;   ## [...]
+  ;;   ##
+  ;;   AC_DEFUN(...)
+  ;;
+  ;; NAME is a symbol.  ARGLIST is optional and has the form:
+  ;;
+  ;;   (ARG0[,ARG1...])
+  ;;
+  ;; i.e., paren, one or more comma-separated symbols, paren.
+  ;; Note that there is no provision for "optional arg" syntax.
+  ;; BODY is one or more text lines (each ending w/ ‘#\newline’).
+  ;;
+  ;; RECORD is a Scheme pair.  The car has the form:
+  ;;
+  ;;   (NAME [ARG0 ...])
+  ;;
+  ;; The cdr a string, made from the BODY lines (sans bol "##").
+
   ;; NB: .m4-specific scanning
   (define trigger (make-regexp "^##: "))
   (define inside (make-regexp "^## ?"))
