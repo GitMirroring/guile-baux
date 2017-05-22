@@ -459,7 +459,7 @@ A directive may write zero or more lines to the output file.
 Here are the directives:
 
 @macro tsindirective
-@t{tsin} Directive
+{@t{tsin} Directive}
 @end macro
 
 @deffn @tsindirective{} c text
