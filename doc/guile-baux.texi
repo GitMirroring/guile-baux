@@ -83,6 +83,7 @@ Texts.  A copy of the license is included in the appendix entitled
 @chapter Overview
 
 @cindex overview
+@cindex aux dir
 @cindex @code{AC_CONFIG_AUX_DIR}, from @file{configure.ac}
 Guile-BAUX is a collection of scripts and modules intended to be
 installed in your project's @dfn{aux dir} (i.e., @file{build-aux/},
@@ -96,6 +97,7 @@ or equivalent dir specified by @code{AC_CONFIG_AUX_DIR} in
 @item generating C boilerplate
 @end itemize
 
+@cindex current installation
 @noindent
 Guile-BAUX also includes the program @tool{} for managing inter-module
 dependencies and doing the actual file copy/delete operations to keep
@@ -110,6 +112,8 @@ released and does not support @shellcommand{make install}.  Instead, you
 clone the continuously evolving (but usably stable, one hopes)
 public repository and update it as you see fit (@pxref{Upstream}).
 
+@cindex state file
+@cindex @file{guile-baux.state}
 From this local repository, you import modules into your project's aux
 dir and use them from there.  At any time you can drop modules you no
 longer need.  @xref{Invocation}, for more info.
@@ -170,6 +174,7 @@ Guile-BAUX is maintained in a Git repository.  To create a local copy:
 git clone @value{CANONORIGIN}
 @end example
 
+@cindex documentation, Guile-BAUX
 @noindent
 This will create the subdirectory @file{guile-baux} with many files, the
 most relevant being @file{guile-baux-tool.in} in the top-level directory.
@@ -188,6 +193,8 @@ cd .../guile-baux
 ln -s $(pwd)/guile-baux-tool ~/bin/gbaux
 @end example
 
+@vindex PATH
+@cindex @tool{} installation via @shellcommand{make symlink}
 @noindent
 In this example, presuming @file{~/bin} is to be found in the
 environment variable @var{PATH}, the symlink makes the shorter command
@@ -344,6 +351,9 @@ but instead displays what it @strong{would} do.
 
 @section Command to copy non-Scheme files
 
+@cindex snuggle, @tool{} command
+@cindex neutralizing entropy
+@cindex entropy neutralization
 The command:
 
 @example
@@ -378,6 +388,8 @@ your users can use them, too.
 @node    Bootstrapping
 @section Bootstrapping
 
+@cindex @file{autogen.sh}
+@cindex @file{bootstrap.sh}
 Most projects have a bootstrap script (typically named @file{autogen.sh}
 or @file{bootstrap.sh}) that invokes @shellcommand{autoreconf} (or its
 equivalent component @shellcommand{gettext}, @shellcommand{libtool},
@@ -385,6 +397,7 @@ and various auto tools
 commands) to prepare a freshly checked-out tree for ``user-level''
 configuration (i.e., invocation of the @file{configure} script).
 This is a good place to add a call to @tool{} as well.
+@cindex state file under version control
 If you plan to keep the state file under version control, it is sufficient
 to add:
 
@@ -408,11 +421,13 @@ number (@pxref{Invocation}) in @file{HACKING}.
 @node    Using
 @section Using
 
+@vindex %load-path
 First, some background:
 Normally, given module name @code{(a b c)}, Guile looks for, under each
 directory @var{dir} in the Scheme variable @code{%load-path}, a file
 @file{@var{dir}/a/b/c} (or @file{@var{dir}/a/b/c.scm}) to @code{load}.
 
+@cindex correspondance, module and directory names
 This direct correspondance between module name and directory/file name
 is the reason why all Guile-BAUX modules have names which start with
 @code{guile-baux} (e.g., the script @shellcommand{punify} is implemented as
@@ -460,6 +475,8 @@ respectively, of @samp{/} (slash) in @var{program}.
 @node    Distributing
 @section Distributing
 
+@cindex @file{Makefile.am}
+@vindex EXTRA_DIST
 To distribute the current installation, add the names of the desired
 files to the top-level @file{Makefile.am} variable @code{EXTRA_DIST}.
 If you want to distribute all of them, simply add @file{guile-baux}.
@@ -480,6 +497,8 @@ EXTRA_DIST += build-aux/guile-baux.state
 @node    Extending
 @chapter Extending
 
+@cindex extension, current installation
+@cindex current installation extension
 Integrating Guile-BAUX into your project takes a bit of work
 (@pxref{Integration}), but the good news is that this infrastructure
 lends itself to other scripts and modules specific to your project's
@@ -493,12 +512,14 @@ On the flip side, if your local script/module might be of general use,
 and you are willing to (re-)license it as GNU GPLv3+, why not contribute
 it upstream?
 
+@cindex @file{check-eol-ws} example
 In the following description, as a running example, we build a small
 program @file{check-eol-ws} for the project ``foo''.  This program
 exports a single procedure, as well.
 
 @section script header, copyright notice
 
+@cindex script header
 The script header is actually a small @file{/bin/sh} dispatcher to the
 (runtime-selectable) Guile interpreter, specifying the entry point and
 the (pass-through) command-line arguments.  The module name should start
@@ -517,6 +538,7 @@ exec $@{GUILE-guile@} -e '(guile-baux check-eol-ws)' -s $0 "$@@"
 
 @section text for @code{--help}
 
+@cindex help for extensions
 Guile provides procedure @code{(ice-9 documentation) file-commentary},
 which Guile-BAUX wraps in @code{check-hv} (@pxref{common}), so might
 as well use it.
@@ -544,6 +566,8 @@ that the procedure can be indexed.
 
 @section @code{define-module} form
 
+@findex define-module
+@cindex @code{main} exported
 The module name here must coincide with the one in the script header.
 We @code{#:export} first, perhaps out of R6RS envy...
 We always export @code{main} because some versions of Guile
@@ -568,6 +592,8 @@ top-level (non-@code{define}) expressions.  In this example, top-level
 forms are ordered topologically (definition before use) so that
 @code{main} is last, but that's purely a matter of style.
 
+@cindex pre-form doc-comment example
+@cindex example, pre-form doc-comment
 The comment immediately prior to @code{string-trailing-whitespace?}
 is formatted for easy extraction (@pxref{tsar}).
 
@@ -599,6 +625,9 @@ is formatted for easy extraction (@pxref{tsar}).
 
 @section @code{main} procedure
 
+@cindex @code{main} structure
+@cindex example, @code{check-hv}
+@cindex example, @code{qop<-args}
 In @code{main}, we use @code{check-hv} and @code{qop<-args}
 (@pxref{common}).
 
@@ -621,6 +650,9 @@ expressions in the script body, primarily so that the module
 @code{(guile-baux check-eol-ws)} can be used (via a reference) in
 another module's @code{define-module} form.
 
+@cindex no exports
+@findex use-modules
+@cindex @code{main} not exported
 For scripts that do not export anything, you can use a more relaxed style,
 freely mixing definitions and (side-effecting) expressions in the script
 body.  Additionally, the script header can omit the entry point,
@@ -709,6 +741,7 @@ You should substitute an appropriate value for @code{GBX}, of course.
 
 @section support
 
+@vindex GUILE_LOAD_PATH
 @cindex as-is support module usage
 @cindex re-prefixed support module usage
 There are two ways to use support modules: @dfn{as-is} and @dfn{re-prefixed}.
@@ -761,6 +794,7 @@ Guile-BAUX @file{frisk} program (because @code{guile-tools frisk} under Guile
 exec $GBX/guile-baux/gbaux-do frisk "$@@"
 @end example
 
+@vindex PATH
 @noindent
 Henceforth, assuming @file{~/bin} is in env var @code{PATH}, you can invoke it
 directly, e.g., @shellcommand{frisk --help}.

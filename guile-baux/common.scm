@@ -58,9 +58,11 @@
 ;; @var{config} keys are:
 ;;
 ;; @table @code
+;; @vindex package
 ;; @item package
 ;; A string describing program affiliation (for @shellcommand{--version}).
 ;;
+;; @vindex version
 ;; @item version
 ;; A string, or a thunk that yields a string when called,
 ;; to use instead of the default "VERSION UNKNOWN".
@@ -73,6 +75,7 @@
 ;;
 ;; where @var{program} is @code{(basename (car args))}.
 ;;
+;; @vindex help
 ;; @item help
 ;; Either a (typically multi-line) string, a thunk that produces a
 ;; string, or the symbol @code{commentary}, which means use
@@ -86,9 +89,11 @@
 ;; the default behavior:
 ;;
 ;; @itemize
+;; @vindex no-exit
 ;; @item @code{no-exit} means don't @code{exit}; instead, after
 ;; doing output return @code{#t}.
 ;;
+;; @vindex v-before
 ;; @item @code{v-before} means for @shellcommand{--help},
 ;; first do the output for @shellcommand{--version}.
 ;; @end itemize

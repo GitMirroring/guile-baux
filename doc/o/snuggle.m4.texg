@@ -12,6 +12,9 @@
 @node       snuggle.m4
 @subsection snuggle.m4
 
+@cindex Autoconf macros
+@cindex m4 macros
+@cindex @code{AC_CONFIG_MACRO_DIR}, from @file{configure.ac}
 The command @toolcall{snuggle m4 @var{dir}} installs @file{snuggle.m4}
 in directory @var{dir}.  Normally, you choose @var{dir} to be the one
 specified in @code{AC_CONFIG_MACRO_DIR} in @file{configure.ac}.
@@ -25,6 +28,7 @@ AC_CONFIG_MACRO_DIR([build-aux])
 guile-baux-tool snuggle m4 build-aux
 @end example
 
+@cindex naming convention, m4 macros
 All the macros in @file{snuggle.m4} have names that begin with
 @code{SNUGGLE_}.
 There are several groups of related macros.

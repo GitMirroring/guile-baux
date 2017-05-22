@@ -1,5 +1,30 @@
 2017-05-22  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[doc] Add 171 index entries.
+
+	U (WHERE) ≡ "Add @vindex entries to each @item in @table WHERE",
+	V ≡ U ("in pre-form doc-comment").
+	* doc/guile-baux.texi (Overview, Upstream, Invocation)
+	(Integration, Bootstrapping, Using, Distributing, Extending)
+	(Personal Use): Add @cindex, @findex, @vindex entries variously.
+	* doc/o/snuggle.m4.texg (snuggle.m4): Likewise.
+	* doc/ref.texh (Reference, re-prefixed-site-dirs, as-C-byte-array)
+	(frisk, inner-upstream, punify, tsar, tsin, c-tsar, c2x)
+	(gen-scheme-wrapper, common, forms-from, alist-from-plist)
+	(elide-dot-dotdot, filenamez, frisker, pke, read-string)
+	(scheme-scanner, ts-base, ts-output, temporary-file)
+	(a-dash-dash-b, bv, text-db-table, pascal-pool, minus-i-dirs)
+	(other): Likewise.
+	* guile-baux/common.scm (check-hv): V.
+	* guile-baux/frisker.scm (frisker): Likewise.
+	* guile-baux/pascal-pool.scm (pascal-pool): Likewise.
+	* guile-baux/ts-base.scm (texinfo snippet, archive):
+	Add @cindex entry prior to text body in these comment blocks.
+	* guile-baux/tsar (categories): Likewise; also, U ().
+	(form-details): V.
+
+2017-05-22  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[doc] Fix bug: Use curly braces around @deffn CATEGORY.
 
 	* doc/ref.texh (tsindirective):

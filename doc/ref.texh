@@ -16,6 +16,7 @@
 @node    Reference
 @chapter Reference
 
+@cindex naming convention, Scheme modules
 This chapter describes all the program/support modules; each section
 @var{foo} describes the Guile-BAUX module of the same name, implemented
 by a scheme module named @samp{(guile-baux @var{foo})}.
@@ -49,10 +50,13 @@ Note that a program that exports items functions as a support module, as well.
 @node       re-prefixed-site-dirs
 @subsection re-prefixed-site-dirs
 
+@cindex Autoconf
+@cindex @file{configure.ac}
 @cindex re-prefixed-site-dirs, program
 
 Usage: @verb{!re-prefixed-site-dirs guile-config-program vprefix!}
 
+@vindex %guile-build-info
 @noindent
 Retrieve build information either from @code{%guile-build-info} (if
 builtin) or by running @var{guile-config-program} (otherwise), and
@@ -65,6 +69,7 @@ distinguished by being the first directory in @code{%load-path} whose
 name ends in @file{/site}.  Also, its name includes @samp{_cv_},
 making it easy to cache.
 
+@cindex re-prefixing
 All values are @dfn{re-prefixed}, which means the initial portion is
 replaced with either @code{$@{prefix@}} or @code{$@{exec_prefix@}}.
 This is useful when @shellcommand{make check} does an in-tree install and
@@ -101,6 +106,8 @@ versions.
 @node       as-C-byte-array
 @subsection as-C-byte-array
 
+@cindex code generation, C
+@cindex C code generation, file contents
 @cindex as-C-byte-array, program
 
 Usage: @verb{!as-C-byte-array [options] [file...]!}
@@ -130,10 +137,16 @@ extraneous bits to make loading more efficient (@pxref{punify}).
 @node       frisk
 @subsection frisk
 
+@cindex modules analysis, interfaces
 @cindex frisk, program
 
 Usage: @verb{!frisk [options] file...!}
 
+@cindex body
+@cindex internal
+@cindex external
+@cindex upstream
+@cindex downstream
 @noindent
 Analyze @filedots{} module interfaces in aggregate (as a @dfn{body}),
 and display a summary.  Modules that are @code{define-module}d are
@@ -181,6 +194,7 @@ In all other cases, the "@var{c} @var{module}" occupies its own line,
 and subsequent lines list the up- or downstream edges, respectively,
 indented by some non-zero amount of whitespace.
 
+@cindex default module
 Top-level @code{use-modules} (or @code{load} or @code{primitive-load})
 forms in a file that do not follow a @code{define-module} result in an
 edge where the downstream is the @dfn{default module}, normally
@@ -197,10 +211,12 @@ specified on the command-line.
 @node       inner-upstream
 @subsection inner-upstream
 
+@cindex modules analysis, in-set dependencies
 @cindex inner-upstream, program
 
 Usage: @verb{!inner-upstream [options] [file...]!}
 
+@cindex common prefix
 Frisk @filedots{} and display the inner upstreams of modules
 with the @dfn{common prefix}, formatted as specified.
 
@@ -226,6 +242,7 @@ Options (defaults in square braces):
 @node       punify
 @subsection punify
 
+@cindex code transform, Scheme
 @cindex punify, program
 
 @subsubsection command
@@ -257,6 +274,8 @@ for each file processed.
 @node       tsar
 @subsection tsar
 
+@cindex database, Scheme texinfo snippets
+@cindex texinfo snippet archive, Scheme
 @cindex tsar, program
 
 @subsubsection command
@@ -316,6 +335,10 @@ processed first.
 
 @subsubsection extraction
 
+@cindex option syntax, texinfo snippet
+@cindex docstring, Scheme
+@cindex pre-form doc-comment
+@cindex extraction, texinfo snippets, Scheme
 To @dfn{scan} is to read in a Scheme source file and extract texinfo
 snippets in the form of a comment block preceding and ``touching'' a
 top-level @code{define} (or similar) form, with each line in the comment
@@ -356,6 +379,7 @@ options:  ((Author . "Martin Grabmueller"))
 blurb:    "This procedure foos, or bars, depending on @@var@{baz@}."
 @end example
 
+@cindex comment block
 Scanning also recognizes comment blocks whose first line has the form
 @code{@var{ws}@{@var{title}@}@var{ws}}, where @var{ws} is horizontal
 whitespace (space or tab), for example:
@@ -382,6 +406,7 @@ interfaces.  For example, specifying @shellcommand{-l scheme} results in
 
 @subsubsection aggregation
 
+@cindex aggregation, texinfo snippets, Scheme
 A @dfn{texinfo snippet archive} file is an aggregation of texinfo
 snippets in which a @code{name}, @code{module} pair is unique.  On
 collision between old and new snippets, @shellcommand{tsar} saves the new,
@@ -391,6 +416,7 @@ discarding the old.
 @node       tsin
 @subsection tsin
 
+@cindex documentation template processing
 @cindex tsin, program
 
 @subsubsection command
@@ -478,6 +504,7 @@ command-line option @shellcommand{--verbose}, whereas @code{C} writes
 unconditionally.
 @end deffn
 
+@vindex TSINCURMOD
 @deffn @tsindirective{} m module
 Aside from the current position of the input file, @shellcommand{tsin} maintains
 one other piece of state: the order of the list of referenced modules
@@ -551,6 +578,7 @@ If @var{ts} has args, output @code{@@deffn}, otherwise @code{@@defvr}.
 This begins the @dfn{definition line}.
 
 @item
+@cindex category, output formatting
 Output the category, converted to a string (if necessary) and capitalized.
 Two examples:
 
@@ -560,6 +588,7 @@ procedure @result{} "Procedure"
 @end example
 
 @item (if args)
+@cindex args, output formatting
 If @var{ts} includes a @code{sig} option, output that (string value)
 directly.  Otherwise output the args formatted according to the @var{req},
 @var{opt}, @var{var} specification (@var{ts} @code{sig}).  Basically,
@@ -621,6 +650,7 @@ To disable this output, specify flag @code{no-kw-list}.  To output the
 list sorted (with @code{string<?}), specify flag @code{kw-sort}.
 @end itemize
 
+@cindex example, keyword args output formatting
 For example, given a procedure @code{foo} with one @var{req} arg, no
 @var{opt} args, and two @var{var} args with names @code{(a (b c d) e)},
 the initial output would be:
@@ -646,6 +676,8 @@ Output the matching @code{@@end} (@code{deffn} or @code{defvr}) line.
 @node       c-tsar
 @subsection c-tsar
 
+@cindex database, C texinfo snippets
+@cindex texinfo snippet archive, C
 @cindex c-tsar, program
 
 @subsubsection command
@@ -694,6 +726,7 @@ Options (defaults in square braces):
 @tab    Display information to stderr.
 @end multitable
 
+@vindex CPP
 @noindent
 Commands @shellcommand{update} and @shellcommand{rescan} require @shellcommand{-f}.
 The default C preprocessor is taken as either the value of
@@ -702,6 +735,13 @@ with args for @var{program} (e.g., @shellcommand{gcc -E}).
 
 @subsubsection C preprocessor
 
+@cindex extraction, texinfo snippets, C
+@findex SCM_MAGIC_SNARF_DOCS
+@findex SCM_DEFINE
+@findex SCM_MAGIC_SNARFER
+@findex SCM_REGISTER_PROC
+@findex SCM_DEFINE1
+@cindex @file{libguile/snarf.h}
 Document extraction is done by applying the C pre-processor to each file
 along with @var{cpp-options}@footnote{Note the @shellcommand{--} (dash-dash)
 used to separate the program arguments from the @var{cpp-options}.}, and
@@ -728,6 +768,9 @@ In any case, only if this phase completes successfully for all
 
 @subsubsection anatomy of a docstring
 
+@cindex docstring, C
+@cindex C docstring, ``series of strings'' style
+@cindex C docstring, ``Emacs'' style
 Let's look at the different forms of docstring @shellcommand{c-tsar} recognizes.
 First is the ``series of C strings'' form, in which every line of the
 docstring is represented by a C string most-commonly ending with newline
@@ -784,6 +827,7 @@ use the series of C strings form.)
 
 @subsubsection schemey arg names
 
+@cindex C argument names
 When a procedure (or macro) takes arguments, @shellcommand{c-tsar}
 unconditionally@footnote{This just looks better; don't fight it.}
 changes @samp{_} (underscore) to @samp{-} (hyphen) in those argument
@@ -809,6 +853,7 @@ Is that clear?  */)
 
 @subsubsection options
 
+@cindex req/opt/var counts
 A docstring (in any of the recognized forms described above) can include
 @dfn{options} (@pxref{tsar}), most of which @shellcommand{c-tsar} saves
 transparently into the archive.  The unique exception is the option
@@ -886,6 +931,7 @@ values.
 
 @subsubsection aggregation
 
+@cindex aggregation, texinfo snippets, C
 @xref{tsar}, for a description of this phase.  (However, @shellcommand{c-tsar},
 unlike @shellcommand{tsar}, does not provide the @shellcommand{concat} command.)
 
@@ -893,6 +939,8 @@ unlike @shellcommand{tsar}, does not provide the @shellcommand{concat} command.)
 @node       c2x
 @subsection c2x
 
+@cindex code generation, C
+@cindex C code generation, @file{.x} contents
 @cindex c2x, program
 
 @subsubsection command
@@ -921,6 +969,7 @@ Options (defaults in square braces):
 @tab    Inhibit condensation pass.
 @end multitable
 
+@vindex CPP
 @noindent
 The default C preprocessor is taken as either the value of
 env var @code{CPP}, or @shellcommand{cpp}.  You can specify a program
@@ -944,9 +993,11 @@ In addition to the usual magic, @shellcommand{c2x} uses extra magic powers to
 determine and abstract over @dfn{revised} vs @dfn{classic} magic (tried in
 the that order).
 
+@findex SCM_MAGIC_SNARF_INITS
 The revised magic involves defining @code{SCM_MAGIC_SNARF_INITS} and
 looking for entries framed by @verb{|"^^"|} and @verb{|"^:^"|}.
 
+@vindex SCM_MAGIC_SNARFER
 The classic magic involves defining @code{SCM_MAGIC_SNARFER} and
 looking for entries framed by @verb{|"SCM__I"|} and @verb{|"SCM__D"|}.
 
@@ -956,6 +1007,7 @@ for more information.
 
 @subsubsection condensation
 
+@cindex condensation
 @shellcommand{c2x} knows how to condense some kinds of entries, converting
 repeated calls to some init function (with varying args) to one or more
 space-efficient data tables specifying the args and a loop on that init
@@ -993,11 +1045,14 @@ performance gain.
 }
 @end verbatim
 
+@cindex packed req/opt/var count
 In this example, all the procedures have a @dfn{var count} (from the
 triple @code{(REQ OPT VAR)}) of zero, so @shellcommand{c2x} packs each triple
 into a single byte.  Presence of a procedure with non-zero var count
 forces use of @code{unsigned short}, instead.
 
+@findex SCM_KEYWORD
+@findex SCM_SYMBOL
 The current @shellcommand{c2x} can condense these classic@footnote{Support for
 revised snarfing is currently (2011 Q2) work-in-progress.  Stay tuned!}
 constructs: @code{SCM_DEFINE}, @code{SCM_KEYWORD}, @code{SCM_SYMBOL}.
@@ -1008,6 +1063,8 @@ specify @shellcommand{--dumb} on the command line.
 @node       gen-scheme-wrapper
 @subsection gen-scheme-wrapper
 
+@cindex code generation, Scheme
+@cindex Scheme code generation, sofile wrapper
 @cindex gen-scheme-wrapper, program
 
 @subsubsection command
@@ -1074,6 +1131,8 @@ foo.la @result{} (foo)
 
 @subsubsection dlname construction
 
+@cindex sofile
+@cindex dlname
 Normally, the filename specifying the shared-object library is a
 straightforward concatenation (more precisely, using @code{in-vicinity})
 of @var{dir}, from @shellcommand{--instdir}, and @var{stem}.  Optional arg
@@ -1097,6 +1156,8 @@ handle things better in the future.
 
 @subsubsection thunk name ~A interpolation
 
+@cindex name, init thunk
+@cindex init thunk name
 Here are some examples that show the resulting thunk name given various
 module names and the constant @shellcommand{-t bef_~A_aft} command-line option.
 
@@ -1109,6 +1170,7 @@ module names and the constant @shellcommand{-t bef_~A_aft} command-line option.
 
 @subsubsection complete example
 
+@cindex example, @shellcommand{gen-scheme-wrapper}
 Here is a Makefile fragment to create a wrapper for @code{(my mod)},
 with the shared object library to be installed in @code{pkglibdir}.
 The init thunk is named @code{init_my_mod}.
@@ -1158,6 +1220,12 @@ mod.scm: mod.la mod.exports
 @subsection common
 
 @tsin m (guile-baux common)
+
+@findex simple-format
+@cindex @samp{--help} processing
+@cindex @samp{--version} processing
+@cindex command-line args processing
+@cindex processing command-line args
 This module provides common procedures useful in a variety of contexts.
 
 @tsin i fs
@@ -1177,6 +1245,8 @@ This module provides common procedures useful in a variety of contexts.
 @subsection forms-from
 
 @tsin m (guile-baux forms-from)
+
+@findex read
 This module provides procedures to @code{read} forms from various places,
 useful for configuration files and other small, well-defined data sets.
 @xref{scheme-scanner}, for more fanciness.
@@ -1190,6 +1260,9 @@ useful for configuration files and other small, well-defined data sets.
 @subsection alist-from-plist
 
 @tsin m (guile-baux alist-from-plist)
+
+@cindex alist
+@cindex plist
 This module provides the procedure @code{alist<-plist}.
 
 @tsin i alist<-plist
@@ -1199,6 +1272,9 @@ This module provides the procedure @code{alist<-plist}.
 @subsection elide-dot-dotdot
 
 @tsin m (guile-baux elide-dot-dotdot)
+
+@cindex filename components
+@cindex components, filename
 This module provides three procedures that operate on filename
 @dfn{components}, that is, parts between the @samp{/} (slash)
 characters.
@@ -1213,6 +1289,9 @@ characters.
 @node       file-newer-than
 @subsection file-newer-than
 
+@findex stat:mtime
+@cindex file modification time
+@cindex time, file modification
 @tsin i file-newer-than
 
 @c ---------------------------------------------------------------------------
@@ -1220,6 +1299,9 @@ characters.
 @subsection filenamez
 
 @tsin m (guile-baux filenamez)
+
+@cindex filenames, NUL-terminated
+@cindex NUL-terminated filenames
 This module provides two procedures that read NUL- (i.e., @samp{#\nul},
 @samp{\0}) terminated filenames.  Many programs produce such lists.
 
@@ -1230,6 +1312,8 @@ This module provides two procedures that read NUL- (i.e., @samp{#\nul},
 @c ---------------------------------------------------------------------------
 @node       frisker
 @subsection frisker
+
+@cindex modules analysis, interfaces
 
 @tsin i frisker
 
@@ -1249,18 +1333,26 @@ This module provides two procedures that read NUL- (i.e., @samp{#\nul},
 @node       pke
 @subsection pke
 
+@cindex debugging support
 @tsin i pke
 
 @c ---------------------------------------------------------------------------
 @node       read-string
 @subsection read-string
 
+@findex read
 @tsin i read-string
 
 @c ---------------------------------------------------------------------------
 @node       scheme-scanner
 @subsection scheme-scanner
 
+@cindex comment
+@cindex whitespace
+@cindex @samp{#!} comment
+@cindex @samp{#|} comment
+@vindex incomplete-hash-bang-comment
+@vindex incomplete-hash-bar-comment
 This module provides the procedure @code{scheme-scanner}.
 
 @tsin i scheme-scanner
@@ -1269,6 +1361,7 @@ This module provides the procedure @code{scheme-scanner}.
 @node       stemname
 @subsection stemname
 
+@cindex filename, stem
 @tsin i stemname
 
 @c ---------------------------------------------------------------------------
@@ -1276,6 +1369,8 @@ This module provides the procedure @code{scheme-scanner}.
 @subsection ts-base
 
 @tsin m (guile-baux ts-base)
+
+@cindex base support, texinfo snippets
 This module provides procedures and constants used by the documentation
 munging programs.  The ``ts'' is short for @dfn{texinfo snippet}.
 @xref{tsar}, @xref{tsin}.
@@ -1334,6 +1429,8 @@ Return the specified field from archive @var{ar}.
 @node       ts-output
 @subsection ts-output
 
+@cindex output support, texinfo snippets
+
 @tsin i extract-options-deleting!
 
 @tsin i ar<-snippets
@@ -1344,27 +1441,36 @@ Return the specified field from archive @var{ar}.
 @node       write-string
 @subsection write-string
 
+@cindex backslash escape sequences
 @tsin i write-string
 
 @c ---------------------------------------------------------------------------
 @node       temporary-file
 @subsection temporary-file
 
+@cindex file, temporary
+@cindex temporary file
+
 @tsin i unlink-port-filename
 
 @tsin i unique-i/o-file-port
 
+@vindex TMPDIR
 @tsin i temporary-file
 
 @c ---------------------------------------------------------------------------
 @node       a-dash-dash-b
 @subsection a-dash-dash-b
 
+@cindex splitting command-line args on @samp{--}
+@cindex command-line args, splitting on @samp{--}
 @tsin i a-dash-dash-b
 
 @c ---------------------------------------------------------------------------
 @node       bv
 @subsection bv
+
+@cindex bitvectors
 
 @c No ts support for ‘cond-expand’; have to do things manually.
 
@@ -1391,6 +1497,8 @@ or @code{uniform-vector-ref}, otherwise.
 
 @tsin m (guile-baux text-db-table)
 
+@cindex database, simple records
+
 A @dfn{text-db-table} is a file whose first form (as per @code{read})
 looks like:
 
@@ -1407,18 +1515,23 @@ looks like:
 Each @var{name} is a symbol or keyword; @var{type} is one of the symbols:
 
 @table @code
+@vindex sexp
 @item sexp
 Use @code{read}.
 
+@vindex sexp-line
 @item sexp-line
 Use @code{read}, then discard trailing whitespace.
 
+@vindex line
 @item line
 Use @code{read-line}, discarding eol chars (@code{CR}, @code{LF}).
 
+@vindex rest-lines
 @item rest-lines
 Read lines, including eol chars, until next delim.
 
+@vindex rest-lines-trim
 @item rest-lines-trim
 Like @code{rest-lines} but result is @code{string-trim-both}ed.
 @end table
@@ -1439,6 +1552,8 @@ of the file.  The delimiter should NOT be at the end of the file.
 
 @tsin m (guile-baux pascal-pool)
 
+@cindex code generation, C
+@cindex C code generation, symbol table
 @cindex Pascal string
 @cindex string, Pascal
 A @dfn{Pascal string} is a @code{uint8_t} (or compatible) array where
@@ -1512,6 +1627,8 @@ const BYTE keywords[] =
 
 @tsin m (guile-baux minus-i-dirs)
 
+@cindex snooping @samp{-I} command-line args
+@cindex command-line args, snooping @samp{-I}
 Programs that invoke a compiler sometimes need to snoop particular
 headers (e.g., C language @file{.h} files), and not just pass them
 through opaquely.
@@ -1526,6 +1643,9 @@ interspersed with other unrelated args.
 @node    other
 @section other
 
+@cindex Autocconf
+@cindex @file{configure.ac}
+@cindex libguile
 This section describes the non-module (non-Scheme) code available
 via @toolcall{snuggle} (@pxref{Invocation}).  As with
 the rest of Guile-BAUX, the overall intent is to abstract niggling

@@ -48,15 +48,19 @@
 ;; These symbols in @var{flags} modify the general form:
 ;;
 ;; @table @code
+;; @vindex global
 ;; @item global
 ;; Omit @samp{static}.
 ;;
+;; @vindex zero
 ;; @item zero
 ;; Include a nul byte after each Pascal string.
 ;;
+;; @vindex numeric
 ;; @item numeric
 ;; Use integers only, never C char literals.
 ;;
+;; @vindex essential
 ;; @item essential
 ;; Omit @var{count}.
 ;; @end table

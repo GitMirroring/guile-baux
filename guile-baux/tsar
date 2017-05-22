@@ -207,15 +207,18 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
 
 ;; {categories}
 ;;
+;; @cindex categories, texinfo snippets
 ;; With the exception of @code{expression}, categories are all
 ;; definitions of some type or other.
 ;;
 ;; @table @code
+;; @vindex syntax
 ;; @item syntax
 ;; A macro definition, recognized by @code{defmacro},
 ;; @code{defmacro-public}, @code{defmacro*}, @code{defmacro*-public},
 ;; or @code{define-syntax}.
 ;;
+;; @vindex procedure
 ;; @item procedure
 ;; A procedure definition, recognized by either:@*
 ;; @code{(define (@var{name} @dots{}) @dots{})} or
@@ -227,16 +230,21 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
 ;; @code{define-public}, @code{define*} or @code{define*-public}.
 ;; In the place of @code{lambda}, there may be instead @code{lambda*}.
 ;;
+;; @vindex type
 ;; @item type
 ;; A @code{define-record-type} form.
 ;;
+;; @vindex define-module
 ;; @item define-module
 ;; A @code{define-module} form.
 ;;
+;; @vindex define
+;; @vindex define-public
 ;; @item define
 ;; @itemx define-public
 ;; A definition that doesn't fit elsewhere.
 ;;
+;; @vindex expression
 ;; @item expression
 ;; A non-definition form or literal.
 ;; @end table
@@ -244,18 +252,22 @@ exec ${GUILE-guile} -e '(guile-baux tsar)' -s $0 "$@" # -*- scheme -*-
 ;; Return details of @var{form} as an alist, with symbolic keys:
 ;;
 ;; @table @code
+;; @vindex category
 ;; @item category
 ;; The category, a symbol.
 ;;
+;; @vindex name
 ;; @item name
 ;; The value is a symbol for definitions, and @code{#f}
 ;; for non-definitions (i.e., expressions).
 ;;
+;; @vindex args
 ;; @item args
 ;; The @dfn{arglist} if @var{form} is a @code{procedure}
 ;; or @code{syntax}, as either a single symbol or a
 ;; (possibly improper) list of symbols and keywords.
 ;;
+;; @vindex std-int-doc
 ;; @item std-int-doc
 ;; A string, the @dfn{standard internal docstring}, typically
 ;; found as a procedure's first element, immediately following

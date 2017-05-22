@@ -175,6 +175,7 @@
 ;; @var{options} is an alist.  Recognized keys are:
 ;;
 ;; @table @code
+;; @vindex default-module
 ;; @item default-module
 ;; The module to use as default module instead of @code{(guile-user)}.
 ;; @end table

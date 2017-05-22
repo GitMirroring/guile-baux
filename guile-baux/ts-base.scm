@@ -53,6 +53,7 @@
 
 ;; {texinfo snippet}
 ;;
+;; @cindex texinfo snippet record type
 ;; The @dfn{texinfo snippet} record type---@samp{ts} for short---has
 ;; fields oriented towards procedure (and ilk, which ``take arguments'')
 ;; definitions, but capable of handling also variable (and ilk, which
@@ -111,6 +112,7 @@
 
 ;; {archive}
 ;;
+;; @cindex archive record type
 ;; The @dfn{archive} record type (@samp{ar} for short) holds texinfo snippets
 ;; and their metadata.  Its contents are saved on disk.
 ;;
