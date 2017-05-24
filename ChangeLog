@@ -1,3 +1,20 @@
+2017-05-24  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[ts] Fix bug in internal i/o routine.
+
+	Long-standing, since introduction in
+	2011-04-22, "New support module: ts-output".
+	In the case where the first read did not fill the buffer,
+	the write offset was not updated, such that subsequent
+	reads clobbered the leading contents of the buffer.
+
+	This problem was discovered and fixed in the
+	"conceptual upstream" -- Unofficial Guile 1.4.x.
+
+	* guile-baux/ts-output.scm (reality r-s!/p/n-f):
+	Re-adapt from ‘(ice-9 rw) read-string!/partial/never-fewer’
+	in upcoming Unofficial Guile 1.4.1.129 release.
+
 2017-05-22  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[doc] Add 171 index entries.

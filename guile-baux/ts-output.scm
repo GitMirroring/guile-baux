@@ -105,14 +105,11 @@
   ;; Adapted from Guile 1.4.x ‘read-string!/partial/never-fewer’,
   ;; with ‘rd-offset’ required non-#f and ‘wr-offset’ hardcoded to 0.
   (define (r-s!/p/n-f buf port rd-offset len)
-    (define (smore-please start)
-      (read-string!/partial buf port start len))
     (seek port rd-offset SEEK_SET)
-    (let loop ((this-time (smore-please 0))
-               (so-far 0))
-      (and (< (+ so-far this-time) len)
-           (loop (smore-please so-far)
-                 (+ so-far this-time)))))
+    (let loop ((tot 0))
+      (and (< tot len)
+           (loop (+ tot (read-string!/partial
+                         buf port tot len))))))
 
   ;; Adapted from Guile 1.4.x ‘write-string/partial/never-fewer’,
   ;; with all args required, ‘start’ hardcoded to 0 and unspecified rv.
