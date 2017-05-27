@@ -1,3 +1,15 @@
+2017-05-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[doc int] Add "additional tokens to @vindex" support to mko.
+
+	* doc/mko: Import ‘(ice-9 regex) match:suffix’.
+	(tok:): New object property.
+	(scan-source tok!): New proc.
+	(scan-source): Don't discard the empty line before BODY
+	unconditionally; instead, call ‘tok!’ to do that, maybe.
+	(process/texg display-record): Output
+	‘tok:’ elements as @vindex, one per line.
+
 2017-05-24  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[ts] Fix bug in internal i/o routine.

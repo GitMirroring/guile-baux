@@ -26,7 +26,8 @@ exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
 
 (use-modules
  ((ice-9 rdelim) #:select (read-line))
- ((ice-9 regex) #:select (match:end))
+ ((ice-9 regex) #:select (match:end
+                          match:suffix))
  ((srfi srfi-1) #:select (find-tail
                           find
                           car+cdr))
@@ -65,11 +66,14 @@ exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
   (lambda ()
     (apply read-line args)))
 
+(define tok: (make-object-property))
+
 (define (scan-source port)              ; => (RECORD ...)
 
   ;; Source (text) has the form:
   ;;
   ;;   ##: NAME[ARGLIST]
+  ;;   ##  [TOK ...]
   ;;   ##
   ;;   ## BODY
   ;;   ## [...]
@@ -82,6 +86,8 @@ exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
   ;;
   ;; i.e., paren, one or more comma-separated symbols, paren.
   ;; Note that there is no provision for "optional arg" syntax.
+  ;; The line w/ TOK ... is optional.  Each TOK is an identifier.
+  ;; There must be a single "blank" line prior to the BODY lines.
   ;; BODY is one or more text lines (each ending w/ ‘#\newline’).
   ;;
   ;; RECORD is a Scheme pair.  The car has the form:
@@ -101,6 +107,16 @@ exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
       ;; decruft
       (lambda (s)
         (delete "" (string-tokenize s cs)))))
+
+  (define (tok! object)
+    (let ((ls (string-tokenize (match:suffix
+                                (regexp-exec inside
+                                             (another-line))))))
+      (and (pair? ls)
+           ;; discard empty line
+           (another-line))
+      (set! (tok: object) ls)
+      (list object)))
 
   (let loop ((recs (list))
              (cur #f))
@@ -132,9 +148,7 @@ exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
        ((regexp-exec trigger line)
         => (lambda (m)
              (let ((ls (decruft (substring line (match:end m)))))
-               ;; discard empty line
-               (another-line)
-               (loop recs (list (cons (symbol<- (car ls))
+               (loop recs (tok! (cons (symbol<- (car ls))
                                       (cdr ls)))))))
        ;; keep looking
        (else
@@ -149,6 +163,9 @@ exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
             recs)))
 
   (define (display-record rec)
+    (for-each (lambda (var)
+                (fso "@vindex ~A~%" var))
+              (tok: (car rec)))
     (let-values (((head body) (car+cdr rec)))
       ;; NB: .m4-specific rendering
       (fso "@deffn {m4 Macro} ~A~A~%~A@end deffn~%"
