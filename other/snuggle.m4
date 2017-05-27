@@ -1,5 +1,5 @@
 ## snuggle.m4 --- like guile.m4, but more portable
-## serial 16
+## serial 17
 ##
 ## Copyright (C) 2011, 2012, 2013, 2014, 2015, 2017 Thien-Thi Nguyen
 ##
@@ -17,6 +17,7 @@
 ## along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 ##: SNUGGLE_SET_SOFIXFLAGS
+##  SOFIXFLAGS
 ##
 ## Set shell var @code{SOFIXFLAGS} and mark it for
 ## substitution, as by @code{AC_SUBST}.
@@ -32,6 +33,7 @@ AC_SUBST([SOFIXFLAGS])
 ])
 
 ##: SNUGGLE_PROGS
+##  GUILE GUILE_CONFIG GUILE_TOOLS
 ##
 ## Set paths to Guile interpreter, config and tool programs.
 ## Look for programs @shellcommand{guile}, @shellcommand{guile-config}
@@ -64,6 +66,7 @@ AC_SUBST([GUILE_TOOLS])
 ])
 
 ##: SNUGGLE_FLAGS
+##  GUILE_CFLAGS GUILE_LDFLAGS
 ##
 ## Set flags for compiling and linking with Guile.
 ## This macro runs the program @shellcommand{guile-config}
@@ -98,6 +101,7 @@ AC_SUBST([GUILE_LDFLAGS])
 ])
 
 ##: SNUGGLE_GUILE_LIBSITE_DIR(cache-var-prefix)
+##  GUILE_LIBSITE
 ##
 ## Use Guile-BAUX program @shellcommand{re-prefixed-site-dirs}
 ## to set shell-variable @code{@var{cache-var-prefix}_cv_minstroot},
@@ -260,6 +264,7 @@ AC_DEFUN([SNUGGLE_GUILE_USER_PROVIDES],
 [SNUGGLE_MODULE_CHECK([$1],[guile-user],[$2],[provides ‘$2’])])
 
 ##: SNUGGLE_CHECK_CLASSIC_HEADERS
+##  HAVE_GUILE_GH_H HAVE_GUILE_MODSUP_H
 ##
 ## Check for @file{guile/gh.h} and @file{guile/modsup.h} via
 ## @code{AC_CHECK_HEADERS}, thus @code{#define}ing the
@@ -300,6 +305,7 @@ AC_ARG_ENABLE([maint-mode],
 ])
 
 ##: SNUGGLE_MAINT_MODE
+##  MAINT_MODE
 ##
 ## Add support for @file{configure} script option
 ## @code{--enable-maint-mode}, and provide the Automake

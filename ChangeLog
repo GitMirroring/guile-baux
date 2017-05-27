@@ -1,5 +1,18 @@
 2017-05-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[other m4] Index AC_SUBST'ed or AC_DEFINE'd vars.
+
+	* other/snuggle.m4: Bump serial to "17".
+	(SNUGGLE_SET_SOFIXFLAGS): Add tok ‘SOFIXFLAGS’.
+	(SNUGGLE_PROGS): Add toks ‘GUILE’, ‘GUILE_CONFIG’, ‘GUILE_TOOLS’.
+	(SNUGGLE_FLAGS): Add toks ‘GUILE_CFLAGS’, ‘GUILE_LDFLAGS’.
+	(SNUGGLE_GUILE_LIBSITE_DIR): Add tok ‘GUILE_LIBSITE’.
+	(SNUGGLE_CHECK_CLASSIC_HEADERS): Add toks ‘HAVE_GUILE_GH_H’,
+	‘HAVE_GUILE_MODSUP_H’.
+	(SNUGGLE_MAINT_MODE_BASE): Add tok ‘MAINT_MODE’.
+
+2017-05-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[doc int] Add "additional tokens to @vindex" support to mko.
 
 	* doc/mko: Import ‘(ice-9 regex) match:suffix’.
