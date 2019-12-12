@@ -1,3 +1,14 @@
+2019-12-12  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[int] Add abstraction: read/classic
+
+	* guile-baux/c-tsar (read-docs-proc read-C-comment read/classic):
+	New proc.
+	(read-docs-proc read-C-comment): Use ‘read/classic’;
+	no longer take args ‘x’ and ‘match’; instead, take ‘lno’
+	and pass it to ‘read/classic’.
+	(read-docs-proc): Update call to ‘read-C-comment’.
+
 2017-05-27  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[other m4] Index AC_SUBST'ed or AC_DEFINE'd vars.

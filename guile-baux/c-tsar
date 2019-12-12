@@ -243,23 +243,31 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
                   (loop (cons line acc)))))
           (close-port p)))
 
-      ;; read-C-comment
-      (lambda (x match)
-        (or v (init!))
-        (let* ((end (string->number (x 'lno)))
-               (ls (let loop ()
-                     (let ((s (line end)))
-                       (cond ((string-contains s "*/")
-                              => (lambda (pos)
-                                   (list (string-trim-right
-                                          (subs s 0 pos)))))
-                             (else (set! end (1- end))
-                                   (loop)))))))
-          (let loop ((beg (1- end)) (ls ls))
+      (define (read/classic end)
+        ;; adjust end, start accumulation
+        (let ((ls (let loop ()
+                    (let ((s (line end)))
+                      (set! end (1- end))
+                      (cond ((string-contains s "*/")
+                             => (lambda (pos)
+                                  (list (string-trim-right
+                                         (subs s 0 pos)))))
+                            (else
+                             (loop)))))))
+          ;; continue accumulation until beginning
+          (let loop ((ls ls)
+                     (beg end))
             (let ((s (line beg)))
               (if (regexp-exec lead-rx s)
                   ls                    ; retval
-                  (loop (1- beg) (cons s ls)))))))))
+                  (loop (cons s ls)
+                        (1- beg)))))))
+
+      ;; read-C-comment
+      (lambda (lno)
+        (or v (init!))
+        (read/classic
+         lno))))
 
   (lambda (x)                           ; retval
 
@@ -285,7 +293,7 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
                               (else
                                (weirdness "bad string")))))
                      ((equal? start (string-contains orig "doc:" start))
-                      (read-C-comment x match))
+                      (read-C-comment (string->number (x 'lno))))
                      (else
                       (weirdness "cannot decipher format")))))
       (if (null? rv)
