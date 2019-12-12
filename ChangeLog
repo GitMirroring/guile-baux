@@ -1,5 +1,17 @@
 2019-12-12  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	c-tsar: Fix bug: For ‘revised’ style, read from given line number forward.
+
+	This omission has been w/ us since 2011-04-26, i.e., inception.  :-/
+
+	* guile-baux/c-tsar (read-docs-proc): Take arg style.
+	(read-docs-proc read-C-comment read/revised): New proc.
+	(read-docs-proc read-C-comment): For ‘revised’ style,
+	use read/revised.
+	(run extract): Update call to ‘read-docs-proc’.
+
+2019-12-12  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[int] Add abstraction: read/classic
 
 	* guile-baux/c-tsar (read-docs-proc read-C-comment read/classic):

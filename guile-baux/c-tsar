@@ -224,7 +224,7 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
               (else
                (string->symbol (string<-list acc proc-name start))))))))
 
-(define (read-docs-proc source-filename)
+(define (read-docs-proc source-filename style)
 
   (define read-C-comment
     (let ((lead-rx #f) (v #f))
@@ -263,10 +263,33 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
                   (loop (cons s ls)
                         (1- beg)))))))
 
+      (define (read/revised beg)
+        ;; adjust beginning
+        (let loop ()
+          (let ((s (line beg)))
+            (set! beg (1+ beg))
+            (or (regexp-exec lead-rx s)
+                (loop))))
+        ;; accumulate through end
+        (let loop ((ls (list))
+                   (end beg))
+          (let ((s (line end)))
+            (cond ((string-contains s "*/")
+                   => (lambda (pos)
+                        ;; retval
+                        (reverse! (cons (string-trim-right
+                                         (subs s 0 pos))
+                                        ls))))
+                  (else
+                   (loop (cons s ls)
+                         (1+ end)))))))
+
       ;; read-C-comment
       (lambda (lno)
         (or v (init!))
-        (read/classic
+        ((case style
+           ((revised) read/revised)
+           ((classic) read/classic))
          lno))))
 
   (lambda (x)                           ; retval
@@ -561,7 +584,7 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
               (bail "C pre-processor had problems")))))
 
     (define (extract inp filename)
-      (scan default style lang inp (read-docs-proc filename)))
+      (scan default style lang inp (read-docs-proc filename style)))
 
     (hso "style: ~A~%" style)
     (let-values (((d f m i) (if prev-stat
