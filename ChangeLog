@@ -1,5 +1,16 @@
 2019-12-12  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	Fix bug: Add proper UTF-8 support for ts archive reading.
+
+	Omission from 2010-08-15, aka inception.
+
+	* guile-baux/ts-base.scm <top-level> [guile-2]:
+	Use modules ‘(rnrs bytevectors)’ and ‘(rnrs io ports)’.
+	(read-blurb/binary, read-blurb): New procs.
+	(read-ar-file): Use ‘read-blurb’.
+
+2019-12-12  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	c-tsar: Fix bug: For ‘revised’ style, read from given line number forward.
 
 	This omission has been w/ us since 2011-04-26, i.e., inception.  :-/

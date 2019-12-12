@@ -37,6 +37,12 @@
   #:use-module ((ice-9 regex) #:select (match:substring))
   #:use-module ((ice-9 rw) #:select (read-string!/partial)))
 
+(cond-expand
+ (guile-2                               ; sigh (FIXME: integrate)
+  (use-modules
+   (rnrs bytevectors)                   ; make-bytevector utf8->string
+   (rnrs io ports))))                   ; get-bytevector-n!
+
 ;; Split @var{filename} into its directory and non-directory portions.
 ;; Return a pair @code{(@var{dir} . @var{non-dir})}, where @var{dir}
 ;; always ends with @samp{/} (slash).
@@ -199,6 +205,33 @@
         ((get-coding port))
         (else "could not find coding")))
 
+(define (read-blurb/binary port byte-count)
+  (let ((s (make-string byte-count)))
+    (let loop ((wpos 0))
+      (and (< wpos byte-count)
+           (and=> (read-string!/partial s port wpos)
+                  (lambda (more)
+                    (loop (+ more wpos))))))
+    s))
+
+(define (read-blurb port byte-count)
+  (cond-expand
+
+   (guile-2
+    (if (equal? "UTF-8" (port-encoding port))
+        (let ((bv (make-bytevector byte-count)))
+          (let loop ((wpos 0))
+            (let ((need (- byte-count wpos)))
+              (or (zero? need)
+                  (let ((ok (get-bytevector-n! port bv wpos need)))
+                    (or (eof-object? ok)
+                        (loop (+ ok wpos)))))))
+          (utf8->string bv))
+        (read-blurb/binary port byte-count)))
+
+   (else
+    (read-blurb/binary port byte-count))))
+
 ;; Read @var{filename} as a texinfo snippet archive.
 ;; The file must declare its encoding to be @var{expected-coding}.
 ;; On encoding mismatch or other error, call @var{bummer} with
@@ -282,12 +315,7 @@
                (neck (read/nl))
                (blurb-len (car neck))
                ;; TODO: Save promise if not ‘for-merge?’.
-               (blurb (make-string blurb-len)))
-          (let loop ((wpos 0))
-            (and (< wpos blurb-len)
-                 (and=> (read-string!/partial blurb p wpos)
-                        (lambda (more)
-                          (loop (+ wpos more))))))
+               (blurb (read-blurb p blurb-len)))
           ;; Check ‘FINISH’.
           (or (and (eq? FINISH-LEN (read-string!/partial synch p))
                    (string=? FINISH synch))
