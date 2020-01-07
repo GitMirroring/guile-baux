@@ -724,6 +724,9 @@ Options (defaults in square braces):
 @item
 @tab    @verb{|-v, --verbose|}
 @tab    Display information to stderr.
+@item
+@tab    @verb{|-F, --forward-scan|}
+@tab    Scan from locus forward [scan backward].
 @end multitable
 
 @vindex CPP
@@ -765,6 +768,22 @@ future); please see the source and the header @file{libguile/snarf.h}
 for more information.
 In any case, only if this phase completes successfully for all
 (relevant) files does @shellcommand{c-tsar} update the archive.
+
+Normally, the @code{SCM_DEFINE} macro expands to include @dfn{locus}
+information, i.e., filename and line number, that corresponds to the
+@strong{end} of a docstring, requiring a @strong{backward} scan to
+accumulate all the lines that go into it.  It is possible, however, to
+play preprocessor games such as:
+
+@example
+#define PRIMITIVE_PROCEDURE  SCM_DEFINE
+@end example
+
+@noindent
+that expands to include locus information corresponding to the
+@strong{start} of a docstring, requiring a @strong{forward} scan to
+properly accumulate.  If you are in this situation, use option
+@code{--forward-scan} so that @shellcommand{c-tsar} can DTRT.
 
 @subsubsection anatomy of a docstring
 

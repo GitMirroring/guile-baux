@@ -1,3 +1,23 @@
+2020-01-07  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	c-tsar: Revise bugfix; add option ‘--forward-scan’.
+
+	The duration of the bug was as before -- since inception --
+	but the fix has changed.  Rather than automatically associate
+	direction w/ style, we push that responsibility to the user, who
+	has a choice of what CPP shenanigans are in play in the first place.
+
+	* guile-baux/c-tsar (read-docs-proc): Don't take 2nd arg
+	‘style’; instead, take ‘fw?’ and select between read/*
+	procs based on direction.
+	(read-docs-proc read/backward): Rename from ‘read/classic’.
+	(read-docs-proc read/forward): Rename from ‘read/revised’.
+	(run): Take arg ‘fw?’; pass it to ‘read-docs-proc’.
+	(main/qop): Pass setting of ‘forward-scan’ to ‘run’.
+	(main): Add option ‘forward-scan’.
+	* doc/ref.texh (c-tsar): Add ‘--forward-scan’ to table;
+	add paragraph explaining its motivation and use.
+
 2019-12-12  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Fix bug: Add proper UTF-8 support for ts archive reading.

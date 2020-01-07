@@ -39,6 +39,7 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
 ;;  -l, --language NAME  -- Prefix category with NAME.
 ;;  -m, --default MOD    -- Use MOD for non-moduled items [(guile-user)].
 ;;  -v, --verbose        -- Display information to stderr.
+;;  -F, --forward-scan   -- Scan from locus forward [scan backward].
 ;;
 ;; Commands `update' and `rescan' require `--file ARCHIVE'.
 ;; The default C preprocessor is taken as either the value of
@@ -224,7 +225,7 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
               (else
                (string->symbol (string<-list acc proc-name start))))))))
 
-(define (read-docs-proc source-filename style)
+(define (read-docs-proc source-filename fw?)
 
   (define read-C-comment
     (let ((lead-rx #f) (v #f))
@@ -243,7 +244,7 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
                   (loop (cons line acc)))))
           (close-port p)))
 
-      (define (read/classic end)
+      (define (read/backward end)
         ;; adjust end, start accumulation
         (let ((ls (let loop ()
                     (let ((s (line end)))
@@ -263,7 +264,7 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
                   (loop (cons s ls)
                         (1- beg)))))))
 
-      (define (read/revised beg)
+      (define (read/forward beg)
         ;; adjust beginning
         (let loop ()
           (let ((s (line beg)))
@@ -287,9 +288,9 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
       ;; read-C-comment
       (lambda (lno)
         (or v (init!))
-        ((case style
-           ((revised) read/revised)
-           ((classic) read/classic))
+        ((if fw?
+             read/forward
+             read/backward)
          lno))))
 
   (lambda (x)                           ; retval
@@ -555,7 +556,7 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
 (define (pretty-localtime stat-object)
   (strftime "%Y-%m-%d %T" (localtime (stat:mtime stat-object))))
 
-(define (run cmd verbose on-disk default lang input coding cpp cpp-options)
+(define (run cmd verbose on-disk default lang input fw? coding cpp cpp-options)
   (let ((style (or (determine-style cpp cpp-options)
                    (bail "could not determine style")))
         (prev-stat (and (memq cmd '(update rescan))
@@ -584,7 +585,7 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
               (bail "C pre-processor had problems")))))
 
     (define (extract inp filename)
-      (scan default style lang inp (read-docs-proc filename style)))
+      (scan default style lang inp (read-docs-proc filename fw?)))
 
     (hso "style: ~A~%" style)
     (let-values (((d f m i) (if prev-stat
@@ -685,6 +686,8 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
            (or rescan?
                (warn "no files specified")))
        ls)
+     ;; fw?
+     (qop 'forward-scan)
      ;; coding
      (or (qop 'coding string->symbol)
          'binary)
@@ -709,6 +712,7 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
                   (default  (value #t) (single-char #\m))
                   (file     (value #t) (single-char #\f))
                   (language (value #t) (single-char #\l))
+                  (forward-scan        (single-char #\F))
                   (verbose             (single-char #\v))))
      cpp-options)))
 
