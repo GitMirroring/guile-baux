@@ -23,7 +23,7 @@ This manual corresponds to Guile-BAUX @t{@value{VERSION}}.@*
 @file{ChangeLog} last modified @value{UPDATED}.@*
 Repository origin: @url{@value{ORIGIN}} @value{OBLURB}
 
-Copyright @copyright{} 2010--2017 Thien-Thi Nguyen
+Copyright @copyright{} 2010--2020 Thien-Thi Nguyen
 
 @quotation
 Permission is granted to copy, distribute and/or modify this document
