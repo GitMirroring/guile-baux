@@ -44,6 +44,8 @@ Note that a program that exports items functions as a support module, as well.
 * c-tsar::                      Like @shellcommand{tsar}, for C source code.
 * c2x::                         Extract/condense init code from C.
 * gen-scheme-wrapper::          Create two Scheme forms to wrap foo.so.
+* sofix::                       Help for @shellcommand{libtool install}.
+* uninstall-sofixed::           Help for @shellcommand{libtool uninstall}.
 @end menu
 
 @c ---------------------------------------------------------------------------
@@ -1206,6 +1208,104 @@ mod.scm: mod.la mod.exports
           -o $@@ $< -g my -t init_~A \
           -i '$(pkglibdir)'
 @end example
+
+@c ---------------------------------------------------------------------------
+@node       sofix
+@subsection sofix
+
+@cindex @file{.la} cleanup, installation
+@cindex help, libtool install
+@cindex sofix, program
+
+@subsubsection command
+
+Usage: @verb{!sofix flags dir la-file...!}
+
+@noindent
+Change directory to @var{dir} and do various things based on @var{la-file}
+vars and @var{flags}, a comma-separated list of symbols:
+
+@table @samp
+@item no-symlinks
+from the files in @code{library_names=@var{list}}, delete
+those that are symlinks, and update @var{la-file}
+vars @code{dlname} and @code{library_names} as well
+
+@item no-la
+delete @var{la-file}
+
+@item ln-s-lib
+symlink (or copy if @code{no-la}) @var{la-file} to lib@var{la-file}
+[default: remove any such symlinks found]
+@end table
+
+To specify no flags, use @code{none}.  Note, however, that @code{none}
+does not prevent any @var{la-file} files from being deleted anyway.
+Lastly, @samp{chmod -x} the remaining regular (non-symlink) files.
+
+@subsubsection integration w/ Libtool, Automake
+
+Use the @code{install-data-hook} target, like so:
+
+@example
+gx = $(top_srcdir)/build-aux/guile-baux/gbaux-do
+SOFIXFLAGS = no-la,no-symlinks
+soargs = '$(DESTDIR)$(pkglibdir)' $(pkglib_LTLIBRARIES)
+
+install-data-hook:
+	$(gx) sofix $(SOFIXFLAGS) $(soargs)
+@end example
+
+@noindent
+@code{SOFIXFLAGS} is typical for a GNU/Linux system, where the shared
+object file will be explicitly loaded by either Scheme code (e.g., via
+@code{load-extension}) or, in the case of 1.4-era Guile, directly.
+The @code{soargs} are useful also in the symmetric uninstallation flow
+(@pxref{uninstall-sofixed}).
+
+@c ---------------------------------------------------------------------------
+@node       uninstall-sofixed
+@subsection uninstall-sofixed
+
+@cindex @file{.la} cleanup, uninstallation
+@cindex help, libtool uninstall
+@cindex uninstall-sofixed, program
+
+@subsubsection command
+
+Usage: @verb{!uninstall-sofixed dir la-file...!}
+
+@strong{NOTE}: This program does, more or less, the equivalent of
+@shellcommand{libtool --mode=uninstall @var{la-file}}.
+It is only necessary if @shellcommand{libtool --mode=install}
+was followed by a call to Guile-BAUX program @shellcommand{sofix}
+(@pxref{sofix}).
+This is because libtool (more precisely, GNU Libtool 1.5.26)
+mines the filenames out of the installed .la file, which
+sofix may or may not have deleted previously.
+
+This also deletes the installed .la file.
+
+Yes, this is ugly, but so is sofix.
+Such a vicious circle.
+
+The arguments @var{dir} and @var{la-file} are the same as for sofix.
+
+@subsubsection integration w/ Libtool, Automake
+
+Use the @code{uninstall-hook} target, like so:
+
+@example
+gx = $(top_srcdir)/build-aux/guile-baux/gbaux-do
+soargs = '$(DESTDIR)$(pkglibdir)' $(pkglib_LTLIBRARIES)
+
+uninstall-hook:
+        $(gx) uninstall-sofixed $(soargs)
+@end example
+
+@noindent
+The @code{soargs} are useful also in the symmetric installation flow
+(@pxref{sofix}).
 
 @c ---------------------------------------------------------------------------
 @node    Support modules
