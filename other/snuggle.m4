@@ -1,7 +1,7 @@
 ## snuggle.m4 --- like guile.m4, but more portable
-## serial 17
+## serial 18
 ##
-## Copyright (C) 2011, 2012, 2013, 2014, 2015, 2017 Thien-Thi Nguyen
+## Copyright (C) 2011-2015, 2017, 2020 Thien-Thi Nguyen
 ##
 ## This program is free software; you can redistribute it and/or
 ## modify it under the terms of the GNU General Public License as
@@ -16,18 +16,31 @@
 ## You should have received a copy of the GNU General Public License
 ## along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-##: SNUGGLE_SET_SOFIXFLAGS
+##: SNUGGLE_SET_SOFIXFLAGS([default-value])
 ##  SOFIXFLAGS
 ##
 ## Set shell var @code{SOFIXFLAGS} and mark it for
 ## substitution, as by @code{AC_SUBST}.
+## Its value is based on the @code{host_os} shell variable:
+##
+## @table @code
+## @item linux-gnu
+## no-la,no-symlinks
+## @end table
+##
+## If no matching @code{host_os} is found, use @code{default-value}.  For
+## example, a conservative @code{default-value} would be @code{ln-s-lib},
+## while a more optimistic one would be @code{no-la,no-symlinks}.  If
+## @code{default-value} is not specified, it defaults to @code{ln-s-lib}.
+##
+## @xref{sofix}, and @xref{uninstall-sofixed}, for more info.
 ##
 AC_DEFUN([SNUGGLE_SET_SOFIXFLAGS],[
 AC_REQUIRE([AC_CANONICAL_HOST])
 AC_CACHE_CHECK([sofix flags],[host_cv_sofixflags],
 [AS_CASE([$host_os],
   [linux-gnu],[host_cv_sofixflags=no-la,no-symlinks],
-  [host_cv_sofixflags=ln-s-lib])])
+  [host_cv_sofixflags=m4_default_nblank_quoted([$1],[ln-s-lib])])])
 SOFIXFLAGS="$host_cv_sofixflags"
 AC_SUBST([SOFIXFLAGS])
 ])

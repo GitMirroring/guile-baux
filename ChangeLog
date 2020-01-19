@@ -1,3 +1,13 @@
+2020-01-19  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[other m4] Allow optional defualt value for ‘SOFIXFLAGS’.
+
+	* other/snuggle.m4: Bump serial to "18".
+	(SNUGGLE_SET_SOFIXFLAGS): Add default value handling,
+	itself defaulting to the original value ‘ln-s-lib’ if
+	unspecified; add @xref in pre-form doc comment to
+	sofix, uninstall-sofixed.
+
 2020-01-18  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	New program modules: sofix, uninstall-sofixed
