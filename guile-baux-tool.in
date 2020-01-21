@@ -266,7 +266,7 @@ exec $guile -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
             (filter-map (lambda (filename)
                           (let ((p (placed filename))
                                 (r (in-repo filename)))
-                            (and (< (stat:mtime (stat p))
+                            (and (< (stat:mtime (lstat p))
                                     (stat:mtime (stat r)))
                                  (list install r p))))
                         (lset-intersection string=? bef aft))

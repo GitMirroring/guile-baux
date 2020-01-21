@@ -1,5 +1,16 @@
 2020-01-21  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[tool] Arrange for import to override symlinks.
+
+	Sometimes, for debugging, a program is symlinked from the
+	client project location directly to Guile-BAUX source.
+	Once debugging is over, re-running ‘guile-baux-tool import’
+	should remove the symlink.
+
+	* guile-baux-tool.in (actions): For ‘placed’, use ‘lstat’.
+
+2020-01-21  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	c-tsar: Handle escaped open-paren in column 0.
 
 	* guile-baux/c-tsar: Import SRFI 13 ‘string-prefix?’.
