@@ -1,5 +1,14 @@
 2020-01-21  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[tool] Handle deleted placed files.
+
+	Previously, the stat call would error out, ungracefully.
+
+	* guile-baux-tool.in (actions): If the stat for ‘placed’
+	should fail for any reason, take its mtime to be 0 (zero).
+
+2020-01-21  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[tool] Arrange for import to override symlinks.
 
 	Sometimes, for debugging, a program is symlinked from the
