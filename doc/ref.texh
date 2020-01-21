@@ -804,7 +804,7 @@ SCM_DEFINE
  (SCM bar, SCM baz),
  "Doc string, first line.\n"
  "Line 2; end of paragraph.\n\n"
- "More \"information\" here!")
+ "(More \"information\" here!)")
 @end group
 @end example
 
@@ -825,7 +825,7 @@ written in C).  Here is the above example, reformulated using the
 Doc string, first line.
 Line 2; end of paragraph.
 
-More "information" here!  */)
+\(More "information" here!)  */)
 @end group
 @end example
 
@@ -845,6 +845,13 @@ Note that simply @samp{"/*"} does NOT match.  This restriction may be
 lifted in the future.  Another drawback of the Emacs form is that you
 cannot include @samp{"*/"} in the docstring.  (If you need to do that,
 use the series of C strings form.)
+Lastly, note that the open paren on the fourth line is escaped by a
+backslash.
+This prevents confusion w/ those open parens in column 0 that are part
+of the @code{SCM_DEFINE} macro call.
+@shellcommand{c-tsar} removes any backslashes it finds preceding
+an open parenthesis at the beginning of the line during the scan,
+so they do not appear in the final output.
 
 @subsubsection schemey arg names
 

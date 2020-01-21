@@ -1,3 +1,14 @@
+2020-01-21  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	c-tsar: Handle escaped open-paren in column 0.
+
+	* guile-baux/c-tsar: Import SRFI 13 ‘string-prefix?’.
+	(read-docs-proc read-C-comment init!): If the line begins
+	with backslash-open-paren, save from open-paren on,
+	discarding backslash; otherwise, save line as-is.
+	* doc/ref.texh (c-tsar): Add parens to examples;
+	describe c-tsar handling of escaped column-0 open-paren.
+
 2020-01-19  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[other m4] Allow optional defualt value for ‘SOFIXFLAGS’.

@@ -88,6 +88,7 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
                             string-concatenate
                             string-concatenate-reverse
                             string-contains
+                            string-prefix?
                             string-tokenize))
   #:use-module
   ((srfi srfi-14) #:select (char-set-complement
@@ -241,7 +242,10 @@ exec ${GUILE-guile} -e '(guile-baux c-tsar)' -s $0 "$@" # -*- scheme -*-
             (let ((line (read-line p 'concat)))
               (if (eof-object? line)
                   (set! v (list->vector (cons 0 (reverse! acc))))
-                  (loop (cons line acc)))))
+                  (loop (cons (if (string-prefix? "\\(" line)
+                                  (substring line 1)
+                                  line)
+                              acc)))))
           (close-port p)))
 
       (define (read/backward end)
