@@ -22,3 +22,9 @@ or
 By side effect, this saves the value in the guile-baux-tool script as the
 fallback when its invocation (in turn) detects no ‘GUILE’ env var set.  To
 change it in the future, delete the script and re-run the "make" command.
+
+
+Copyright (C) 2010, 2017, 2020 Thien-Thi Nguyen
+
+Copying and distribution of this file, with or without modification,
+are permitted provided the copyright notice and this notice are preserved.
