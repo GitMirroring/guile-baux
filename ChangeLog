@@ -1,3 +1,9 @@
+2020-01-24  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[build] Create tar.lz for "make dist".
+
+	* GNUmakefile (dist): Create tar.lz, not tar.bz2.
+
 2020-01-21  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[tool] Handle deleted placed files.

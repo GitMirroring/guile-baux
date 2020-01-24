@@ -88,7 +88,7 @@ dist: guile-baux-tool docs
 	dd=guile-baux-$$(./$< --version | sed 's/.* //;1q') ;	\
 	rm -rf $$dd ; mkdir $$dd ;				\
 	cp -p --parents $(extradist) $$(git ls-files) $$dd ;	\
-	tar cjf $$dd.tar.bz2 $$dd ;				\
-	rm -rf $$dd ; tar tjf $$dd.tar.bz2
+	tar cf $$dd.tar.lz --auto $$dd ;			\
+	rm -rf $$dd ; tar tf $$dd.tar.lz
 
 # GNUmakefile ends here
