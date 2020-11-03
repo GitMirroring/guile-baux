@@ -1,5 +1,5 @@
 ## snuggle.m4 --- like guile.m4, but more portable
-## serial 18
+## serial 19
 ##
 ## Copyright (C) 2011-2015, 2017, 2020 Thien-Thi Nguyen
 ##
@@ -135,6 +135,38 @@ AS_UNSET([__snuggle_saved_GUILE_LOAD_PATH])
 GUILE_LIBSITE="$][$1_cv_minstroot"
 AC_SUBST([GUILE_LIBSITE])
 ])])
+
+##: SNUGGLE_GUILE_SITE_CCACHE_DIR(cache-var-prefix)
+##  GUILE_SITE_CCACHE
+##
+## Determine if Guile has @code{ccachedir} in its @code{%guile-build-info}
+## alist.  If so, reprefix the value to start with @code{$libdir} and end
+## with @code{site-ccache}, and copy to var @code{GUILE_SITE_CCACHE},
+## marked for substitution, as by @code{AC_SUBST}.  If not available,
+## the value is @code{no}.
+##
+AC_DEFUN([SNUGGLE_GUILE_SITE_CCACHE_DIR],[
+AC_REQUIRE([SNUGGLE_PROGS])
+AC_CACHE_CHECK([Guile site ccache dir],[$1_cv_site_ccache_dir],[
+cat > conftest.scm <<EOF
+(use-modules (srfi srfi-13))
+(display
+ (let ((libdir (assq-ref %guile-build-info 'libdir)))
+   (cond ((assq-ref %guile-build-info 'ccachedir)
+          => (lambda (ccachedir)
+               (string-append
+                "$" "{libdir}"
+                (substring ccachedir
+                           (string-length libdir)
+                           (string-contains ccachedir "ccache"))
+                "site-ccache")))
+         (else ""))))
+EOF
+$1_cv_site_ccache_dir=$($GUILE -s conftest.scm 2>/dev/null)
+AS_IF([test "$$1_cv_site_ccache_dir"],,[$1_cv_site_ccache_dir=no])
+])
+AC_SUBST([GUILE_SITE_CCACHE],[$$1_cv_site_ccache_dir])
+])
 
 ##: SNUGGLE_GUILE_TOOLS_EXISTSP(cache-var,program)
 ##

@@ -45,6 +45,8 @@ set compilation and linking flags, and so forth.
 
  SNUGGLE_GUILE_LIBSITE_DIR
 
+ SNUGGLE_GUILE_SITE_CCACHE_DIR
+
  SNUGGLE_GUILE_TOOLS_EXISTSP
 
 @subsubsection general module/feature checks

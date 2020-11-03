@@ -1,3 +1,12 @@
+2020-11-03  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	Add m4 macro: SNUGGLE_GUILE_SITE_CCACHE_DIR
+
+	* other/snuggle.m4: Bump serial to "19".
+	(SNUGGLE_GUILE_SITE_CCACHE_DIR): New AC_DEFUN.
+	* doc/o/snuggle.m4.texg (snuggle.m4):
+	Mention ‘SNUGGLE_GUILE_SITE_CCACHE_DIR’.
+
 2020-01-24  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[build] Create tar.lz for "make dist".
