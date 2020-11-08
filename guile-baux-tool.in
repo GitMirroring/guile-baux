@@ -1,4 +1,5 @@
 #!/bin/sh
+GUILE_AUTO_COMPILE=0 ; export GUILE_AUTO_COMPILE
 guile=${GUILE-'@GUILE@'} ; GUILE="$guile" ; export GUILE
 exec $guile -L '@dir@' -e '(guile-baux-tool)' -s $0 "$@"
 !#

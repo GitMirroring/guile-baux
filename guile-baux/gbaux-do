@@ -1,9 +1,10 @@
 #!/bin/sh
-exec ${GUILE-guile} -s $0 "$@" # -*- scheme -*-
+GUILE_AUTO_COMPILE=0 ; export GUILE_AUTO_COMPILE       # -*- scheme -*-
+exec ${GUILE-guile} -s $0 "$@"
 !#
 ;;; gbaux-do --- dispatch
 
-;; Copyright (C) 2010, 2013, 2017 Thien-Thi Nguyen
+;; Copyright (C) 2010, 2013, 2017, 2020 Thien-Thi Nguyen
 ;;
 ;; This program is free software; you can redistribute it and/or
 ;; modify it under the terms of the GNU General Public License as

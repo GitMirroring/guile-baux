@@ -1,3 +1,12 @@
+2020-11-08  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	Suppress Guile "auto-compilation".
+
+	* guile-baux-tool.in <shell-script header>:
+	Set var ‘GUILE_AUTO_COMPILE’; export it to environment.
+	* guile-baux/gbaux-do <shell-script header>: Likewise.
+	* GNUmakefile (guile-baux-tool): Update line numbers in sed script.
+
 2020-11-03  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	Add m4 macro: SNUGGLE_GUILE_SITE_CCACHE_DIR
