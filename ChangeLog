@@ -1,3 +1,10 @@
+2021-01-16  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[doc] Update canonical origin to use ‘https’.
+
+	* doc/GNUmakefile (canonical-origin): ...here.
+	Reported by Raimund Jacob-Blödorn.
+
 2020-11-09  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[other level] Add #define:s: GI_LEVEL_2_2, GI_LEVEL_3_0

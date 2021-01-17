@@ -53,7 +53,7 @@ $(html) : %.html : %.texi $(sup-texi)
 	makeinfo -o $@ --html --no-split $<
 
 get-origin = git remote -v | sed '/^origin\t/!d;s///;s|/\.$$|/|'
-canonical-origin := http://www.gnuvola.org/software/guile-baux.git
+canonical-origin := https://www.gnuvola.org/software/guile-baux.git
 
 version.texi: ../ChangeLog
 	$(setguile)../guile-baux-tool --version > TMP \
