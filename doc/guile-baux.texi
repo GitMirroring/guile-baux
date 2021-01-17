@@ -148,7 +148,7 @@ this collection and the @shellcommand{guile-tools} programs.  In fact, most of
 these programs derive from Guile 1.4.x's @file{scripts/}:
 
 @noindent
-@uref{http://www.gnuvola.org/software/guile/doc/Miscellaneous-Tools.html}
+@uref{https://www.gnuvola.org/software/guile/doc/Miscellaneous-Tools.html}
 
 @noindent
 Moving them to a separate package is a kind of ``distribution design
