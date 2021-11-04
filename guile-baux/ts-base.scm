@@ -173,13 +173,17 @@
 ;;
 (define FINISH-LEN (string-length FINISH))
 
+(define *block-buffered*
+  (cond-expand (guile-2.2 'block)
+               (else _IOFBF)))
+
 (define (open-input-file/fully-buffered filename)
   ;; This works around a bug in Guile 1.8.7 whereby ‘read-string!/partial’
   ;; for synching ‘FINISH’ gets confused, omits the newline and returns 1.
   ;; Another solution is to completely unbuffer, but we prefer to be lame
   ;; in the other direction, risking failure on oversize files, for speed.
   (let ((port (open-input-file filename)))
-    (setvbuf port _IOFBF (stat:size (stat port)))
+    (setvbuf port *block-buffered* (stat:size (stat port)))
     port))
 
 (define check-magic
