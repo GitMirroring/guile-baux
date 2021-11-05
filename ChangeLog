@@ -1162,7 +1162,7 @@
 	* guile-baux/write-string.scm: New file.
 
 
-Copyright (C) 2010, 2011-2014, 2017, 2019, 2020 Thien-Thi Nguyen
+Copyright (C) 2010, 2011-2014, 2017, 2019-2021 Thien-Thi Nguyen
 
 Copying and distribution of this file, with or without modification,
 are permitted provided the copyright notice and this notice are preserved.
