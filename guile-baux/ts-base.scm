@@ -31,6 +31,7 @@
             MAGIC FINISH FINISH-LEN
             read-ar-file)
 
+  #:use-module ((guile-baux setvbuf-arg) #:select (*block-buffered*))
   #:use-module ((srfi srfi-9) #:select (define-record-type))
   #:use-module ((ice-9 and-let-star) #:select (and-let*))
   #:use-module ((ice-9 rdelim) #:select (read-line))
@@ -172,10 +173,6 @@
 ;;-category: constant integer
 ;;
 (define FINISH-LEN (string-length FINISH))
-
-(define *block-buffered*
-  (cond-expand (guile-2.2 'block)
-               (else _IOFBF)))
 
 (define (open-input-file/fully-buffered filename)
   ;; This works around a bug in Guile 1.8.7 whereby ‘read-string!/partial’

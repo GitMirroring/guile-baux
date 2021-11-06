@@ -1,5 +1,13 @@
 2021-11-06  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[slog] Use *block-buffered* from setvbuf-arg.
+
+	* guile-baux/ts-base.scm: Import
+	‘(guile-baux setvbuf-arg) *block-buffered*’.
+	(*block-buffered*): Delete.
+
+2021-11-06  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	New support module: setvbuf-arg
 
 	* guile-baux/setvbuf-arg.scm: New file.
