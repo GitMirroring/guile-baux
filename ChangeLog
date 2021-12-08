@@ -1,3 +1,11 @@
+2021-12-08  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
+	[doc] Use https in GNU URLs
+
+	* doc/guile-baux.texi (Overview): ...here.
+	(Personal Use): Likewise.
+	* doc/o/snuggle.m4.texg (snuggle.m4): Likewise.
+
 2021-11-06  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
 	[slog] Use *block-buffered* from setvbuf-arg.

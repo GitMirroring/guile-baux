@@ -80,7 +80,7 @@ These macros do specific checks and other miscellany.
 These two macros actually have nothing to do with Guile, specifically.
 Probably they will make their way ``upstream''@footnote{most
 likely destination: the
-@uref{http://www.gnu.org/software/autoconf-archive/,GNU Autoconf Archive}}
+@uref{https://www.gnu.org/software/autoconf-archive/,GNU Autoconf Archive}}
 at some point.
 @code{SNUGGLE_MAINT_MODE} requires GNU Automake.
 Normally, you use one or the other, but not both.

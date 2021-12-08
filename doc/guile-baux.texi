@@ -107,7 +107,7 @@ the @dfn{current installation} in your project up to date.
 @cindex interaction model
 @cindex gnulib
 In the spirit of gnulib@footnote{homepage:
-@url{http://www.gnu.org/software/gnulib/}}, Guile-BAUX is not formally
+@url{https://www.gnu.org/software/gnulib/}}, Guile-BAUX is not formally
 released and does not support @shellcommand{make install}.  Instead, you
 clone the continuously evolving (but usably stable, one hopes)
 public repository and update it as you see fit (@pxref{Upstream}).
@@ -719,7 +719,7 @@ Although the scope of Guile-BAUX is ostensibly oriented towards making life
 easier for the downstream users of your project, there is no harm (and indeed,
 some benefit) to slipping some of its functionality ``sideways'' for personal
 use.  We are talking about freedom 0, after
-all@footnote{@uref{http://www.gnu.org/philosophy/free-sw.html}}.
+all@footnote{@uref{https://www.gnu.org/philosophy/free-sw.html}}.
 
 @cindex personal use
 Practically, this translates into the question: How can I use Guile-BAUX
