@@ -1,5 +1,11 @@
 2021-12-08  Thien-Thi Nguyen  <ttn@gnuvola.org>
 
+	[tool] Use https in ‘--version’ output
+
+	* guile-baux-tool.in (main): ...here.
+
+2021-12-08  Thien-Thi Nguyen  <ttn@gnuvola.org>
+
 	[doc] Use https in GNU URLs
 
 	* doc/guile-baux.texi (Overview): ...here.
